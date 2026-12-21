@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>夢回花深處｜5 人副本競速</title>
+<title>5 人副本競速</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script>
 try{
@@ -5065,7 +5065,7 @@ html[data-theme="light"] .profession-pill{color:color-mix(in srgb,var(--job-tone
 </head>
 <body>
 <nav class="topbar"><div class="topbar-inner">
-  <div class="brand"><span class="badge">夢回花深處</span><span class="badge sub">5 人競速</span></div>
+  <div class="brand"><span class="badge">5 人競速</span></div>
   <div class="nav-wrap"><div class="nav">
     <a href="5人競速" class="active">5 人競速</a>
     <a href="10人競速" class="">10 人競速</a>
@@ -7941,7 +7941,7 @@ function renderCompetitionPNG(dg,exportTeams){
   const x0=pad,xTeam=x0+rankW,xPlayers=xTeam+teamW,xB1=xPlayers+playerW,xB2=xB1+bossW,xTotal=xB2+bossW;
   const subtitle=dg.name||"目前副本";
   const subtitleLines=lines(subtitle,tableW-48,21,700);
-  const tableY=pad+114+subtitleLines.length*28;
+  const tableY=pad+96+subtitleLines.length*28;
   const themes={
     best:{bg:"#d7f4e5",stroke:"#9edbbb",name:"#11523a",status:"#186447",label:"個人最佳"},
     external:{bg:"#fff0d4",stroke:"#e9c17b",name:"#7e4309",status:"#8a4d0c",label:"外援"},
@@ -7978,13 +7978,12 @@ function renderCompetitionPNG(dg,exportTeams){
   ctx.fillStyle=C.bg;ctx.fillRect(0,0,width,height);
   // Title area
   rounded(pad,pad,7,46,3,C.teal);
-  txt("夢回花深處",pad+20,pad+9,15,700,C.teal);
-  txt(`${SIZE} 人副本競速`,pad+20,pad+40,32,850);
+  txt(`${SIZE} 人副本競速`,pad+20,pad+24,32,850);
   const stat=`${PHASE_NAMES[selectedPhase]}  ·  ${rows.length} 隊`;
   font(17,750);const statW=ctx.measureText(stat).width+34;
   rounded(width-pad-statW,pad+10,statW,38,19,"#d3ede8");
   txt(stat,width-pad-statW/2,pad+29,17,750,C.teal,"center");
-  subtitleLines.forEach((line,i)=>txt(line,pad+20,pad+83+i*28,21,700));
+  subtitleLines.forEach((line,i)=>txt(line,pad+20,pad+65+i*28,21,700));
   txt(`依通關時間排序 · 已上榜 ${rows.length-unrankedCount} 隊${unrankedCount?` · 未上榜 ${unrankedCount} 隊`:""}`,pad+20,tableY-20,15,500,C.muted);
   // Single, tidy table; all team records remain in their original order.
   rounded(x0,tableY,tableW,tableH,13,C.paper,C.line);
@@ -8368,7 +8367,7 @@ async function updateCompetitionPNG(style){
   setCompetitionPngStatus("正在準備 PNG");
   try{
     if(document.fonts){
-      await Promise.race([Promise.allSettled([document.fonts.load('700 20px "Noto Sans TC"', "夢回花深處副本競速"),document.fonts.load('800 20px "Noto Sans TC"', "隊伍成員個人最佳")]),new Promise(resolve=>setTimeout(resolve,1000))]);
+      await Promise.race([Promise.allSettled([document.fonts.load('700 20px "Noto Sans TC"', "副本競速"),document.fonts.load('800 20px "Noto Sans TC"', "隊伍成員個人最佳")]),new Promise(resolve=>setTimeout(resolve,1000))]);
     }
     if(revision!==competitionPngRevision||state!==competitionPngState||!$("competitionPngDialog").open)return;
     if(selectedPhase!==state.phase||currentDungeon()?.id!==state.dg.id)throw new Error("副本或期別已切換，請關閉後重新產生圖片");
