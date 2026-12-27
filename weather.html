@@ -5865,27 +5865,27 @@ window.SeirPrint=(()=>{
  }
  function banner(c,W,H,color=lav){
   c.save();c.beginPath();c.rect(0,0,W,H);c.clip();
-  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#151a36');g.addColorStop(.56,'#262e60');g.addColorStop(1,'#323a76');rule(c,0,0,W,g,H);
-  c.strokeStyle='rgba(170,191,255,.13)';c.lineWidth=H*.007;
+  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#edf3ff');g.addColorStop(.56,'#e4e9ff');g.addColorStop(1,'#d9e2fc');rule(c,0,0,W,g,H);
+  c.strokeStyle='rgba(93,111,176,.13)';c.lineWidth=H*.007;
   for(let i=0;i<13;i++){
    c.beginPath();c.ellipse(W*.57,H*1.42,H*(.84+i*.14),H*(.5+i*.072),-.48,0,Math.PI*2);c.stroke()
   }
-  for(let i=0;i<14;i++)for(let j=0;j<7;j++)dot(c,W-10-i*H*.085,j*H*.08+6,H*.007,'#a7b8ff35');
+  for(let i=0;i<14;i++)for(let j=0;j<7;j++)dot(c,W-10-i*H*.085,j*H*.08+6,H*.007,'#7587b42b');
   rule(c,0,H-5,W,color,5);rule(c,0,H-5,W*.14,coral,5);rule(c,W*.14,H-5,W*.06,'#ffd17d',5);
   c.restore()
  }
  function header(c,W,H,tag,title,desc,metrics=[],space=.53,theme=lav){
   const q=H/180,margin=36*q,left=metrics.length?W*space:W-margin;
   banner(c,W,H,theme);
-  dot(c,margin+6*q,34*q,6*q,theme);text(c,tag,margin+23*q,41*q,19*q,'#c9d5ff',750,left-margin-28*q);
-  text(c,title,margin,104*q,45*q,'#ffffff',900,left-margin-18*q,'left',28*q);
-  text(c,desc,margin,146*q,21*q,'#d5dffc',550,left-margin-18*q,'left',16*q);
+  dot(c,margin+6*q,34*q,6*q,blue);text(c,tag,margin+23*q,41*q,19*q,'#52648c',750,left-margin-28*q);
+  text(c,title,margin,104*q,45*q,ink,900,left-margin-18*q,'left',28*q);
+  text(c,desc,margin,146*q,21*q,sub,550,left-margin-18*q,'left',16*q);
   const slot=(W-left-margin)/metrics.length;
   metrics.forEach(([k,v,clr],i)=>{
    const x=left+i*slot;
-   rule(c,x,40*q,1.5*q,'#ffffff35',94*q);
-   text(c,k,x+23*q,67*q,19*q,'#d3dcff',650,slot-30*q);
-   text(c,v,x+23*q,119*q,34*q,clr||'#fff',850,slot-29*q,'left',19*q)
+   rule(c,x,40*q,1.5*q,'#798bb64a',94*q);
+   text(c,k,x+23*q,67*q,19*q,sub,650,slot-30*q);
+   text(c,v,x+23*q,119*q,34*q,clr?'#925a12':ink,850,slot-29*q,'left',19*q)
   });
  }
  function foot(c,W,H,source,note='',pad=36){
@@ -6144,7 +6144,7 @@ Implement by adjusting polygon style functions:
               </label>
 <span class="chip" id="twStatus">—</span>
 <button class="btn" id="twRefresh" type="button">立即更新</button>
-<button class="btn warningExportPngBtn" id="twWarningPngBtn" type="button" title="以目前台灣警報分區與警特報資料輸出 PNG">匯出 PNG</button>
+<button class="btn warningExportPngBtn" id="twWarningPngBtn" type="button" title="以目前台灣警報分區與警特報資料輸出 PNG">生成 PNG</button>
 </div>
 </div>
 <div class="twOfficialGrid">
@@ -6275,7 +6275,7 @@ Implement by adjusting polygon style functions:
 </select>
 <span class="chip" id="myStatus">—</span>
 <button class="btn" id="myRefresh" type="button">重新整理</button>
-<button class="btn warningExportPngBtn" id="myWarningPngBtn" type="button" title="以目前馬來西亞警報類型輸出 PNG">匯出 PNG</button>
+<button class="btn warningExportPngBtn" id="myWarningPngBtn" type="button" title="以目前馬來西亞警報類型輸出 PNG">生成 PNG</button>
 </div>
 </div>
 <div class="myWarningGrid">
@@ -6307,7 +6307,7 @@ Implement by adjusting polygon style functions:
 <div class="warningControls">
 <span class="chip" id="hkStatus">—</span>
 <button class="btn" id="hkRefresh" type="button">重新整理</button>
-<button class="btn warningExportPngBtn" id="hkWarningPngBtn" type="button">匯出 PNG</button>
+<button class="btn warningExportPngBtn" id="hkWarningPngBtn" type="button">生成 PNG</button>
 </div>
 </div>
 <section class="warningInfoBelow" aria-label="香港天氣警告詳細情報">
@@ -6370,6 +6370,7 @@ Implement by adjusting polygon style functions:
 <select aria-label="影片輸出格式" class="ty-video-quality" id="typhoonVideoFormat" title="MP4 需瀏覽器支援 H.264 錄影；不支援則自動改存 WebM">
 <option selected="" value="mp4">MP4 · 優先</option>
 <option value="webm">WebM</option>
+<option value="gif">GIF · 720p 動圖</option>
 </select>
 <select aria-label="影片動畫流暢度" class="ty-video-quality" id="typhoonVideoMotion" title="原本：每小時一格。絲滑：每小時補上過渡影格；畫面時間只在整點更新，播放速度維持相同">
 <option selected="" value="hourly">原本 · 逐小時</option>
@@ -6400,7 +6401,7 @@ Implement by adjusting polygon style functions:
           </label>
           <label class="shareOption">
             <input type="radio" name="shareExportType" value="video">
-            <div><div>影片</div><small>輸出 MP4 / WebM 動畫</small></div>
+            <div><div>GIF / 影片</div><small>輸出 GIF / MP4 / WebM 動畫</small></div>
           </label>
         </div>
       </section>
@@ -6411,14 +6412,15 @@ Implement by adjusting polygon style functions:
       </section>
       <section class="shareGroup" id="shareImageSection">
         <div class="shareGroupTitle"><strong>圖片設定</strong><span>PNG</span></div>
-        <div class="shareHint">選擇「全部颱風」會下載一張路徑總覽。選定單一颱風可另選預報詳情。</div><label id="detailToggle" hidden><input id="stormDetail" type="checkbox">匯出預報詳情與風圈圖</label>
+        <div class="shareHint">選擇「全部颱風」會生成一張路徑總覽。選定單一颱風可另選預報詳情。</div><label id="detailToggle" hidden><input id="stormDetail" type="checkbox">匯出預報詳情與風圈圖</label>
       </section>
       <section class="shareGroup" hidden id="shareVideoSection">
-        <div class="shareGroupTitle"><strong>影片設定</strong><span>MP4 / WebM</span></div>
+        <div class="shareGroupTitle"><strong>影片設定</strong><span>GIF / MP4 / WebM</span></div>
         <div class="shareGrid">
           <div class="shareField">
-            <label for="shareVideoQuality">畫質</label>
+            <label for="shareVideoQuality" id="shareVideoQualityLabel">畫質</label>
             <select id="shareVideoQuality">
+              <option value="gif720" hidden disabled>HD · 720p</option>
               <option value="1080p">Full HD · 1080p</option>
               <option value="1440p">2K · 1440p</option>
             </select>
@@ -6428,6 +6430,7 @@ Implement by adjusting polygon style functions:
             <select id="shareVideoFormat">
               <option value="mp4">MP4 · 優先</option>
               <option value="webm">WebM</option>
+<option value="gif">GIF · 720p 動圖</option>
             </select>
           </div>
           <div class="shareField">
@@ -9069,14 +9072,7 @@ Implement by adjusting polygon style functions:
       }, { passive:false });
     }
 
-    function downloadDataUrl(filename, dataUrl){
-      const a = document.createElement("a");
-      a.href = dataUrl;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }
+    function downloadDataUrl(filename,dataUrl){ return window.SeirExport.show(dataUrl,filename); }
 
     function getForecastPoints(){
       return points
@@ -12426,7 +12422,7 @@ Implement by adjusting polygon style functions:
             el.innerHTML = `
               <div class="warningCardHead">
                 <div class="warningHeadline">${escapeSimple(headline)}</div>
-                <span class="warningTag ${cat}" style="border-color:${st.stroke};color:${st.stroke};background:${st.fill}33;">
+                <span class="warningTag ${cat}" style="--warning-tone:${st.stroke};border-color:${st.stroke};color:${st.stroke};background:${st.fill}33;">
                   ${cat === "wind" ? "強風" : cat === "rain" ? "豪雨" : cat === "sea" ? "海象" : "其他"}
                 </span>
               </div>
@@ -14969,7 +14965,7 @@ ${a.instruction}` : ''
         el.innerHTML = `
           <div class="warningCardHead">
             <div class="warningHeadline">${escMy67(info.name)}</div>
-            <span class="warningTag ${info.map ? 'rain' : 'tc'}" style="border-color:${st.stroke};color:${st.stroke};background:${st.fill}33;">${escMy67(info.tag)}</span>
+            <span class="warningTag ${info.map ? 'rain' : 'tc'}" style="--warning-tone:${st.stroke};border-color:${st.stroke};color:${st.stroke};background:${st.fill}33;">${escMy67(info.tag)}</span>
           </div>
           <div class="warningMeta">
             原文：${escMy67(rawHeadline)}<br>
@@ -15947,7 +15943,7 @@ ${a.instruction}` : ''
         const tagClass=(kind(w)==='sea'?'sea':(kind(w)==='typhoon'?'tc':'rain'));
         const issueTime=fmtDateCard(w.warning_issue?.issued||w.warning_issue__issued||w.issued||'');
         const fromTime=fmtDateCard(w.valid_from||''),toTime=fmtDateCard(w.valid_to||'');
-        el.innerHTML=`<div class="warningCardHead"><div class="warningHeadline">${html(title)}${w._metSection?`<span class="mySectionCode">SECTION ${html(w._metSection)}</span>`:''}<small>${html(raw)}</small></div><span class="warningTag ${tagClass}" style="border-color:${st.stroke};color:${st.stroke};background:${st.fill}20">${html(tag)}</span></div>
+        el.innerHTML=`<div class="warningCardHead"><div class="warningHeadline">${html(title)}${w._metSection?`<span class="mySectionCode">SECTION ${html(w._metSection)}</span>`:''}<small>${html(raw)}</small></div><span class="warningTag ${tagClass}" style="--warning-tone:${st.stroke};border-color:${st.stroke};color:${st.stroke};background:${st.fill}20">${html(tag)}</span></div>
           <div class="myBulletinTime"><div><small>發布時間</small><strong>${html(issueTime)}</strong></div><div><small>生效時間</small><strong>${html(fromTime)}</strong></div><div><small>結束時間</small><strong>${html(toTime)}</strong></div></div>
           <div class="myWarningBody">${buildWarningBody(w, info)}</div>`;
         box.appendChild(el);
@@ -16984,7 +16980,7 @@ ${a.instruction}` : ''
     }
     return picks.slice(0, maxCount);
   }
-  function downloadDataUrl(filename, dataUrl){ const a = document.createElement('a'); a.href = dataUrl; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); }
+  function downloadDataUrl(filename,dataUrl){ return window.SeirExport.show(dataUrl,filename); }
 
   function drawWarningPanel(ctx, x,y,w, entries){
     const rows = Math.max(1, entries.length);
@@ -17388,7 +17384,7 @@ ${a.instruction}` : ''
   function pickLabel(cands,bounds,w,h,used,blocked){ let best=null,bestScore=Infinity; cands.forEach(c=>{ const b={x:clamp(c.x,bounds.x+8,bounds.x+bounds.w-w-8), y:clamp(c.y,bounds.y+8,bounds.y+bounds.h-h-8), w,h}; const usedHits=used.reduce((n,o)=>n+(overlap(b,o)?1:0),0), blockedHits=blocked.reduce((n,o)=>n+(overlap(b,o)?1:0),0), move=Math.hypot(b.x-c.x,b.y-c.y); const score=usedHits*10000+blockedHits*1200+move*10; if(score<bestScore){bestScore=score; best=b;} }); return best||{x:bounds.x+10,y:bounds.y+10,w,h}; }
   function pill(ctx,rect,val,color,anchor){ ctx.save(); /* Badge near data point */ panel(ctx,rect.x,rect.y,rect.w,rect.h,rect.h/2,'rgba(255,255,255,.96)','rgba(25,42,58,.13)'); ctx.beginPath(); ctx.arc(rect.x+13,rect.y+rect.h/2,4,0,Math.PI*2); ctx.fillStyle=color; ctx.fill(); text(ctx,val,rect.x+24,rect.y+rect.h/2+1,{size:13,weight:900,baseline:'middle'}); ctx.restore(); }
   function forecastLabels(pts,maxCount=4){ const arr=sortPts(pts), obs=latestObs(arr), fc=arr.filter(p=>p.kind==='fcst'); if(fc.length<=maxCount) return fc; const picks=[], base=tval(obs?.time); for(let day=1; day<=maxCount; day++){ const target=base+day*24*3600*1000; let best=null, bd=Infinity; fc.forEach(p=>{ const d=Math.abs(tval(p.time)-target); if(d<bd){bd=d; best=p;} }); if(best && !picks.includes(best)) picks.push(best); } return picks.slice(0,maxCount); }
-  function downloadDataUrl(filename,dataUrl){ const a=document.createElement('a'); a.href=dataUrl; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); }
+  function downloadDataUrl(filename,dataUrl){ return window.SeirExport.show(dataUrl,filename); }
 
   function drawWarningPanel(ctx,x,y,w,entries){
     const rows=Math.max(1,entries.length), rowH=66, gap=8, h=42+rows*rowH+(rows-1)*gap+14;
@@ -17626,7 +17622,7 @@ ${a.instruction}` : ''
   function pickLabel(cands,bounds,w,h,used,blocked){ let best=null,bestScore=Infinity; cands.forEach(c=>{ const b={x:clamp(c.x,bounds.x+8,bounds.x+bounds.w-w-8), y:clamp(c.y,bounds.y+8,bounds.y+bounds.h-h-8), w,h}; const usedHits=used.reduce((n,o)=>n+(overlap(b,o)?1:0),0), blockedHits=blocked.reduce((n,o)=>n+(overlap(b,o)?1:0),0), move=Math.hypot(b.x-c.x,b.y-c.y); const score=usedHits*10000+blockedHits*1200+move*10; if(score<bestScore){bestScore=score; best=b;} }); return best||{x:bounds.x+10,y:bounds.y+10,w,h}; }
   function pill(ctx,rect,val,color,anchor){ ctx.save(); /* Badge near data point */ panel(ctx,rect.x,rect.y,rect.w,rect.h,rect.h/2,'rgba(255,255,255,.96)','rgba(25,42,58,.13)'); ctx.beginPath(); ctx.arc(rect.x+13,rect.y+rect.h/2,4,0,Math.PI*2); ctx.fillStyle=color; ctx.fill(); text(ctx,val,rect.x+24,rect.y+rect.h/2+1,{size:13,weight:900,baseline:'middle'}); ctx.restore(); }
   function forecastLabels(pts,maxCount=4){ const arr=sortPts(pts), obs=latestObs(arr), fc=arr.filter(p=>p.kind==='fcst'); if(fc.length<=maxCount) return fc; const picks=[], base=tval(obs?.time); for(let day=1; day<=maxCount; day++){ const target=base+day*24*3600*1000; let best=null, bd=Infinity; fc.forEach(p=>{ const d=Math.abs(tval(p.time)-target); if(d<bd){bd=d; best=p;} }); if(best && !picks.includes(best)) picks.push(best); } return picks.slice(0,maxCount); }
-  function downloadDataUrl(filename,dataUrl){ const a=document.createElement('a'); a.href=dataUrl; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); }
+  function downloadDataUrl(filename,dataUrl){ return window.SeirExport.show(dataUrl,filename); }
 
   function drawWarningPanel(ctx,x,y,w,entries){
     const rows=Math.max(1,entries.length), rowH=66, gap=8, h=42+rows*rowH+(rows-1)*gap+14;
@@ -18412,7 +18408,7 @@ ${a.instruction}` : ''
   function pickLabel(cands,bounds,w,h,used,blocked){ let best=null,bestScore=Infinity; cands.forEach(c=>{ const b={x:clamp(c.x,bounds.x+8,bounds.x+bounds.w-w-8), y:clamp(c.y,bounds.y+8,bounds.y+bounds.h-h-8), w,h}; const usedHits=used.reduce((n,o)=>n+(overlap(b,o)?1:0),0), blockedHits=blocked.reduce((n,o)=>n+(overlap(b,o)?1:0),0), move=Math.hypot(b.x-c.x,b.y-c.y); const score=usedHits*10000+blockedHits*1200+move*10; if(score<bestScore){bestScore=score; best=b;} }); return best||{x:bounds.x+10,y:bounds.y+10,w,h}; }
   function pill(ctx,rect,val,color,anchor){ ctx.save(); /* Badge near data point */ panel(ctx,rect.x,rect.y,rect.w,rect.h,rect.h/2,'rgba(255,255,255,.96)','rgba(25,42,58,.13)'); ctx.beginPath(); ctx.arc(rect.x+13,rect.y+rect.h/2,4,0,Math.PI*2); ctx.fillStyle=color; ctx.fill(); text(ctx,val,rect.x+24,rect.y+rect.h/2+1,{size:13,weight:900,baseline:'middle'}); ctx.restore(); }
   function forecastLabels(pts,maxCount=4){ const arr=sortPts(pts), obs=latestObs(arr), fc=arr.filter(p=>p.kind==='fcst'); if(fc.length<=maxCount) return fc; const picks=[], base=tval(obs?.time); for(let day=1; day<=maxCount; day++){ const target=base+day*24*3600*1000; let best=null, bd=Infinity; fc.forEach(p=>{ const d=Math.abs(tval(p.time)-target); if(d<bd){bd=d; best=p;} }); if(best && !picks.includes(best)) picks.push(best); } return picks.slice(0,maxCount); }
-  function downloadDataUrl(filename,dataUrl){ const a=document.createElement('a'); a.href=dataUrl; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); }
+  function downloadDataUrl(filename,dataUrl){ return window.SeirExport.show(dataUrl,filename); }
   function drawWarningPanel(ctx,x,y,w,entries){ const rows=Math.max(1,entries.length), rowH=66, gap=8, h=42+rows*rowH+(rows-1)*gap+14; panel(ctx,x,y,w,h,24); text(ctx,'颱風警報列表',x+18,y+27,{size:16,weight:900}); text(ctx,`${entries.length} 項`,x+w-18,y+27,{size:13,weight:900,color:'#617785',align:'right'}); if(!entries.length){ text(ctx,'目前沒有海上 / 陸上颱風警報',x+18,y+63,{size:13,weight:800,color:'#718692'}); return h; } entries.forEach((it,idx)=>{ const cy=y+44+idx*(rowH+gap); panel(ctx,x+14,cy,w-28,rowH,16,'#fff','rgba(25,42,58,.10)'); text(ctx,it.title,x+18,cy+22,{size:14,weight:900}); text(ctx,it.areaText,x+18,cy+43,{size:11.2,weight:800,color:'#718692',maxWidth:w-168}); panel(ctx,x+w-128,cy+17,94,24,12,rgba(it.color,.12),rgba(it.color,.34)); ctx.beginPath(); ctx.arc(x+w-114,cy+29,4,0,Math.PI*2); ctx.fillStyle=it.color; ctx.fill(); text(ctx,it.title.replace('颱風警報','警報'),x+w-102,cy+33,{size:10.8,weight:900}); }); return h; }
   function drawForecastCardsComfort(ctx,x,y,w,h,fc){
     panel(ctx,x,y,w,h,24); text(ctx,'預報列表',x+18,y+28,{size:16,weight:900}); text(ctx,`${fc.length} 筆`,x+w-18,y+28,{size:13,weight:900,color:'#617785',align:'right'});
@@ -21056,12 +21052,7 @@ ${a.instruction}` : ''
       const latest=allPts.filter(p=>p&&p.kind==='obs').sort((a,b)=>new Date(b.time)-new Date(a.time))[0];
       const stamp=(typeof window.fmtTime==='function') ? window.fmtTime(latest?.time || Date.now(),'stamp') : String(Date.now());
 
-      const a=document.createElement('a');
-      a.href=img.src;
-      a.download=`西北太平洋全部颱風路徑_${stamp}.png`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      await window.SeirExport.show(img.src,`西北太平洋全部颱風路徑_${stamp}.png`);
     }catch(e){
       console.error(e);
       alert('全部颱風 PNG 產生失敗，請稍候再試。');
@@ -22746,8 +22737,8 @@ function inlineGifWorker(){
  'use strict';
  let w=0,h=0,frames=[],count=0;
  const u16=n=>[n&255,(n>>8)&255];
- const palette=(()=>{const p=new Uint8Array(256*3);for(let i=0;i<256;i++){p[i*3]=Math.round((i>>5)*255/7);p[i*3+1]=Math.round(((i>>2)&7)*255/7);p[i*3+2]=Math.round((i&3)*255/3);}return p;})();
- function rawPixels(data){const a=new Uint8Array(w*h);for(let i=0,j=0;i<a.length;i++,j+=4){a[i]=(data[j]&224)|((data[j+1]&224)>>3)|(data[j+2]>>6);}return a;}
+ const palette=(()=>{const p=new Uint8Array(256*3);for(let i=0;i<216;i++){p[i*3]=Math.floor(i/36)*51;p[i*3+1]=Math.floor(i/6)%6*51;p[i*3+2]=i%6*51;}for(let i=216;i<256;i++){const v=Math.round((i-216)*255/39);p[i*3]=p[i*3+1]=p[i*3+2]=v;}return p;})();
+ function rawPixels(data){const a=new Uint8Array(w*h);for(let i=0,j=0;i<a.length;i++,j+=4){const r=data[j],g=data[j+1],b=data[j+2],ri=Math.round(r/51),gi=Math.round(g/51),bi=Math.round(b/51),gray=Math.round((r+g+b)/3*39/255),gv=palette[(216+gray)*3];const cube=(r-ri*51)**2+(g-gi*51)**2+(b-bi*51)**2,mono=(r-gv)**2+(g-gv)**2+(b-gv)**2;a[i]=mono<cube?216+gray:ri*36+gi*6+bi;}return a;}
  function lzw(pixels){const CLEAR=256,STOP=257;let next=258,bits=9,dict=new Map(),out=[],byte=0,bit=0;function code(c){byte|=c<<bit;bit+=bits;while(bit>=8){out.push(byte&255);byte>>>=8;bit-=8;}}code(CLEAR);let prefix=pixels[0];for(let i=1;i<pixels.length;i++){const sym=pixels[i],key=(prefix<<8)|sym,old=dict.get(key);if(old!==undefined){prefix=old;continue;}code(prefix);if(next<4096){dict.set(key,next++);if(next>(1<<bits)&&bits<12)bits++;}else{code(CLEAR);dict=new Map();next=258;bits=9;}prefix=sym;}code(prefix);code(STOP);if(bit>0)out.push(byte&255);return Uint8Array.from(out);}
  function frame(pixels,delay){const compressed=lzw(rawPixels(pixels));const parts=[];const begin=[0x21,0xF9,0x04,0x04,...u16(Math.max(2,Math.round(delay/10))),0,0,0x2C,0,0,0,0,...u16(w),...u16(h),0,0x08];parts.push(Uint8Array.from(begin));for(let i=0;i<compressed.length;i+=255){const b=compressed.subarray(i,i+255);parts.push(Uint8Array.from([b.length]),b);}parts.push(Uint8Array.from([0]));return parts;}
  self.onmessage=e=>{try{const m=e.data;if(m.type==='start'){w=m.width;h=m.height;count=0;frames=[];const header=new Uint8Array([71,73,70,56,57,97,...u16(w),...u16(h),247,0,0]);frames.push(header,palette,Uint8Array.from([33,255,11,78,69,84,83,67,65,80,69,50,46,48,3,1,0,0,0]));self.postMessage({type:'ready'});}else if(m.type==='frame'){frames.push(...frame(new Uint8ClampedArray(m.pixels),m.delay));count++;self.postMessage({type:'ready',count});}else if(m.type==='finish'){frames.push(Uint8Array.from([59]));const blob=new Blob(frames,{type:'image/gif'});self.postMessage({type:'finished',blob,frames:count});frames=[];}}catch(err){self.postMessage({type:'error',message:String(err?.message||err)});}};
@@ -22946,8 +22937,9 @@ async function exportVideo(){
  if(generating)return;
  const button=$('exportTyphoonGifBtn');if(!button)return;
  const groups=storms();if(!groups.length){notice('找不到有效的颱風觀測位置與後續預報資料。');return;}
- const quality=QUALITY_PRESETS[$('typhoonVideoQuality')?.value]||QUALITY_PRESETS['1440p'];
- const preferredFormat=$('typhoonVideoFormat')?.value==='webm'?'webm':'mp4';
+ const preferredFormat=$('typhoonVideoFormat')?.value||'mp4';
+ const isGif=preferredFormat==='gif';
+ const quality=isGif?{width:1280,height:720,label:'GIF 720p'}:(QUALITY_PRESETS[$('typhoonVideoQuality')?.value]||QUALITY_PRESETS['1440p']);
  const motion=$('typhoonVideoMotion')?.value==='smooth'?'smooth':'hourly';
  generating=true;button.disabled=true;button.textContent=quality.label+' 生成中…';
  let encoder=null;
@@ -22963,7 +22955,7 @@ async function exportVideo(){
   for(let t=first;t<=end;t+=HOUR)hourlyTimes.push(t);
   const schedule=makeVideoFrameSchedule(hourlyTimes,motion);
   const {times,displayTimes,stepMs}=schedule;
-  const plan=await selectFixedEncoder(quality,preferredFormat,stepMs);
+  const plan=isGif?{format:'gif'}:await selectFixedEncoder(quality,preferredFormat,stepMs);
   if(plan.format!==preferredFormat)notice(`所選格式的編碼器不受支援，將改用 ${plan.format.toUpperCase()}。`,2);
   notice('正在讀取台灣 County / 馬來西亞州屬 GeoJSON 邊界…',2);
   await loadVideoGeoBorders();
@@ -22984,6 +22976,28 @@ async function exportVideo(){
   ctx.setTransform(scale,0,0,scale,0,0);
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   try{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1600))])}catch(_){ }
+  if(isGif){
+   const workerBlob=new Blob(['('+inlineGifWorker.toString()+')()'],{type:'text/javascript'});
+   workerUrl=URL.createObjectURL(workerBlob);worker=new Worker(workerUrl);
+   const command=(msg,transfer=[])=>new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>{worker.onmessage=null;reject(Error('GIF 編碼逾時，請縮小颱風範圍或使用逐小時模式。'))},60000);
+    worker.onmessage=e=>{clearTimeout(timer);if(e.data.type==='error')reject(Error(e.data.message));else resolve(e.data)};
+    worker.onerror=e=>{clearTimeout(timer);reject(Error(e.message||'GIF 編碼失敗'))};
+    worker.postMessage(msg,transfer);
+   });
+   await command({type:'start',width:quality.width,height:quality.height});
+   for(let i=0;i<times.length;i++){
+    draws(ctx,bg,groups,cameras[i],times[i],i,displayTimes[i],schedule.smooth);
+    const pixels=ctx.getImageData(0,0,quality.width,quality.height).data;
+    await command({type:'frame',pixels:pixels.buffer,delay:stepMs},[pixels.buffer]);
+    if(i%Math.max(3,schedule.parts)===0||i===times.length-1){notice(`GIF 720p · 影格 ${i+1}/${times.length}`,8+Math.round((i+1)/times.length*88));await sleep()}
+   }
+   const result=await command({type:'finish'});
+   if(result.frames!==times.length||!result.blob?.size)throw Error('GIF 影格不完整');
+   await window.SeirExport.show(result.blob,`颱風${schedule.smooth?'絲滑':'逐小時'}路徑_1280x720_${new Date().toISOString().slice(0,10)}.gif`);
+   notice(`GIF 生成完成 · ${(result.blob.size/1048576).toFixed(1)} MB`,100);
+   return;
+  }
   const encoded=[];let avcConfig=null,encodingError=null;
   encoder=new VideoEncoder({
    output:(chunk,metadata)=>{
@@ -23027,15 +23041,14 @@ async function exportVideo(){
     framesPerHour:schedule.parts,
     seconds:times.length*stepMs/1000
   });
-  const url=URL.createObjectURL(blob),link=document.createElement('a');
-  link.href=url;
-  link.download=`颱風${schedule.smooth?'絲滑':'逐小時'}路徑_等速_${quality.width}x${quality.height}_${new Date().toISOString().slice(0,10)}.${plan.format}`;
-  document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  await window.SeirExport.show(blob,`颱風${schedule.smooth?'絲滑':'逐小時'}路徑_等速_${quality.width}x${quality.height}_${new Date().toISOString().slice(0,10)}.${plan.format}`);
   const qualityWarn=realBitrateMbps<3.5?' · 注意：瀏覽器仍壓縮得較低，建議試試 WebM／最新版 Chrome 或 Edge':'';
   notice(`影片完成：${quality.label} ${schedule.smooth?'絲滑模式':'原本逐小時'} ${plan.format.toUpperCase()} · 實際 ${realBitrateMbps.toFixed(2)} Mbps · ${(blob.size/1048576).toFixed(1)} MB${qualityWarn}`,100);
  }catch(error){console.error('[Typhoon Fixed-Rate Video]',error);notice('輸出失敗：'+(error?.message||String(error)));}
  finally{
   if(encoder)try{encoder.close()}catch(_){ }
+  if(worker){worker.terminate();worker=null;}
+  if(workerUrl){URL.revokeObjectURL(workerUrl);workerUrl=null;}
   tileCache.clear();generating=false;button.disabled=false;button.textContent='生成高清影片';
   delete window.__shareVideoExportTarget;
  }
@@ -23607,8 +23620,8 @@ async function render(){
   }finally{rendering=false;if(pending){pending=false;setTimeout(render,80);}}
 }
 window.addEventListener('typhoon:routes-updated',()=>{lastSignature='';render();});
-function install(){ const hero=document.querySelector('main.page .weatherHero'); if(!hero||card)return; card=document.createElement('section'); card.id='cwa24WarningPoster'; card.setAttribute('aria-label','24 小時海陸颱風警報圖'); card.innerHTML='<div class="cwa24Top"><div><h2>颱風警報 · 24 小時路徑</h2><p>目前中心、24 小時預報位置與海陸警戒區</p></div><div class="controls"><button id="cwa24Save" type="button">儲存警報 PNG</button></div></div><canvas id="cwa24Canvas" width="1600" height="1060"></canvas><div class="cwa24Foot">僅顯示生效中的颱風警報。若未提供接近 +24 小時的預報點，則只顯示目前中心；沒有半徑資料時不推算風圈。</div>';
-hero.insertAdjacentElement("afterend",card); canvas=card.querySelector('canvas'); ctx=canvas.getContext('2d'); card.querySelector('#cwa24Save').addEventListener('click',()=>{ try{ const a=document.createElement('a'); a.download='24小時颱風警報圖.png'; a.href=canvas.toDataURL('image/png'); a.click(); }catch(e){ alert('PNG 無法儲存，可能是地圖來源限制跨來源畫布。'); } }); setTimeout(render,1400); setInterval(render,12000); }
+function install(){ const hero=document.querySelector('main.page .weatherHero'); if(!hero||card)return; card=document.createElement('section'); card.id='cwa24WarningPoster'; card.setAttribute('aria-label','24 小時海陸颱風警報圖'); card.innerHTML='<div class="cwa24Top"><div><h2>颱風警報 · 24 小時路徑</h2><p>目前中心、24 小時預報位置與海陸警戒區</p></div><div class="controls"><button id="cwa24Save" type="button">生成警報 PNG</button></div></div><canvas id="cwa24Canvas" width="1600" height="1060"></canvas><div class="cwa24Foot">僅顯示生效中的颱風警報。若未提供接近 +24 小時的預報點，則只顯示目前中心；沒有半徑資料時不推算風圈。</div>';
+hero.insertAdjacentElement("afterend",card); canvas=card.querySelector('canvas'); ctx=canvas.getContext('2d'); card.querySelector('#cwa24Save').addEventListener('click',()=>{ try{ window.SeirExport.show(canvas.toDataURL('image/png'),'24小時颱風警報圖.png'); }catch(e){ alert('PNG 無法儲存，可能是地圖來源限制跨來源畫布。'); } }); setTimeout(render,1400); setInterval(render,12000); }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
 })();
 </script>
@@ -23622,7 +23635,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const closeBtn=$s('shareExportCloseBtn'), cancelBtn=$s('shareExportCancelBtn');
   const confirmBtn=$s('shareExportConfirmBtn'), choices=$s('shareStormChoices');
   const imageSection=$s('shareImageSection'), videoSection=$s('shareVideoSection');
-  let selectedStormId='all';
+  let selectedStormId='all', lastVideoQuality='1440p';
   const getStorms=()=>{
     try{return Array.isArray(allTyphoons) ? allTyphoons.map((g,i)=>g&&({...g,id:String(g.id||g.typhoonId||g.name||('typhoon-'+i))})).filter(t=>t && Array.isArray(t.points) && t.points.length) : []}
     catch(_){return []}
@@ -23669,7 +23682,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     imageSection.hidden=isVideo;videoSection.hidden=!isVideo;
     $s('detailToggle').hidden=selectedStormId==='all';
     if(selectedStormId==='all')$s('stormDetail').checked=false;
-    confirmBtn.textContent=isVideo?'開始生成影片':'下載 PNG';
+    const gif=$s('shareVideoFormat').value==='gif';
+    const qualitySelect=$s('shareVideoQuality');
+    if(gif){if(qualitySelect.value!=='gif720')lastVideoQuality=qualitySelect.value||'1440p';qualitySelect.value='gif720';}else if(qualitySelect.value==='gif720'||!qualitySelect.value){qualitySelect.value=lastVideoQuality;}
+    qualitySelect.disabled=gif;
+    $s('shareVideoQualityLabel').textContent=gif?'畫質（GIF 固定 720p）':'畫質';
+    $s('shareVideoQuality').title=gif?'GIF 固定 1280 × 720':'選擇影片解析度';
+    confirmBtn.textContent=isVideo?(gif?'開始生成 GIF':'開始生成影片'):'生成圖片';
     modal.querySelectorAll('.shareOption').forEach(label=>{
       label.classList.toggle('is-active',label.querySelector('input')?.checked===true);
     });
@@ -23693,9 +23712,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     setTimeout(()=>{if(!modal.classList.contains('is-open'))modal.hidden=true},180);
   }
   function imageDownload(url,filename){
-    const a=document.createElement('a');
-    a.href=url;a.download=filename;
-    document.body.appendChild(a);a.click();a.remove();
+    return window.SeirExport.show(url,filename);
   }
   async function exportPngForStorm(id){
     if(id==='all'){
@@ -23721,7 +23738,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       throw new Error('指定颱風 PNG 尚未完成生成，請稍後再試。');
     }
     const name=displayName(list[index].name).replace(/[\/:*?"<>|]/g,'_');
-    imageDownload(image.src,`${name}_颱風路徑.png`);
+    await imageDownload(image.src,`${name}_颱風路徑.png`);
   }
   openBtn.addEventListener('click',open);
   closeBtn?.addEventListener('click',close);
@@ -23729,6 +23746,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   modal.addEventListener('click',e=>{if(e.target===modal)close()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close()});
   modal.querySelectorAll('input[name="shareExportType"]').forEach(x=>x.addEventListener('change',refreshSections));
+  $s('shareVideoFormat').addEventListener('change',refreshSections);
   confirmBtn?.addEventListener('click',async()=>{
     const id=choices.querySelector('input[name="shareStormChoice"]:checked')?.value||'all';
     const type=selectedType();
@@ -23737,7 +23755,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       if(id!=='all' && !storms.some(t=>String(t.id)===id)){
         alert('此颱風已不在最新資料中，請重新開啟分享選單。');return;
       }
-      if($s('typhoonVideoQuality'))$s('typhoonVideoQuality').value=$s('shareVideoQuality').value;
+      if($s('typhoonVideoQuality')&&$s('shareVideoFormat').value!=='gif')$s('typhoonVideoQuality').value=$s('shareVideoQuality').value;
       if($s('typhoonVideoFormat'))$s('typhoonVideoFormat').value=$s('shareVideoFormat').value;
       if($s('typhoonVideoMotion'))$s('typhoonVideoMotion').value=$s('shareVideoMotion').value;
       window.__shareVideoExportTarget=id;
@@ -24004,7 +24022,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     print.foot(ctx,W,H,'資料來源  馬來西亞氣象局   ·   MET Malaysia', hasMarine?'海域分區僅供示意  /  ItzSeir':'筱風  /  ItzSeir')
   }
   function drawTwStart(ctx,items){
-    const extraRows=Math.ceil(Math.max(0,items.length-4)/3),H=1100+extraRows*216;
+    const extraRows=Math.ceil(Math.max(0,items.length-4)/3),H=1100+extraRows*216+(items.length===3?80:0);
     print.base(ctx,W,H,layoutHeight(H));
     warningTitle(ctx,'tw',items,'','本島與離島分區顯示　·　時間採用 UTC+8');
     print.section(ctx,36,206,'警報分布');
@@ -24301,8 +24319,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   async function saveCanvas(canvas,name){
     const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('瀏覽器無法產生 PNG')),'image/png'));
-    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;
-    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    await window.SeirExport.show(blob,name);
   }
   async function doExport(region,button){
     if(button.disabled)return;
@@ -25322,5 +25339,128 @@ body.seir-weather #warnings #warnPanelTw .twAllAlertCard .twCountyPill::before{
  content:'';width:8px;height:8px;flex:none;border-radius:50%;background:var(--warn,var(--tw-alert-color));margin-right:6px
 }
 
-</style></body>
+</style>
+<style id="seir-dark-mode-completion">
+/* Only UI surfaces change with the theme; maps and generated posters retain their original data colors. */
+[data-mode=dark] body.seir-weather #warnPanelMy :is(.myWarningBody,.myWarningSection,.myBulletinTime>div,.myMetric,.myAreaTag,.mySectionCode,.myLocationGroup,.myDivisionGroup,.myOriginalNotice,.myWholeStateLabel){
+ color-scheme:dark;background:var(--paper2)!important;color:var(--si)!important;border-color:var(--sl)!important;box-shadow:none!important
+}
+[data-mode=dark] body.seir-weather #warnPanelMy .myWarningBody{padding:0!important;background:transparent!important}
+[data-mode=dark] body.seir-weather #warnPanelMy .myWarningSection{background:var(--paper2)!important}
+[data-mode=dark] body.seir-weather #warnPanelMy :is(.myBulletinTime>div,.myMetric,.myAreaTag){background:var(--ss)!important}
+[data-mode=dark] body.seir-weather #warnPanelMy :is(.mySectionIndicator,.mySectionCode){background:var(--st)!important;color:var(--sa)!important;border-color:var(--accentLine)!important}
+[data-mode=dark] body.seir-weather #warnPanelMy :is(.myBulletinTime strong,.myWarningSectionTop strong,.myAreaCaption,.myAreaTag,.myDivisionName,.myOriginalNotice>div){color:var(--si)!important}
+[data-mode=dark] body.seir-weather #warnPanelMy :is(.myBulletinTime small,.myWarningSectionTop span:not(.mySectionIndicator),.myMetric small,.myAreaCaption span,.mySectionDescription,.myLandSummary,.myDivisionName span,.myOriginalNotice summary::after){color:var(--sm)!important}
+[data-mode=dark] body.seir-weather #warnPanelMy .myMetric strong{color:#b9d7ff!important}
+[data-mode=dark] body.seir-weather #warnings :is(.warningCardHead,.twAllAlertCardHeader){border-color:var(--sl)!important}
+[data-mode=dark] body.seir-weather #warnings .warningTag{
+ color:color-mix(in srgb,var(--warning-tone,var(--sa)) 55%,white)!important;
+ background:color-mix(in srgb,var(--warning-tone,var(--sa)) 15%,var(--ss))!important;
+ border-color:color-mix(in srgb,var(--warning-tone,var(--sa)) 60%,var(--sl))!important
+}
+[data-mode=dark] body.seir-weather #warnings .warningTag.wind{--warning-tone:#6f9fff}
+[data-mode=dark] body.seir-weather #warnings .warningTag.rain{--warning-tone:#53b8ef}
+[data-mode=dark] body.seir-weather #warnings .warningTag.sea{--warning-tone:#ffb573}
+[data-mode=dark] body.seir-weather #warnings .warningTag.tc{--warning-tone:#ff969b}
+[data-mode=dark] body.seir-weather #warnings :is(.warningCount,.warningStat,.sharedMapFoot span:last-child,.sharedMapTitleWrap p,.sharedLegendHongKong .sharedMapLegend span,.warningHint){color:var(--sm)!important}
+[data-mode=dark] body.seir-weather #warnings :is(.warningFilter,.warningSearch,.warningSelect,.sharedMapReset){background:var(--paper2)!important;border-color:var(--sl)!important;color:var(--si)!important}
+[data-mode=dark] body.seir-weather #tracker :is(.trackGalleryHead,.trackGalleryBody,.trackMapMeta,.trackMapFrame:not(.trackImageOnly),.legendItem,.tyForecastAnimControl:not(.running),.tyForecastAnimControl:not(.running) .tyForecastAnimIcon){
+ background:var(--paper2)!important;border-color:var(--sl)!important;color:var(--si)!important;box-shadow:none!important
+}
+[data-mode=dark] body.seir-weather #tracker :is(.trackMapMeta h4,.trackGalleryHead strong){color:var(--si)!important}
+[data-mode=dark] body.seir-weather #tracker :is(.trackMapMeta p,.trackMapMeta .right,.trackGalleryNote,.trackGalleryHead span){color:var(--sm)!important}
+[data-mode=dark] body.seir-weather #tracker :is(.mapExpandBtn,.map-expand-control,.tyForecastAnimControl){border-color:var(--sl)!important}
+[data-mode=dark] .ty-gif-progress{background:var(--ss);border-color:var(--sl);color:var(--si)}
+[data-mode=dark] .ty-gif-progress :is(.ty-gif-message,button){color:var(--sm)}
+[data-mode=dark] .ty-gif-progress progress,[data-mode=dark] .ty-gif-progress progress::-webkit-progress-bar{background:var(--paper2)}
+[data-mode=dark] .ty-gif-progress .ty-gif-progress-head i{background:var(--st);color:var(--sa)}
+[data-mode=dark] #shareExportModal .shareStormMark{border-color:var(--accentLine)}
+
+[data-mode=dark] body.seir-weather #warnPanelMy .myOriginalNotice>div{border-color:var(--sl)!important}
+[data-mode=dark] body.seir-weather #warnPanelMy :is(.myOriginalNotice summary,.myWholeStateLabel){color:var(--sa)!important}
+[data-mode=dark] body.seir-weather #warnings :is(.warningInfoBelowHead p,.sharedInfoHeading p,.warningMeta,.warningDesc,.warningMono,.warningFoot){color:var(--sm)!important}
+[data-mode=dark] body.seir-weather #warnings :is(.warningMono,.warningMetaGrid>div,.warningSimpleList,.warningTable,.warningMetaItem){background:var(--paper2)!important;border-color:var(--sl)!important}
+[data-mode=dark] body.seir-weather #warnings .sharedRegionFilter:not(.is-active):hover{color:var(--si)!important}
+[data-mode=dark] body.seir-weather #tracker :is(.trackerMeta,.trackerHead .hint,.trackFallbackLabel){color:var(--sm)!important}
+[data-mode=dark] body.seir-weather #tracker .trackFallbackLabel{background:var(--paper2)!important;border-color:var(--sl)!important}
+[data-mode=dark] #shareExportModal .shareOption small{color:var(--sm)!important}
+[data-mode=dark] #shareExportModal select:disabled{opacity:.6}
+</style>
+
+<style id="seir-export-result-style">
+#seirExportResult{box-sizing:border-box;width:min(680px,calc(100% - 28px));max-height:calc(100dvh - 26px);overflow:auto;padding:0;border-radius:20px;border:1px solid var(--sl);background:var(--ss);color:var(--si);box-shadow:0 24px 80px #060b284d;font-family:var(--site-font);z-index:100000}
+#seirExportResult::backdrop{background:#080d24a0;backdrop-filter:blur(3px)}
+#seirExportResult .serHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 12px}
+#seirExportResult h2{margin:0;font-size:20px;color:var(--si);line-height:1.4}
+#seirExportResult .serMeta{font-size:12px;color:var(--sm);margin:4px 0 0;overflow-wrap:anywhere}
+#seirExportResult .serClose{padding:0;width:34px;height:34px;font-size:23px;line-height:1;border-radius:10px}
+#seirExportResult .serPreview{margin:0 22px;background:var(--paper2);border:1px solid var(--sl);border-radius:13px;min-height:100px;max-height:55dvh;display:grid;place-items:center;overflow:hidden}
+#seirExportResult .serPreview :is(img,video){display:block;max-width:100%;max-height:53dvh;object-fit:contain;width:auto;height:auto}
+#seirExportResult .serActions{display:flex;flex-wrap:wrap;gap:9px;padding:14px 22px 8px}
+#seirExportResult button{font:700 14px/1.4 var(--site-font);border:1px solid var(--sl);border-radius:11px;background:var(--paper2);color:var(--si);padding:11px 17px;cursor:pointer}
+#seirExportResult .serActions button{flex:1;white-space:nowrap}
+#seirExportResult .serPrimary{background:var(--sa);color:var(--contrast);border-color:transparent}
+#seirExportResult button:disabled{opacity:.55;cursor:wait}
+#seirExportResult .serStatus{color:var(--sm);font-size:12px;line-height:1.6;margin:0;padding:0 22px 18px;min-height:20px}
+#seirExportResult .serStatus[data-state="success"]{color:var(--sa);font-weight:700}
+#seirExportResult .serStatus[data-state="error"]{color:var(--si);font-weight:650}
+#seirExportResult [hidden]{display:none!important}
+@media(max-width:480px){#seirExportResult .serHead{padding:16px 15px 10px}#seirExportResult .serPreview{margin:0 15px}#seirExportResult .serActions{padding:12px 15px 8px}#seirExportResult .serStatus{padding:0 15px 14px}}
+</style>
+
+<script id="seir-export-result">
+/* Keep the generated original in memory: clipboard and download operate on the same Blob.
+   Clipboard writes happen only from an explicit click, after asynchronous generation. */
+window.SeirExport=(()=>{
+ let dialog, current, previewURL, opener;
+ const status=(message,state='')=>{const el=dialog.querySelector('.serStatus');el.textContent=message;el.dataset.state=state};
+ function ensure(){
+  if(dialog)return;
+  dialog=document.createElement('dialog');dialog.id='seirExportResult';dialog.setAttribute('aria-labelledby','seirExportTitle');
+  dialog.innerHTML='<div class="serHead"><div><h2 id="seirExportTitle">生成完成</h2><p class="serMeta"></p></div><button type="button" class="serClose" aria-label="關閉">×</button></div><div class="serPreview"></div><div class="serActions"><button type="button" class="serPrimary serCopy">複製圖片</button><button type="button" class="serDownload">下載 PNG</button></div><p class="serStatus" role="status" aria-live="polite"></p>';
+  document.body.append(dialog);
+  dialog.querySelector('.serClose').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+  dialog.addEventListener('close',()=>{if(previewURL)URL.revokeObjectURL(previewURL);previewURL=null;current=null;dialog.querySelector('.serPreview').replaceChildren();if(opener?.isConnected)opener.focus()});
+  dialog.querySelector('.serDownload').addEventListener('click',()=>{
+   if(!current)return;
+   const url=URL.createObjectURL(current.blob),a=document.createElement('a');a.href=url;a.download=current.filename;
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+   status('已開始下載原始檔案。','success');
+  });
+  dialog.querySelector('.serCopy').addEventListener('click',async()=>{
+   const item=current;if(!item)return;
+   const button=dialog.querySelector('.serCopy');button.disabled=true;
+   try{
+    if(!window.isSecureContext||!navigator.clipboard?.write||!window.ClipboardItem)throw Error('unavailable');
+    if(ClipboardItem.supports&&!ClipboardItem.supports(item.blob.type))throw Error('unsupported');
+    await navigator.clipboard.write([new ClipboardItem({[item.blob.type]:item.blob})]);
+    if(current===item)status(item.blob.type==='image/gif'?'已複製 GIF 動畫，可貼到支援的應用程式。':'已複製圖片，可直接貼上。','success');
+   }catch(e){if(current===item)status(item.blob.type==='image/gif'?'此瀏覽器不支援直接複製動畫 GIF，請下載 GIF 後傳送，才能保留動畫。':'剪貼簿無法使用。請授予權限或使用 HTTPS 網站；也可直接下載 PNG。','error')}
+   finally{button.disabled=false}
+  });
+ }
+ async function show(source,filename){
+  try{
+   const blob=source instanceof Blob?source:await (await fetch(source)).blob();
+   if(!blob.size)throw Error('檔案為空');
+   ensure();if(previewURL)URL.revokeObjectURL(previewURL);
+   if(!dialog.open)opener=document.activeElement;
+   current={blob,filename};previewURL=URL.createObjectURL(blob);
+   const gif=blob.type==='image/gif',image=blob.type.startsWith('image/'),extension=filename.split('.').at(-1).toUpperCase();
+   const preview=document.createElement(image?'img':'video');preview.src=previewURL;
+   if(image)preview.alt=filename;else{preview.controls=true;preview.playsInline=true;preview.preload='metadata';}
+   dialog.querySelector('.serPreview').replaceChildren(preview);
+   dialog.querySelector('h2').textContent=gif?'GIF 動畫已生成':image?'圖片已生成':'影片已生成';
+   dialog.querySelector('.serMeta').textContent=filename+' · '+(blob.size/1048576).toFixed(2)+' MB';
+   const copy=dialog.querySelector('.serCopy');copy.hidden=!image;copy.disabled=false;copy.textContent=gif?'複製 GIF':'複製圖片';
+   dialog.querySelector('.serDownload').textContent='下載 '+extension;
+   status(gif?'若瀏覽器不支援 GIF 剪貼簿，請下載原始動畫。':image?'可直接複製或下載原始 PNG。':'下載保留原始影片畫質。');
+   if(!dialog.open)dialog.showModal();
+  }catch(e){console.error('[Export preview]',e);alert('匯出預覽失敗：'+(e?.message||e))}
+ }
+ return {show};
+})();
+</script>
+</body>
 </html>
