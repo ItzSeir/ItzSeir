@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>筱風｜地震情報</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0MCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQwIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGFyaWEtaGlkZGVuPSJ0cnVlIiA+PGcgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDI0IDIwKSIgPjxwYXRoIGQ9Ik0zIDEyUTExIDMgMjMgN1Q0NSA1UTM4IDE4IDIzIDEzVDMgMTJNMSAyM1E5IDE0IDIyIDE4VDQ2IDE2UTM4IDI5IDIyIDI0VDEgMjNNNiAzM1ExMiAyNiAyMSAyOVQzOCAyOFEzMSAzOCAyMSAzNVQ2IDMzIiBmaWxsPSIjMTg4OTdmIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgLz48L2c+PGNpcmNsZSBjeD0iNDEiIGN5PSIzMSIgcj0iMy42IiBmaWxsPSIjZjg2YTNkIiAgLz48L3N2Zz4=">
+<link rel="icon" href="assets/ItzSeirProfile.png" type="image/png">
 <link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -1488,12 +1488,89 @@ body[class] #sitebar .brand svg{display:block;flex:none}
 body[class] .page>.section{backdrop-filter:none!important}
 body[class] .page:has(.shareModal:not([hidden])),body[class] .page:has(.mapExpanded){z-index:3000!important}
 body[class] .page:has(.mapExpanded){position:relative}
-</style></head>
+</style><script id="report-design">/* Report drawing primitives. All layout units are independent of PNG density. */
+window.SeirPrint=(()=>{
+ const navy='#171e3e',ink='#182449',sub='#566688',line='#d9e1f2',paper='#f2f5fc',blue='#485acc',lav='#aab7ff',coral='#ff9985';
+ const fonts='"Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif';
+ const font=(c,size,w=600)=>c.font=Math.round(w/100)*100+' '+Number(size.toFixed(1))+'px '+fonts;
+ const clean=v=>String(v??'').replace(/\s+/g,' ').trim();
+ async function ready(){
+  if(!document.fonts?.load)return;
+  const timeout=new Promise(r=>setTimeout(r,2400));
+  await Promise.race([timeout,Promise.allSettled([400,700,900].map(w=>document.fonts.load(w+' 24px '+fonts,'筱風 地震 颱風 警報 2026')))]);
+ }
+ function rect(c,x,y,w,h,r,fill,border,width=1.4){
+  c.save();c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill()}
+  if(border){c.strokeStyle=border;c.lineWidth=width;c.stroke()}c.restore();
+ }
+ function rule(c,x,y,w,color=line,h=1.5){c.save();c.fillStyle=color;c.fillRect(x,y,w,h);c.restore()}
+ function dot(c,x,y,r,color){c.save();c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill();c.restore()}
+ function fit(c,s,max){
+  if(c.measureText(s).width<=max)return s;
+  let parts=Array.from(s),l=0,r=parts.length;
+  while(l<r){const m=Math.ceil((l+r)/2);if(c.measureText(parts.slice(0,m).join('')+'…').width<=max)l=m;else r=m-1}
+  return parts.slice(0,l).join('')+'…';
+ }
+ function text(c,value,x,y,size=20,color=ink,weight=700,width=3000,align='left',min=size){
+  c.save();const s=clean(value)||'—';font(c,size,weight);
+  while(size>min&&c.measureText(s).width>width)font(c,--size,weight);
+  c.fillStyle=color;c.textBaseline='alphabetic';c.textAlign=align;
+  c.fillText(fit(c,s,width),x,y);c.restore()
+ }
+ function wrap(c,s,width,size,weight=600,limit=3){
+  font(c,size,weight);let rest=clean(s),rows=[];
+  while(rest&&rows.length<limit){
+   if(rows.length===limit-1||c.measureText(rest).width<=width){rows.push(fit(c,rest,width));break}
+   let row='';for(const a of rest){if(row&&c.measureText(row+a).width>width)break;row+=a}
+   const idx=row.lastIndexOf(' ');if(idx>row.length*.65&&/[A-Za-z]/.test(row.slice(idx)))row=row.slice(0,idx);
+   rows.push(row);rest=rest.slice(row.length).trimStart()
+  }return rows
+ }
+ function base(c,W,H,scale=1){
+  c.canvas.width=Math.ceil(W*scale);c.canvas.height=Math.ceil(H*scale);
+  c.setTransform(scale,0,0,scale,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';rule(c,0,0,W,paper,H)
+ }
+ function banner(c,W,H,color=lav){
+  c.save();c.beginPath();c.rect(0,0,W,H);c.clip();
+  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#151a36');g.addColorStop(.56,'#262e60');g.addColorStop(1,'#323a76');rule(c,0,0,W,g,H);
+  c.strokeStyle='rgba(170,191,255,.13)';c.lineWidth=H*.007;
+  for(let i=0;i<13;i++){
+   c.beginPath();c.ellipse(W*.57,H*1.42,H*(.84+i*.14),H*(.5+i*.072),-.48,0,Math.PI*2);c.stroke()
+  }
+  for(let i=0;i<14;i++)for(let j=0;j<7;j++)dot(c,W-10-i*H*.085,j*H*.08+6,H*.007,'#a7b8ff35');
+  rule(c,0,H-5,W,color,5);rule(c,0,H-5,W*.14,coral,5);rule(c,W*.14,H-5,W*.06,'#ffd17d',5);
+  c.restore()
+ }
+ function header(c,W,H,tag,title,desc,metrics=[],space=.53,theme=lav){
+  const q=H/180,margin=36*q,left=metrics.length?W*space:W-margin;
+  banner(c,W,H,theme);
+  dot(c,margin+6*q,34*q,6*q,theme);text(c,tag,margin+23*q,41*q,19*q,'#c9d5ff',750,left-margin-28*q);
+  text(c,title,margin,104*q,45*q,'#ffffff',900,left-margin-18*q,'left',28*q);
+  text(c,desc,margin,146*q,21*q,'#d5dffc',550,left-margin-18*q,'left',16*q);
+  const slot=(W-left-margin)/metrics.length;
+  metrics.forEach(([k,v,clr],i)=>{
+   const x=left+i*slot;
+   rule(c,x,40*q,1.5*q,'#ffffff35',94*q);
+   text(c,k,x+23*q,67*q,19*q,'#d3dcff',650,slot-30*q);
+   text(c,v,x+23*q,119*q,34*q,clr||'#fff',850,slot-29*q,'left',19*q)
+  });
+ }
+ function foot(c,W,H,source,note='',pad=36){
+  rule(c,pad,H-61,W-2*pad);text(c,source,pad,H-23,17,sub,600,W*.62-pad,'left',14);
+  text(c,note||'筱風  /  ItzSeir',W-pad,H-23,17,sub,650,W*.37-pad,'right',13)
+ }
+ function section(c,x,y,t,info='',right=0){
+  rect(c,x,y-21,6,24,3,blue);text(c,t,x+18,y,24,ink,800);
+  if(info)text(c,info,right,y,17,sub,600,Math.max(130,right-x-210),'right',14)
+ }
+ return {navy,ink,sub,line,paper,blue,lav,coral,font,clean,ready,rect,rule,dot,fit,text,wrap,base,banner,header,foot,section}
+})();
+</script></head>
 <body class="seir-earthquake">
-<header id="sitebar"><div class="site-inner"><a class="brand" href="index.html" aria-label="筱風 ItzSeir 首頁">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 40" width="48" height="40" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><g transform="rotate(-12 24 20)" ><path d="M3 12Q11 3 23 7T45 5Q38 18 23 13T3 12M1 23Q9 14 22 18T46 16Q38 29 22 24T1 23M6 33Q12 26 21 29T38 28Q31 38 21 35T6 33" fill="currentColor" stroke="none" stroke-width="0" /></g><circle cx="41" cy="31" r="3.6" fill="#f86a3d"  /></svg>
-      筱風 <span>ItzSeir</span>
-    </a><nav id="siteLinks" aria-label="主選單"><a href="index.html">首頁</a><a href="cover.html">翻唱</a><a href="memories.html">記憶專區</a><a href="weather.html">天氣情報</a><a href="earthquake.html" aria-current="page">地震情報</a></nav><div class="actions"><button id="siteTheme" aria-label="切換色彩模式"></button><button id="siteMenu" aria-controls="siteLinks" aria-label="開啟選單"></button></div></div></header><script>(()=>{
+<header id="sitebar"><div class="site-inner"><a class="brand" href="index.html" aria-label="筱風 ItzSeir 個人空間首頁">
+ <img class="avatar" src="assets/ItzSeirProfile.png" alt="" width="48" height="48" fetchpriority="high">
+ <span class="identity"><strong>筱風 <i>/</i> ItzSeir</strong><small>個人空間</small></span>
+</a><nav id="siteLinks" aria-label="主選單"><a href="index.html">首頁</a><a href="cover.html">翻唱</a><a href="memories.html">記憶專區</a><a href="weather.html">天氣情報</a><a href="earthquake.html" aria-current="page">地震情報</a></nav><div class="actions"><button id="siteTheme" aria-label="切換色彩模式"></button><button id="siteMenu" aria-controls="siteLinks" aria-label="開啟選單"></button></div></div></header><script>(()=>{
  const btn=document.getElementById('siteMenu'),nav=document.getElementById('siteLinks'),theme=document.getElementById('siteTheme'),root=document.documentElement;
  function menu(open){
   nav.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));
@@ -1518,10 +1595,10 @@ body[class] .page:has(.mapExpanded){position:relative}
 })();
 </script>
 <main class="page">
-<div id="siteAnnouncement"></div>
+<div id="siteAnnouncement" role="region" aria-label="網站公告" hidden></div>
 <section class="section" id="tracker">
 <header class="eqTitle" id="top">
-<div><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 134" width="208" height="134" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><g transform="translate(106 66)" ><circle cx="0" cy="0" r="14" fill="none"  stroke="#18897f" stroke-width="1.6" opacity="1"/><circle cx="0" cy="0" r="24" fill="none"  stroke="#18897f" stroke-width="1.6" opacity="0.88"/><circle cx="0" cy="0" r="34" fill="none"  stroke="#18897f" stroke-width="1.6" opacity="0.76"/><circle cx="0" cy="0" r="44" fill="none"  stroke="#18897f" stroke-width="1.6" opacity="0.64"/><circle cx="0" cy="0" r="54" fill="none"  stroke="#18897f" stroke-width="1.6" opacity="0.52"/><circle cx="0" cy="0" r="29" fill="#f86a3d" stroke="#162f32" stroke-width="2.6" /></g><path d="M8 69h39l7 -9 7 9 5 -18 5 24 10 -7 4 13 6 -29 7 46 8 -76 9 90 9 -68 7 41 6 -21 8 5 6 -20 6 20h42" fill="none" stroke="#162f32" stroke-width="3.2" /><circle cx="197" cy="69" r="5" fill="#ffc957" stroke="#162f32" stroke-width="2" /><g transform="translate(32 40) scale(0.375)" ><path d="M0 -26 Q3 -4 21 0 Q3 2 0 26 Q-3 3 -21 0 Q-3 -4 0 -26" fill="#fff8df" stroke="#162f32" stroke-width="4.2666666666666675" /></g></svg><span id="trackerTitle">台灣地震情報</span></h1><p id="trackerSource">資料來源：中央氣象署 Open Data</p></div>
+<div><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 134" width="208" height="134" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><g transform="translate(106 66)" ><circle cx="0" cy="0" r="14" fill="none"  stroke="#5964be" stroke-width="1.6" opacity="1"/><circle cx="0" cy="0" r="24" fill="none"  stroke="#5964be" stroke-width="1.6" opacity="0.88"/><circle cx="0" cy="0" r="34" fill="none"  stroke="#5964be" stroke-width="1.6" opacity="0.76"/><circle cx="0" cy="0" r="44" fill="none"  stroke="#5964be" stroke-width="1.6" opacity="0.64"/><circle cx="0" cy="0" r="54" fill="none"  stroke="#5964be" stroke-width="1.6" opacity="0.52"/><circle cx="0" cy="0" r="29" fill="#ff8069" stroke="#171b39" stroke-width="2.6" /></g><path d="M8 69h39l7 -9 7 9 5 -18 5 24 10 -7 4 13 6 -29 7 46 8 -76 9 90 9 -68 7 41 6 -21 8 5 6 -20 6 20h42" fill="none" stroke="#171b39" stroke-width="3.2" /><circle cx="197" cy="69" r="5" fill="#ffcb77" stroke="#171b39" stroke-width="2" /><g transform="translate(32 40) scale(0.375)" ><path d="M0 -26 Q3 -4 21 0 Q3 2 0 26 Q-3 3 -21 0 Q-3 -4 0 -26" fill="#fff3df" stroke="#171b39" stroke-width="4.2666666666666675" /></g></svg><span id="trackerTitle">台灣地震情報</span></h1><p id="trackerSource">資料來源：中央氣象署 Open Data</p></div>
 <div aria-label="地震資料地區" class="countrySwitch" role="group">
 <button class="countryTab active" data-country="taiwan" id="tabTaiwan" type="button">台灣</button>
 <button class="countryTab" data-country="malaysia" id="tabMalaysia" type="button">馬來西亞</button>
@@ -2640,6 +2717,58 @@ body[class] .page:has(.mapExpanded){position:relative}
       return window.html2canvas;
     }
 
+function earthquakeReport(ctx,mapCanvas,{my,rows,epi,mag,depth,time,maxLabel,reportType,count,stations,legend,partial=false}){
+ const P=window.SeirPrint,{rect,rule,dot,text,section,ink,sub,blue,line}=P;
+ const W=1800,top=212,margin=34,mapW=1110,mapH=Math.round(mapW*mapCanvas.height/mapCanvas.width),
+   split=margin+mapW+24,rw=W-split-margin,cols=my?1:2,nr=Math.ceil(rows.length/cols),
+   boardH=Math.max(854,157+nr*(my?45:51)),H=top+boardH+83;
+ P.base(ctx,W,H,Math.min(2,Math.sqrt(14500000/(W*H))));
+ const metrics=[['規模',mag==null?'—':'M '+mag.toFixed(1),'#ffd28a'],[my?'選定州屬':'最大震度',maxLabel||'—'],['震源深度',depth!=null?depth+' km':'—']];
+ P.header(ctx,W,184,(my?'馬來西亞地震':'台灣地震')+'   /   '+(my?'選定地震':reportType),
+  epi.location||(my?maxLabel:'震央位置未提供'),time,metrics,.54,'#b2bcff');
+ const gps=(n,a,b)=>Number.isFinite(n)?Math.abs(n).toFixed(2)+'°'+(n<0?b:a):'—';
+ section(ctx,margin,top+27,my?'地震分布':'震央與測站震度',
+   '選定震央   '+gps(epi.lat,'N','S')+'   '+gps(epi.lon,'E','W'),margin+mapW);
+ const yy=top+49;
+ rect(ctx,margin,yy,mapW,mapH,16,'#e3e9f7',line);
+ ctx.save();ctx.beginPath();ctx.roundRect(margin,yy,mapW,mapH,16);ctx.clip();
+ ctx.drawImage(mapCanvas,margin,yy,mapW,mapH);ctx.restore();
+ const gy=yy+mapH+18;
+ if(my){
+  rect(ctx,margin,gy,mapW,65,14,'#e6ebfc');
+  text(ctx,'地圖上的顏色對應各州屬，右側統計涵蓋整份資料集。',margin+23,gy+41,20,ink,600,mapW-46);
+ }else{
+  rect(ctx,margin,gy,mapW,65,14,'#fff',line);
+  text(ctx,'震度',margin+22,gy+41,20,ink,800);
+  legend.forEach(([k,col],i)=>{
+   let x=margin+103+i*((mapW-106)/legend.length);
+   rect(ctx,x,gy+22,21,21,5,col);text(ctx,k,x+31,gy+41,20,ink,750,49);
+  });
+ }
+ rect(ctx,split,top,rw,boardH,19,'#fff',line);
+ const x=split+25,right=W-margin-25;
+ section(ctx,x,top+47,my?'各州地震統計':'縣市最大震度',my?count+' 筆地震':rows.length+' 縣市　'+stations+' 個測站',right);
+ rule(ctx,x,top+69,rw-50);
+ const rowW=(rw-50-(cols-1)*22)/cols;
+ for(let i=0;i<cols;i++){
+  const xx=x+i*(rowW+22);
+  text(ctx,my?'州屬':'縣市',xx+7,top+104,18,sub,650);
+  if(my)text(ctx,'筆數',right-134,top+104,18,sub,650,78,'right');
+  text(ctx,my?'最大規模':'震度',xx+rowW-9,top+104,18,sub,650,94,'right');
+ }
+ if(!nr)text(ctx,my?'尚無州屬統計':'尚無測站資料',x,top+168,21,sub,600);
+ const lh=Math.min(my?65:76,(boardH-145)/Math.max(1,nr));
+ rows.forEach((item,i)=>{
+  const xx=x+Math.floor(i/nr)*(rowW+22), yy=top+121+(i%nr)*lh;
+  if(i%nr%2===0)rect(ctx,xx,yy,rowW,lh-3,10,'#f2f5fc');
+  dot(ctx,xx+18,yy+lh/2-1,7,item.color);
+  text(ctx,item.county,xx+36,yy+lh/2+6,21,ink,700,rowW-(my?245:114),'left',16);
+  if(my)text(ctx,item.count,right-134,yy+lh/2+6,21,blue,800,83,'right');
+  text(ctx,item.label,xx+rowW-10,yy+lh/2+7,23,ink,800,my?110:70,'right',17);
+ });
+ P.foot(ctx,W,H,(my?'資料來源  Malaysia Earthquake Dataset':'資料來源  中央氣象署 CWA')+'   ·   © Mapbox © OpenStreetMap',partial?'底圖可能未完整載入   /   ItzSeir':'筱風  /  ItzSeir');
+}
+
     async function exportSelectedPng(){
       const eq = cachedAll[currentIndex];
       if(!eq){ alert('目前沒有選中的地震資料'); return; }
@@ -2655,9 +2784,12 @@ body[class] .page:has(.mapExpanded){position:relative}
 
       try{
         const stations = getIntensityStations(eq);
-        const countyRows = activeCountry === "malaysia"
-          ? buildMalaysiaStateSummary().slice(0, 12).map(r => ({ county:r.state, label:`${r.count} 筆`, bucket:null, _color:getMalaysiaStateColor(r.state) }))
-          : buildCountyMax(stations).slice(0, 12);
+        const my=eq?._kind==='malaysia';
+        const rows=my ? buildMalaysiaStateSummary().map(r=>({county:r.state,count:r.count,label:r.maxMag==null?'—':'M '+r.maxMag.toFixed(1),color:getMalaysiaStateColor(r.state)}))
+          :buildCountyMax(stations).map(r=>({...r,color:intensityColor(r.label,r.bucket)}));
+        const count=rows.reduce((n,r)=>n+(r.count||0),0);
+        const legend=['0','1','2','3','4','5-','5+','6-','6+','7-','7+'].map(k=>[k,palette[k]]);
+        await window.SeirPrint.ready();
         const epi = getEpicenter(eq);
         const mag = getMagnitude(eq);
         const depth = getDepth(eq);
@@ -2665,9 +2797,7 @@ body[class] .page:has(.mapExpanded){position:relative}
         const maxLabel = activeCountry === 'malaysia' ? (eq?._state || '—') : (getMaxIntensityLabel(stations) || '—');
         const reportType = eq?._kind === 'malaysia' ? '馬來西亞地震資料' : (eq?._kind === 'local' ? '小區域地震報告' : '顯著有感地震報告');
 
-        const W = 1600;
-        const H = 900;
-        const EXPORT_SCALE = 2;
+
         const EXPORT_MAP_W = 1200;
         const EXPORT_MAP_H = 798;
 
@@ -2783,322 +2913,17 @@ body[class] .page:has(.mapExpanded){position:relative}
           logging:false
         });
 
+        const tiles=[...mapEl.querySelectorAll('.leaflet-tile')];
+        const partial=!tiles.length||tiles.some(img=>!img.complete||!img.naturalWidth);
         restoreMap();
         restoreMap = null;
-
-        const canvas = document.createElement('canvas');
-        canvas.width = W * EXPORT_SCALE;
-        canvas.height = H * EXPORT_SCALE;
-        const ctx = canvas.getContext('2d');
-        ctx.scale(EXPORT_SCALE, EXPORT_SCALE);
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-
-        if(activeCountry === "malaysia" && eq?._kind === "malaysia"){
-          const MY_W = 1200;
-          const MY_MARGIN = 28;
-          const MY_GAP = 12;
-          const MY_LEGEND_H = 82;
-          const MY_MAP_W = MY_W - MY_MARGIN * 2;
-          const sourceAspect = mapCanvas.width / mapCanvas.height;
-          const MY_MAP_H = Math.round(MY_MAP_W / sourceAspect);
-          const MY_H = MY_MARGIN + MY_MAP_H + MY_GAP + MY_LEGEND_H + MY_MARGIN;
-
-          const myCanvas = document.createElement('canvas');
-          myCanvas.width = MY_W * EXPORT_SCALE;
-          myCanvas.height = MY_H * EXPORT_SCALE;
-          const myCtx = myCanvas.getContext('2d');
-          myCtx.scale(EXPORT_SCALE, EXPORT_SCALE);
-          myCtx.imageSmoothingEnabled = true;
-          myCtx.imageSmoothingQuality = 'high';
-
-          const bg = myCtx.createLinearGradient(0, 0, MY_W, MY_H);
-          bg.addColorStop(0, '#edf8f9');
-          bg.addColorStop(1, '#f8fbfc');
-          myCtx.fillStyle = bg;
-          myCtx.fillRect(0, 0, MY_W, MY_H);
-
-          const mapX = MY_MARGIN;
-          const mapY = MY_MARGIN;
-          const mapW = MY_MAP_W;
-          const mapH = MY_MAP_H;
-          const legendX = MY_MARGIN;
-          const legendY = mapY + mapH + MY_GAP;
-          const legendW = MY_MAP_W;
-          const legendH = MY_LEGEND_H;
-
-          fillRoundRect(myCtx, mapX, mapY, mapW, mapH, 22, '#e8f6f8', 'rgba(15,76,92,.14)');
-          myCtx.save();
-          drawRoundRect(myCtx, mapX, mapY, mapW, mapH, 22);
-          myCtx.clip();
-          myCtx.drawImage(
-            mapCanvas,
-            0, 0, mapCanvas.width, mapCanvas.height,
-            mapX, mapY, mapW, mapH
-          );
-          myCtx.restore();
-
-          fillRoundRect(myCtx, legendX, legendY, legendW, legendH, 18, 'rgba(255,255,255,.98)', 'rgba(25,42,58,.10)');
-          myCtx.fillStyle = '#102f40';
-          myCtx.font = '900 15px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-          myCtx.fillText('州屬圖例', legendX + 16, legendY + 24);
-
-          const legendRows = buildMalaysiaStateSummary().map(r => ({
-            state:r.state,
-            color:getMalaysiaStateColor(r.state)
-          }));
-
-          const startX = legendX + 16;
-          const baseY = legendY + 54;
-          const maxX = legendX + legendW - 16;
-          let x = startX;
-          let y = baseY;
-
-          legendRows.forEach((item) => {
-            myCtx.font = '900 11px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-            const textW = myCtx.measureText(item.state).width;
-            const itemW = 18 + textW + 16;
-            if(x + itemW > maxX){
-              x = startX;
-              y += 20;
-            }
-            myCtx.fillStyle = item.color;
-            myCtx.beginPath();
-            myCtx.arc(x + 6, y - 4, 5.5, 0, Math.PI * 2);
-            myCtx.fill();
-            myCtx.fillStyle = '#102f40';
-            myCtx.fillText(item.state, x + 17, y);
-            x += itemW + 10;
-          });
-
-          const a = document.createElement('a');
-          const safeTime = time.replace(/[^0-9]/g, '').slice(0, 12) || 'earthquake';
-          a.download = `earthquake_malaysia_map_${safeTime}.png`;
-          a.href = myCanvas.toDataURL('image/png');
-          a.click();
-          return;
-        }
-
-        const bg = ctx.createLinearGradient(0, 0, W, H);
-        bg.addColorStop(0, '#dff3f4');
-        bg.addColorStop(.55, '#edf8f9');
-        bg.addColorStop(1, '#f8fbfc');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, W, H);
-
-        const leftX = 48;
-        const topY = 36;
-        const leftW = 320;
-        const gap = 24;
-        const rightX = leftX + leftW + gap;
-        const rightW = W - rightX - 48;
-        const cardH = H - 72;
-
-        fillRoundRect(ctx, leftX, topY, leftW, cardH, 26, 'rgba(255,255,255,.97)', 'rgba(25,42,58,.14)');
-        fillRoundRect(ctx, rightX, topY, rightW, cardH, 26, 'rgba(255,255,255,.94)', 'rgba(25,42,58,.14)');
-
-        /* 左側資訊卡 */
-        ctx.fillStyle = '#0f4c5c';
-        ctx.font = '900 26px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-        ctx.fillText(reportType, leftX + 26, topY + 47);
-
-        fillRoundRect(ctx, leftX + 24, topY + 66, leftW - 48, 84, 19,
-          'rgba(15,76,92,.055)', 'rgba(15,76,92,.11)');
-        ctx.fillStyle = '#0f4c5c';
-        ctx.beginPath();
-        ctx.arc(leftX + 50, topY + 102, 13, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#fff';
-        ctx.beginPath();
-        ctx.arc(leftX + 50, topY + 102, 4.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#102f40';
-        ctx.font = '900 17px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-        wrapCanvasText(ctx, epi.location || '—', leftX + 70, topY + 93, leftW - 102, 22, 2);
-
-        fillRoundRect(ctx, leftX + 24, topY + 160, leftW - 48, 44, 22,
-          'rgba(42,157,143,.10)', 'rgba(42,157,143,.15)');
-        ctx.strokeStyle = '#0f4c5c';
-        ctx.lineWidth = 2.6;
-        ctx.beginPath();
-        ctx.arc(leftX + 48, topY + 182, 10, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(leftX + 48, topY + 182);
-        ctx.lineTo(leftX + 48, topY + 176);
-        ctx.moveTo(leftX + 48, topY + 182);
-        ctx.lineTo(leftX + 54, topY + 186);
-        ctx.stroke();
-        ctx.fillStyle = '#102f40';
-        ctx.font = '900 14px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-        ctx.fillText(time, leftX + 67, topY + 188);
-
-        const magY = topY + 224;
-        fillRoundRect(ctx, leftX + 24, magY, leftW - 48, 84, 18,
-          '#f7fbfc', 'rgba(25,42,58,.11)');
-        ctx.fillStyle = magnitudeColor(mag);
-        ctx.font = '900 34px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-        ctx.fillText(mag != null ? `M${mag.toFixed(1)}` : 'M—', leftX + 45, magY + 54);
-        ctx.fillStyle = '#102f40';
-        ctx.font = '900 18px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-        ctx.fillText(activeCountry === 'malaysia' ? `州屬 ${maxLabel || '—'}` : (maxLabel !== '—' ? `最大震度 ${maxLabel}` : '最大震度 —'), leftX + 138, magY + 50);
-
-        const statGap = 10;
-        const statW = (leftW - 48 - statGap) / 2;
-        function statCard(label, value, x, y){
-          fillRoundRect(ctx, x, y, statW, 62, 14, '#fff', 'rgba(25,42,58,.11)');
-          ctx.fillStyle = '#6a7d89';
-          ctx.font = '900 12px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-          ctx.fillText(label, x + 14, y + 22);
-          ctx.fillStyle = '#102f40';
-          ctx.font = '900 15px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-          ctx.fillText(value, x + 14, y + 48);
-        }
-
-        const statY = topY + 330;
-        statCard('深度', depth != null ? `${depth.toFixed(1)} km` : '—', leftX + 24, statY);
-        statCard('座標', (epi.lat != null && epi.lon != null)
-          ? `${epi.lat.toFixed(2)}, ${epi.lon.toFixed(2)}` : '—', leftX + 24 + statW + statGap, statY);
-
-        ctx.fillStyle = '#102f40';
-        ctx.font = '900 17px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-        ctx.fillText(activeCountry === 'malaysia' ? '州屬分布' : '各縣市最大震度', leftX + 24, topY + 425);
-
-        const chipX1 = leftX + 24;
-        const chipGap = 8;
-        const chipW = (leftW - 48 - chipGap) / 2;
-        const chipH = 34;
-        countyRows.forEach((r, i) => {
-          const col = i % 2;
-          const row = Math.floor(i / 2);
-          const x = chipX1 + col * (chipW + chipGap);
-          const y = topY + 446 + row * 42;
-          const c = r._color || intensityColor(r.label, r.bucket);
-          fillRoundRect(ctx, x, y, chipW, chipH, 17, '#fff', 'rgba(25,42,58,.12)');
-          ctx.fillStyle = c;
-          ctx.beginPath();
-          ctx.arc(x + 16, y + 17, 5.2, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#102f40';
-          ctx.font = '800 10px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-          wrapCanvasText(ctx, r._color ? `${r.county} ${r.label}` : `${r.county} 震度 ${r.label}`, x + 29, y + 22, chipW - 36, 12, 1);
-        });
-
-        ctx.strokeStyle = 'rgba(25,42,58,.10)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(leftX + 24, topY + cardH - 54);
-        ctx.lineTo(leftX + leftW - 24, topY + cardH - 54);
-        ctx.stroke();
-        ctx.fillStyle = '#7a8d98';
-        ctx.font = '800 11px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-        ctx.fillText(`測站 ${stations.length} 個`, leftX + 24, topY + cardH - 27);
-        ctx.textAlign = 'right';
-        ctx.fillText('資料來源：中央氣象署', leftX + leftW - 24, topY + cardH - 27);
-        ctx.textAlign = 'left';
-
-        /* 右側地圖卡 */
-        ctx.fillStyle = '#102f40';
-        ctx.font = '900 26px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-        ctx.fillText('震央與測站震度地圖', rightX + 28, topY + 45);
-
-        const mapX = rightX + 28;
-        const mapY = topY + 66;
-        const mapW = rightW - 56;
-        const mapH = cardH - 94;
-        fillRoundRect(ctx, mapX, mapY, mapW, mapH, 22, '#e8f6f8', 'rgba(15,76,92,.16)');
-
-        ctx.save();
-        drawRoundRect(ctx, mapX, mapY, mapW, mapH, 22);
-        ctx.clip();
-
-        /*
-         * 完整縮放地圖到 PNG 地圖框，不再使用 cover 裁切。
-         * EXPORT_MAP_W / EXPORT_MAP_H 已與 PNG 地圖框比例一致，
-         * 因此台灣、離島與主要震度範圍都會完整保留。
-         */
-        ctx.drawImage(mapCanvas, 0, 0, mapCanvas.width, mapCanvas.height,
-          mapX, mapY, mapW, mapH);
-        ctx.restore();
-
-        /* PNG 專用直式圖例：保持與互動式地圖相同的左下角樣式。 */
-        const pngLegendItems = [
-          ['震度 0', palette[0]],
-          ['震度 1', palette[1]],
-          ['震度 2', palette[2]],
-          ['震度 3', palette[3]],
-          ['震度 4', palette[4]],
-          ['震度 5-', palette['5-']],
-          ['震度 5+', palette['5+']],
-          ['震度 6-', palette['6-']],
-          ['震度 6+', palette['6+']],
-          ['震度 7-', palette['7-']],
-          ['震度 7+', palette['7+']]
-        ];
-        const legendW = 112;
-        const legendPadX = 14;
-        const legendTopPad = 14;
-        const legendTitleH = 22;
-        const legendRowH = 26;
-        const legendBottomPad = 12;
-        const legendH = legendTopPad + legendTitleH + pngLegendItems.length * legendRowH + legendBottomPad;
-        const legendX = mapX + 16;
-        const legendY = mapY + mapH - legendH - 16;
-
-        ctx.save();
-        ctx.shadowColor = 'rgba(31,53,72,.15)';
-        ctx.shadowBlur = 18;
-        ctx.shadowOffsetY = 7;
-        fillRoundRect(ctx, legendX, legendY, legendW, legendH, 17,
-          'rgba(255,255,255,.94)', 'rgba(25,42,58,.12)');
-        ctx.restore();
-
-        ctx.fillStyle = '#102f40';
-        ctx.font = '900 13px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-        ctx.fillText('圖例', legendX + legendPadX, legendY + 24);
-
-        pngLegendItems.forEach(([label, color], i) => {
-          const cy = legendY + legendTopPad + legendTitleH + i * legendRowH + legendRowH / 2;
-          ctx.fillStyle = color;
-          ctx.beginPath();
-          ctx.arc(legendX + legendPadX + 7, cy, 7, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#102f40';
-          ctx.font = '900 12px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-          ctx.fillText(label, legendX + legendPadX + 22, cy + 4);
-        });
-
-        const footW = 238;
-        const footH = 50;
-        const footX = mapX + mapW - footW - 16;
-        const footY = mapY + mapH - footH - 16;
-        fillRoundRect(ctx, footX, footY, footW, footH, 18,
-          'rgba(255,255,255,.91)', 'rgba(25,42,58,.14)');
-
-        const logoX = footX + 25;
-        const logoY = footY + 25;
-        ctx.strokeStyle = '#0f4c5c';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(logoX, logoY, 12, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(logoX, logoY, 5.5, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.fillStyle = '#0f4c5c';
-        ctx.font = '900 15px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-        ctx.fillText('筱風製作', footX + 46, footY + 21);
-        ctx.fillStyle = '#6a7d89';
-        ctx.font = '800 12px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-        ctx.fillText(eq?._kind === 'malaysia' ? '資料來源 Malaysia Earthquake Dataset' : '資料來源 CWA', footX + 46, footY + 38);
-
-        const a = document.createElement('a');
-        const safeTime = time.replace(/[^0-9]/g, '').slice(0, 12) || 'earthquake';
-        a.download = `earthquake_${safeTime}.png`;
-        a.href = canvas.toDataURL('image/png');
-        a.click();
+        const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+        earthquakeReport(ctx,mapCanvas,{my,rows,epi,mag,depth,time,maxLabel,reportType,count,stations:stations.length,legend,partial});
+        const a=document.createElement('a');
+        const safeTime=String(time).replace(/[^0-9]/g,'').slice(0,12)||'report';
+        a.download=(my?'馬來西亞':'台灣')+'_地震報告_'+safeTime+'.png';
+        const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('無法輸出 PNG')),'image/png'));
+        const url=URL.createObjectURL(blob);a.href=url;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
       }catch(err){
         if(restoreMap){
           try{ restoreMap(); }catch(_){}
@@ -3247,113 +3072,7 @@ body[class] .page:has(.mapExpanded){position:relative}
 
     window.addEventListener("load", init);
   </script>
-<script>
-(async () => {
-  const box = document.getElementById("siteAnnouncement");
-  if(!box) return;
-
-  function escapeHtml(text){
-    return String(text ?? "")
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;")
-      .replaceAll("'", "&#039;");
-  }
-
-  function parseBold(text){
-    return escapeHtml(text).replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-  }
-
-  try{
-    const res = await fetch("data/announcement.json?t=" + Date.now(), { cache:"no-store" });
-    if(!res.ok) throw new Error(`公告資料載入失敗：HTTP ${res.status}`);
-
-    const data = await res.json();
-    const announcements = Array.isArray(data.announcements) ? data.announcements : [];
-
-    if(!data.enabled || !announcements.length){
-      box.remove();
-      return;
-    }
-
-    let current = 0;
-    let timer = null;
-
-    function render(index){
-      const item = announcements[index] || {};
-      const text = item.text || item.content || item.message || "";
-
-      box.innerHTML = `
-        <div class="announcementBar">
-          <div class="announcementIcon" aria-hidden="true">📢</div>
-
-          <div class="announcementContent">
-            <div class="announcementTitle">${escapeHtml(item.title || "重要公告")}</div>
-
-            ${item.pill ? `
-              <div class="announcementPill">${escapeHtml(item.pill)}</div>
-            ` : ""}
-
-            <div class="announcementText">${parseBold(text)}</div>
-
-            ${item.updated ? `
-              <div class="announcementTime">更新時間：${escapeHtml(item.updated)}</div>
-            ` : ""}
-          </div>
-
-          ${announcements.length > 1 ? `
-            <div class="announcementControls" aria-label="公告切換">
-              <button class="announcementArrow" id="annPrev" type="button" aria-label="上一則公告">‹</button>
-              <button class="announcementArrow" id="annNext" type="button" aria-label="下一則公告">›</button>
-            </div>
-
-            <div class="announcementDots" aria-label="公告頁面">
-              ${announcements.map((_, i) => `
-                <button
-                  class="announcementDot ${i === current ? "active" : ""}"
-                  data-index="${i}"
-                  type="button"
-                  aria-label="查看第 ${i + 1} 則公告"
-                ></button>
-              `).join("")}
-            </div>
-          ` : ""}
-        </div>
-      `;
-
-      box.querySelector("#annPrev")?.addEventListener("click", () => manualGo(current - 1));
-      box.querySelector("#annNext")?.addEventListener("click", () => manualGo(current + 1));
-      box.querySelectorAll(".announcementDot").forEach(dot => {
-        dot.addEventListener("click", () => manualGo(Number(dot.dataset.index)));
-      });
-    }
-
-    function go(index){
-      current = (index + announcements.length) % announcements.length;
-      render(current);
-    }
-
-    function restartTimer(){
-      if(timer) clearInterval(timer);
-      if(announcements.length > 1){
-        timer = setInterval(() => go(current + 1), 5000);
-      }
-    }
-
-    function manualGo(index){
-      go(index);
-      restartTimer();
-    }
-
-    render(current);
-    restartTimer();
-  }catch(error){
-    console.error("Announcement error:", error);
-    box.remove();
-  }
-})();
-</script>
+<script src="assets/notice.js" defer></script>
 
 <style id="module-layout">#tracker .eqTools,#tracker .countrySwitch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #tracker .countrySwitch{padding:4px;border-radius:14px;gap:3px;background:var(--ss);border:1px solid var(--sl);box-shadow:none}
@@ -3505,5 +3224,197 @@ body.seir-weather .dataTitle nav{gap:9px}
  #tracker #trackerSource{margin-left:55px}
 }
 </style>
-</body>
+<style id="midnight">
+/* Midnight and daylight */
+:root{
+ color-scheme:light;--sp:#f6f7fe;--ss:#fff;--si:#1c2341;--sm:#525e7f;--sa:#4d50be;--sl:#d6ddf0;--st:#e5e9ff;
+ --o:#f57864;--accentLine:#98a2c3;--shadowInk:#24294c;--key:#191f40;
+ --paper2:#edf0fa;--contrast:#ffffff;--darkBlue:#252853;
+ --lift:0 12px 32px #363b7510;--shade:0 6px 24px #34386d0d;
+ --wide:min(1480px,91.4vw);--spark:#6a65d2;--section:#fff;
+}
+:root[data-mode=dark]{
+ color-scheme:dark;--sp:#0e1020;--ss:#191d33;--si:#f2f3ff;--sm:#bdc5de;--sa:#b4bbff;--sl:#333a58;--st:#2b3158;
+ --o:#ffa28f;--accentLine:#5f6c97;--shadowInk:#090c1c;--key:#13162d;
+ --paper2:#14182b;--contrast:#141931;--lift:0 15px 36px #05071342;--shade:0 6px 24px #090a161e;
+ --spark:#b4b5ff;--section:#1d223a
+}
+::selection{background:#dcd8ff;color:#151832}
+body{accent-color:var(--sa)}
+:focus-visible{outline:3px solid var(--sa);outline-offset:4px}
+body #sitebar,.mast{background:var(--sp);border-color:var(--sl);border-bottom-width:1px}
+body #sitebar .brand,.mast .brand{gap:12px!important;align-items:center;flex:none;letter-spacing:0}
+body #sitebar .brand .avatar,.mast .brand .avatar{display:block!important;flex:none;width:48px!important;height:48px!important;object-fit:cover;border-radius:15px!important;box-shadow:0 3px 9px #1c21551a;outline:1px solid #585fb51c;outline-offset:-1px}
+body #sitebar .brand .identity,.mast .brand .identity{display:flex;flex-direction:column;gap:5px;line-height:1.2;color:var(--si);font-size:18px;letter-spacing:0;font-weight:850}
+.identity strong{font-size:inherit;font-weight:850;white-space:nowrap}
+.identity i{opacity:.55;font-style:normal;font-weight:500;margin:0 .1em}
+.identity small{font-size:11px;letter-spacing:.1em;color:var(--sm);font-weight:650}
+body #sitebar nav a,.mast nav a{color:var(--sm);font-weight:600}
+body #sitebar nav a[aria-current],.mast nav a[aria-current],body #sitebar nav a:hover,.mast nav a:hover{color:var(--sa);font-weight:750}
+#sitebar nav a[aria-current]::after,.mast nav a[aria-current]::after{
+ content:"";display:block;position:absolute;inset:calc(50% + 1.1em) 0 auto;
+ height:4px;background:#f86a3d;border-radius:50% 14% 35% 29%;transform:rotate(-3deg);pointer-events:none
+}
+[data-mode=dark] #sitebar nav a[aria-current]::after,[data-mode=dark] .mast nav a[aria-current]::after{background:var(--o)}
+#sitebar button#siteTheme,.mast #theme{width:40px;height:40px;background:var(--ss);border:1px solid var(--sl);color:var(--sa);box-shadow:var(--shade)}
+body #sitebar .site-inner,.mast .bar{height:82px}
+#sitebar .actions,.mastBtns{margin-left:28px}
+body .sitefoot{border-color:var(--sl);font-size:14px}
+.simple .solid,.simple .siteBtn.primary{background:var(--si);color:var(--sp);border-color:var(--si)}
+.simple .borderBtn{border:1.5px solid var(--accentLine);color:var(--si);background:var(--ss)}
+.simple .siteBtn:enabled:hover,.simple a.siteBtn:hover{transform:translateY(-2px);box-shadow:0 4px var(--sa)}
+.simple dialog{box-shadow:0 20px 80px #090b2260;border:1px solid var(--sl)}
+.siteBtn,.simple .round{touch-action:manipulation}
+#siteAnnouncement .announcementBar,.announcementBar{color:var(--si);background:var(--st)}
+@media(min-width:1051px){
+ body[class]>main.page,body #sitebar .site-inner,body .sitefoot,.wrap{width:var(--wide)!important;max-width:none!important}
+}
+@media(min-width:1320px){
+ body #sitebar .site-inner,.mast .bar{height:88px}
+ body #sitebar nav,.mast nav{gap:clamp(34px,3.3vw,54px);font-size:16px}
+ body[class]>main.page:not(.home .page){padding-top:34px!important}
+}
+@media(max-width:800px){
+ body #sitebar .site-inner,.mast .bar{height:69px}
+ body #sitebar .brand .avatar,.mast .brand .avatar{width:41px!important;height:41px!important;border-radius:13px!important}
+ body #sitebar .brand .identity,.mast .brand .identity{font-size:16px;gap:3px}
+ #sitebar .actions,.mastBtns{margin-left:auto}
+ .identity small{font-size:10px}
+ #sitebar nav,.mast nav{border-color:var(--sl);box-shadow:var(--lift);padding:9px}
+ #sitebar nav a,.mast nav a{padding:13px 52px 13px 17px}
+ #sitebar nav a[aria-current]::after,.mast nav a[aria-current]::after{
+  inset:calc(50% + .9em) auto auto 17px;width:4em;height:3px
+ }
+ #sitebar nav a[aria-current]:is([href="index.html"],[href="cover.html"])::after,
+ .mast nav a[aria-current]:is([href="index.html"],[href="cover.html"])::after{width:2em}
+}
+@media(max-width:365px){
+ body #sitebar .brand,.mast .brand{gap:8px!important}
+ body #sitebar .brand .identity,.mast .brand .identity{font-size:15px}
+ #sitebar .actions,.mastBtns{gap:2px}
+}
+body main #siteAnnouncement[hidden],body main #siteAnnouncement:empty{display:none!important}
+body main #siteAnnouncement:not(:empty):not([hidden]){display:block!important;position:relative!important;width:100%!important;max-width:none!important;margin:0 0 24px!important;padding:0!important;border:none!important;background:none!important;box-shadow:none!important}
+body[class]>main.page:has(#siteAnnouncement:not([hidden])),body>main.wrap:has(#siteAnnouncement:not([hidden])){padding-top:24px!important}
+body.home>main.page #siteAnnouncement:not(:empty):not([hidden]){margin:0 0 4px!important}
+@media(max-width:800px){
+ body[class]>main.page:has(#siteAnnouncement:not([hidden])),body>main.wrap:has(#siteAnnouncement:not([hidden])){padding-top:15px!important}
+ body main #siteAnnouncement:not(:empty):not([hidden]){margin-bottom:16px!important}
+}
+/* Keep the same header dimensions on the player and information pages. */
+body #sitebar .brand .identity,.mast .brand .identity{margin:0}
+body #sitebar .site-inner,.mast .bar{column-gap:12px}
+body #sitebar nav,.mast nav{line-height:1.5;font-size:15px}
+@media(min-width:1320px){body #sitebar nav,.mast nav{font-size:16px}}
+@media(max-width:800px){
+ body #sitebar nav,.mast nav{right:16px;top:96%}
+ body #sitebar .actions,.mastBtns{gap:6px}
+}
+@media(max-width:365px){
+ .mast .wrap,main.wrap{width:calc(100% - 32px)}
+ body #sitebar .actions,.mastBtns{gap:2px}
+}
+body.seir-weather .weatherHero.dataTitle,#tracker .eqTitle{
+ background:linear-gradient(110deg,#d7e6ff,#e9e5ff 60%,#dfe6ff)!important;
+ border:1px solid #c5d2f2!important;box-shadow:var(--shade)!important;border-radius:21px!important;
+}
+#tracker .eqTitle{background:linear-gradient(110deg,#ffe0da,#ffede9 50%,#fae4ef)!important;border-color:#f3cfcf!important}
+[data-mode=dark] body.seir-weather .weatherHero.dataTitle{background:linear-gradient(110deg,#202954,#2b2b52 66%,#28294b)!important;border-color:#434d80!important}
+[data-mode=dark] #tracker .eqTitle{background:linear-gradient(110deg,#40283e,#33263c 57%,#2c2a43)!important;border-color:#64405a!important}
+body.seir-weather .weatherHero.dataTitle:after,#tracker .eqTitle:after{
+ inset:-100px 20% -100px 15%;background:repeating-radial-gradient(ellipse at center,#6364ac3b 0 1px,transparent 2px 12px);transform:rotate(-14deg);
+ mask-image:linear-gradient(100deg,transparent 12%,#000 60%,transparent 90%);
+}
+body.seir-weather .weatherHero.dataTitle>h1,#tracker .eqTitle>div>h1{color:var(--si)!important}
+#tracker #trackerSource{color:var(--sm)!important}
+#tracker .eqTitle .countrySwitch,body.seir-weather .dataTitle nav a{
+ color:var(--si);box-shadow:0 2px 5px #19193608;border:1px solid var(--sl);border-radius:12px;background:var(--ss)
+}
+#tracker .eqTitle .countryTab.active,#tracker #refreshBtn{color:var(--contrast);background:var(--sa)}
+#tracker .eqTools #exportPngBtn,.seir-weather #warnings .warningExportPngBtn,#tracker #openShareModalBtn,#shareExportConfirmBtn,body #cwa24Save{
+ background:var(--sa)!important;border:1px solid transparent!important;color:var(--contrast)!important;font-weight:750!important;box-shadow:none!important;
+}
+#tracker #exportPngBtn:hover,.seir-weather .warningExportPngBtn:hover,#shareExportConfirmBtn:hover,#tracker #openShareModalBtn:hover{filter:brightness(1.09)}
+[data-mode=dark] .dataTitle h1>svg path[stroke="#171b39"],[data-mode=dark] .eqTitle h1>svg path[stroke="#171b39"]{stroke:#dde2ff}
+body.seir-earthquake #tracker .mapShell,body.seir-earthquake #tracker .panelBox{border-color:var(--sl);box-shadow:var(--shade)}
+body.seir-earthquake #tracker .countyItem{background:var(--paper2);border-color:var(--sl)}
+#tracker .countyItem :is(.countyName,.countyInt),#tracker .mapHeader strong{color:var(--si)}
+#tracker .countyItem .countyInt{font-variant-numeric:tabular-nums}
+#tracker .item.active{box-shadow:inset 3px 0 var(--sa)}
+#tracker .infoCard .val,#tracker .lab{font-variant-numeric:tabular-nums}
+#tracker .infoCard{border-radius:14px}
+#tracker .mapHeader,#tracker .pbHead{gap:10px}
+#tracker #dataIssue:not(:empty){color:var(--si);border:1px solid var(--o);background:var(--paper2)}
+#tracker #eqSelect{background:var(--ss);color:var(--si)}
+#tracker .reportPanel select option{color:var(--si);background:var(--ss)}
+body.seir-weather #warnings .warningPanel,body.seir-weather main.page #tracker,body.seir-weather main.page #tracker .trackerHead,
+body.seir-weather #cwa24WarningPoster,body #tracker .trackGalleryShell,body.seir-weather #warnings .sharedMapFrame{
+ background:var(--ss)!important;color:var(--si)!important;border-color:var(--sl)!important;box-shadow:var(--shade)!important
+}
+.seir-weather #warnings .warningTop :is(h3,p),.seir-weather #warnings .warningInfoBelowHead h4,
+.seir-weather #tracker :is(#pageTitle,.sectionTitle,.sectionDesc,.trackFigureTitle strong,.trackGalleryTitle,.trackGalleryHead strong,.trackGalleryHead h3),#cwa24WarningPoster .cwa24Top h2{color:var(--si)!important}
+.seir-weather #warnings .warningTop p,#cwa24WarningPoster :is(.cwa24Foot,.cwa24Top p),
+.seir-weather #tracker :is(.trackFigureTitle span,.trackGalleryHead p){color:var(--sm)!important}
+body.seir-weather .page :is(.warningControls,.toolbar,.fcstTop) :is(.btn:not(.warningExportPngBtn):not(.shareBtn),.toggle,.warningSelect,.chip),
+.seir-weather #tracker :is(.trackerSourceTop,.statusCard,.typhoonMainGrid>.forecastPanel,.typhoonMainGrid>.mapShell,.mapHeader,.fcstTop,.fcstCard),
+.seir-weather #warnPanelHk .warningCard,.seir-weather #warnPanelMy .warningCard.myEnhancedNotice,
+#shareExportModal :is(.shareGroup,.shareCloseBtn,.shareGhostBtn,.shareStormItem,.shareOption,select){
+ color:var(--si)!important;background:var(--paper2)!important;border-color:var(--sl)!important;box-shadow:none!important
+}
+.seir-weather #tracker :is(.trackerSourceTop #sourceText,.trackerSourceTop #sourceText b,.mapHeader strong,.fcstTitle,.fcstTime,.fcstCard .v,.ival,.badge),
+.seir-weather #warnings .myEnhancedNotice .warningHeadline,
+.seir-weather #warnPanelHk :is(.warningHeadline,.hkTimeValue,.warningDesc),#shareExportModal :is(h3,.shareGroupTitle strong,.shareOption>div>div,.shareStormName){color:var(--si)!important}
+.seir-weather #tracker :is(.legendItem,.fcstCard .k,.miniMeta,.ilabel),#warnPanelHk .hkTimeLabel,#warnings .myEnhancedNotice .warningHeadline small,
+#shareExportModal :is(p,small,.shareHint,.shareGroupTitle span,.shareField label){color:var(--sm)!important}
+body.seir-weather #tracker :is(.ibox,.fcstMini,.noteBox,.fcstBadge,.badge),#warnings #warnPanelHk .hkTimeItem,
+#shareExportModal .shareModalPanel{background:var(--ss)!important;color:var(--si)!important;border-color:var(--sl)!important}
+#shareExportModal :is(.shareOption,.shareStormItem).is-active{background:var(--st)!important;border-color:var(--sa)!important;box-shadow:none!important}
+#shareExportModal .shareOption:focus-within,#shareExportModal .shareStormItem:focus-within{outline:2px solid var(--sa)}
+#shareExportModal .shareStormItem.is-active .shareStormMark{background:var(--sa);border-color:var(--sa)}
+#shareExportModal .shareOption{min-height:65px;flex:1 1 180px}
+#detailToggle:not([hidden]){display:flex;align-items:center;gap:9px;font-size:14px;font-weight:650;cursor:pointer;padding:11px 13px;border:1px solid var(--sl);margin-top:12px;border-radius:12px;background:var(--ss)}
+#detailToggle[hidden]{display:none!important}
+#stormDetail{width:18px;height:18px;accent-color:var(--sa)}
+#shareExportModal .shareHint{font-size:14px;line-height:1.65}
+#shareExportModal .shareModalTitle p{font-size:14px;font-weight:500}
+#shareExportModal [hidden]{display:none!important}
+.seir-weather .warningEmpty{background:var(--paper2)!important;color:var(--sm)!important;border:1px dashed var(--accentLine)!important}
+.seir-weather #warnPanelTw .twOfficialGrid,.seir-weather #warnPanelMy .myMapBox,.myEnhancedNotice .myWarningBody,.myEnhancedNotice .myBulletinTime{color-scheme:light;color:#223154}
+.seir-weather #warnPanelMy .myEnhancedNotice .myWarningBody{background:#f6f8ff;border-radius:14px;padding:14px}
+.seir-weather #warnPanelMy .myBulletinTime>div{background:#edf1fc!important;color:#1d2240!important}
+.seir-weather #warnPanelMy .myEnhancedNotice .myBulletinTime strong{color:#202842!important}
+.seir-weather #warnPanelTw :is(.twOfficialMapPanel,.twOfficialTablePanel,.twOfficialDetailPanel,.twOfficialBottomDetailPanel){background:#fafbff!important;border-color:#d9e0f1!important;box-shadow:none!important}
+.seir-weather #tracker .trackMapFrame{box-shadow:none;border-color:var(--sl)}
+#trackCardGrid,#trackOverviewHost{overflow:hidden;min-width:0}
+#trackCardGrid>.trackMapFrame:not(.trackImageOnly):has(.trackPlot){width:802px!important;max-width:none!important}
+#trackOverviewHost>.trackMapFrame:not(.trackImageOnly){width:1402px!important;max-width:none!important}
+#trackCardGrid>.trackMapFrame:not(.trackImageOnly) .trackPlot{height:562px!important}
+#trackCardGrid>.trackMapFrame.trackImageOnly,#trackOverviewHost>.trackMapFrame.trackImageOnly{width:100%!important;min-width:0!important}
+#trackCardGrid>.trackMapFrame.trackImageOnly:only-child{grid-column:1/-1;max-width:1020px;justify-self:center}
+@media(min-width:1200px){
+ body.seir-earthquake #tracker .quakeBody{--tracker-h:clamp(598px,68vh,830px);grid-template-columns:minmax(340px,29%) minmax(0,1fr);gap:23px}
+ body.seir-earthquake #tracker :is(.itemLoc,.itemTime,.lab,.chip,.toggle,.btn,.select,.countyName){font-size:14px}
+ body.seir-earthquake #tracker .item{padding:13px}
+ body.seir-earthquake #tracker .infoCard .val{font-size:21px}
+ body.seir-weather #warnings #sharedWarningsMap{height:clamp(480px,62vh,790px)!important}
+ body.seir-weather #warnings .warningPanel{padding:28px!important}
+ body.seir-weather #warnings .warningBody{gap:32px!important}
+ body.seir-weather .page :is(.warningTop,.trackerHead) :is(.btn,.toggle,.chip,.warningSelect){font-size:14px!important;min-height:42px}
+ body.seir-weather .page .sharedTotal{padding:8px 18px!important}
+ body.seir-weather .page .sharedTotal strong{font-size:20px!important}
+ body.seir-weather .dataTitle nav a{font-size:15px;padding:11px 18px}
+ body.seir-weather #warnings .sharedMapFrame{padding:20px}
+ body.seir-weather #tracker .typhoonMainGrid{grid-template-columns:minmax(340px,30%) minmax(0,1fr)}
+}
+@media(min-width:1360px){
+ body.seir-weather #warnings #warnPanelTw .twOfficialCountyTables{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ body.seir-weather #warnPanelHk #hkList{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ #hkList>*:only-child{grid-column:1/-1}
+}
+@media(max-width:780px){
+ body.seir-weather #warnings .warningExportPngBtn{width:100%;flex:1 0 100%}
+ #shareExportModal .shareOption{min-height:52px}
+}
+
+</style></body>
 </html>
