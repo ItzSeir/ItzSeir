@@ -5,11 +5,11 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>筱風｜天氣情報</title>
-<link href="Profile%20Pitcure/ItzSeirProfile.png" rel="icon" type="image/png"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0MCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQwIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGFyaWEtaGlkZGVuPSJ0cnVlIiA+PGcgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDI0IDIwKSIgPjxwYXRoIGQ9Ik0zIDEyUTExIDMgMjMgN1Q0NSA1UTM4IDE4IDIzIDEzVDMgMTJNMSAyM1E5IDE0IDIyIDE4VDQ2IDE2UTM4IDI5IDIyIDI0VDEgMjNNNiAzM1ExMiAyNiAyMSAyOVQzOCAyOFEzMSAzOCAyMSAzNVQ2IDMzIiBmaWxsPSIjMTg4OTdmIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgLz48L2c+PGNpcmNsZSBjeD0iNDEiIGN5PSIzMSIgcj0iMy42IiBmaWxsPSIjZjg2YTNkIiAgLz48L3N2Zz4=">
 <link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800;900&amp;family=Noto+Sans+TC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   --bg:#eef4f7;
@@ -44,7 +44,7 @@ html,body{ min-height:100%; }
 
 body{
   margin:0;
-  font-family:"Noto Sans TC","Segoe UI",Arial,sans-serif;
+  font-family:"Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif;
   color:var(--text);
   background:
     radial-gradient(circle at 12% -10%, rgba(42,157,143,.18), transparent 34%),
@@ -1774,7 +1774,7 @@ button{ -webkit-tap-highlight-color:transparent; }
   width:1600px;
   background:#f7fbfc;
   color:#123044;
-  font-family:"Noto Sans TC","Segoe UI",Arial,sans-serif;
+  font-family:"Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif;
   z-index:999999;
 }
 
@@ -2024,7 +2024,7 @@ button{ -webkit-tap-highlight-color:transparent; }
 }
 
 .pngMapOverlaySvg text{
-  font-family:"Noto Sans TC","Segoe UI",Arial,sans-serif;
+  font-family:"Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif;
 }
 
 .pngMapFallback{
@@ -2761,7 +2761,7 @@ button{ -webkit-tap-highlight-color:transparent; }
 }
 
 .tw-area-popup{
-  font-family:"Noto Sans TC","Segoe UI",Arial,sans-serif;
+  font-family:"Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif;
   color:#122c3c;
   font-size:12px;
   font-weight:900;
@@ -4331,7 +4331,7 @@ body::-webkit-scrollbar-thumb:hover,
 #warnPanelHk .hkTimeValue{
   display:block;
   color:#1c4254;
-  font-family:"Noto Sans TC","Segoe UI",Arial,sans-serif;
+  font-family:"Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif;
   font-size:13px;
   font-weight:750;
   line-height:1.5;
@@ -4371,7 +4371,7 @@ body{
   background:radial-gradient(ellipse at 9% -7%,rgba(134,223,181,.20),transparent 35%),
     radial-gradient(ellipse at 95% 7%,rgba(151,211,183,.16),transparent 33%),
     linear-gradient(180deg,#f7faf6 0%,var(--bg) 54%,#f3f8f1 100%) !important;
-  color:var(--text);font-family:"Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--text);font-family:"Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",system-ui,-apple-system,"Segoe UI",sans-serif;
   overflow-x:clip;min-height:100vh;
 }
 body::before{display:none !important}
@@ -5457,7 +5457,7 @@ html{scroll-padding-top:110px}
   .seir-weather #typhoonMapPanel .legendItem{flex-shrink:0!important}
   .seir-weather #typhoonMapPanel #map{box-sizing:border-box!important;width:100%!important;max-width:100%!important;height:clamp(450px,72svh,680px)!important;min-height:0!important;flex:0 0 auto!important;position:relative!important}
   .seir-weather .ty-mobile-map-actions{display:block;position:absolute;z-index:550;top:auto;right:11px;bottom:14px;pointer-events:none}
-  .seir-weather .ty-mobile-map-actions button{pointer-events:auto;border:1px solid rgba(20,50,65,.17);background:rgba(255,255,255,.96);border-radius:30px;padding:10px 13px;color:#163042;font:800 11px 'Noto Sans TC',sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.16)}
+  .seir-weather .ty-mobile-map-actions button{pointer-events:auto;border:1px solid rgba(20,50,65,.17);background:rgba(255,255,255,.96);border-radius:30px;padding:10px 13px;color:#163042;font:800 11px 'Noto Sans','Noto Sans TC','Site Noto','Site Noto TC',sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.16)}
   .seir-weather #typhoonMapPanel:fullscreen #map{height:calc(100dvh - 85px)!important;min-height:0!important}
 }
 </style>
@@ -5534,9 +5534,9 @@ html{scroll-padding-top:110px}
 .shareOption small{display:block;font-size:11px;font-weight:700;color:#7e919d}
 .shareGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .shareField label{display:block;font-size:12px;font-weight:900;color:#6b7f8c;margin-bottom:6px}
-.shareField select{width:100%;height:48px;border-radius:14px;border:1px solid rgba(18,44,59,.12);background:#fff;padding:0 14px;font:800 15px/1 'Noto Sans TC',sans-serif;color:#173648;outline:none}
+.shareField select{width:100%;height:48px;border-radius:14px;border:1px solid rgba(18,44,59,.12);background:#fff;padding:0 14px;font:800 15px/1 'Noto Sans','Noto Sans TC','Site Noto','Site Noto TC',sans-serif;color:#173648;outline:none}
 .shareActions{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
-.shareGhostBtn,.sharePrimaryBtn{height:48px;border-radius:16px;padding:0 18px;font:900 15px/1 'Noto Sans TC',sans-serif;cursor:pointer;border:1px solid rgba(18,44,59,.10)}
+.shareGhostBtn,.sharePrimaryBtn{height:48px;border-radius:16px;padding:0 18px;font:900 15px/1 'Noto Sans','Noto Sans TC','Site Noto','Site Noto TC',sans-serif;cursor:pointer;border:1px solid rgba(18,44,59,.10)}
 .shareGhostBtn{background:#fff;color:#506876}
 .sharePrimaryBtn{background:linear-gradient(135deg,#13566b,#229c92);color:#fff;border-color:rgba(15,76,92,.20);box-shadow:0 8px 22px rgba(19,86,107,.15)}
 .shareHint{font-size:12px;color:#7d919c;font-weight:800;margin-top:6px}
@@ -5705,7 +5705,123 @@ body.seir-weather #warnPanelTw .twOfficialBottomDetailPanel{order:4!important;}
 }
 @media(max-width:580px){#warnPanelMy .myEnhancedNotice .mySectionCode{margin-left:0;margin-top:4px;}}
 </style>
-</head>
+<style>@font-face{font-family:"Site Noto";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/NotoSans-Regular.woff") format("woff")}
+@font-face{font-family:"Site Noto";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/NotoSans-Bold.woff") format("woff")}
+@font-face{font-family:"Site Noto TC";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/NotoSansTC-Regular.woff") format("woff")}
+@font-face{font-family:"Site Noto TC";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/NotoSansTC-Bold.woff") format("woff")}
+</style><script>try{document.documentElement.dataset.mode=localStorage.getItem("seir.cover.mode")||"light"}catch{}</script><style id="site-layout">:root{--site-font:"Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;
+--sp:#f7f9fa;--ss:#fff;--si:#142e38;--sm:#526975;--sa:#087b74;--sl:#dde7ea;--st:#e6f4f1;--shade:0 8px 26px #142f3911}
+:root[data-mode=dark]{--sp:#10191f;--ss:#18252d;--si:#edf6f7;--sm:#afc1c9;--sa:#79e3d3;--sl:#31424b;--st:#173c3b;--shade:0 8px 25px #0002}
+*,*::after,*::before{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body[class]{margin:0;background:var(--sp)!important;color:var(--si);font:15px/1.6 var(--site-font);overflow-x:clip!important}
+html:has(#sitebar){overflow-x:clip!important}
+body:has(#sitebar)::before,body:has(#sitebar)::after{display:none!important}
+body[class],body[class] :is(button,input,select,textarea,h1,h2,h3,h4,h5,.leaflet-container,.leaflet-popup-content,.leaflet-tooltip,.chip,.itemTime,.val,.miniMeta,.legendItem){font-family:var(--site-font)!important}
+body[class] > main.page,#sitebar .site-inner,.sitefoot{width:min(1160px,90%)!important;max-width:none!important;margin:0 auto!important;padding:0!important;min-width:0}
+body[class] > main.page{padding-block:28px 52px!important;overflow:visible!important}
+:focus-visible{outline:3px solid #1fa99f;outline-offset:3px}
+a{color:inherit}
+button,a,input,select,summary{-webkit-tap-highlight-color:transparent}
+button,select,summary{cursor:pointer}
+#sitebar,#sitebar *,.sitefoot,*[class^=site-],.siteBtn{font-family:var(--site-font)}
+#sitebar{position:relative;z-index:2200;background:var(--ss);border-bottom:1px solid var(--sl);color:var(--si);font-size:15px;line-height:1.5}
+#sitebar a,.sitefoot a,.siteBtn,.home a{text-decoration:none}
+#sitebar .site-inner,#sitebar .brand,#sitebar nav,#sitebar .actions,.sitefoot,.siteBtn,.flow,.between{display:flex;align-items:center;gap:12px}
+#sitebar .site-inner{height:74px}
+#sitebar .brand{font-size:22px;color:var(--si);font-weight:800;gap:9px;letter-spacing:.02em}
+#sitebar .brand svg{width:40px;color:var(--sa)}
+#sitebar .brand span{font-size:17px;font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--sm);margin:4px 0 0 -2px}
+#sitebar nav{margin-left:auto;gap:34px;height:100%}
+#sitebar nav a{height:100%;display:flex;align-items:center;position:relative;color:var(--sm);font-weight:500;white-space:nowrap}
+#sitebar nav a:hover,#sitebar nav a[aria-current]{color:var(--sa)}
+#sitebar nav a[aria-current]{font-weight:700}
+#sitebar nav a[aria-current]:after{content:"";position:absolute;inset:auto 0 0;height:3px;border-radius:8px;background:currentColor}
+#sitebar .actions{gap:6px;margin-left:18px}
+#sitebar .actions:before{content:"";width:1px;height:21px;background:var(--sl);margin-right:14px}
+#sitebar button,.round{display:grid;place-items:center;flex:none;border:none;padding:0;width:39px;height:39px;color:inherit;background:none;border-radius:50%}
+#sitebar button:hover,.round:hover{background:var(--st);color:var(--sa)}
+#sitebar #siteMenu{display:none}
+.sicon{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.sitefoot,.between{justify-content:space-between;flex-wrap:wrap}
+.sitefoot{border-top:1px solid var(--sl);padding:20px 0 38px!important;color:var(--sm);font-size:13px}
+.sitefoot a{font-weight:600;color:var(--sa)}
+.siteBtn{gap:8px;justify-content:center;width:fit-content;min-height:43px;border:1px solid var(--sl);border-radius:12px;background:var(--ss);color:var(--si);padding:9px 17px;font-weight:650;line-height:1.45;font-size:14px;white-space:nowrap}
+.siteBtn .sicon{width:18px;height:18px}
+.siteBtn.primary{color:var(--ss);background:var(--sa);border-color:transparent}
+.siteBtn:hover{box-shadow:var(--shade);filter:brightness(.96)}
+.siteBtn:disabled{opacity:.55;cursor:wait}
+#siteAnnouncement:empty{display:none!important}
+body #siteAnnouncement:not(:empty){margin:0 0 18px!important}
+body #siteAnnouncement .announcementBar{background:var(--st)!important;color:var(--si)!important;padding:11px 17px!important;border:1px solid var(--sl)!important;border-radius:14px!important;box-shadow:none!important;display:flex;align-items:center;gap:12px}
+#siteAnnouncement .announcementContent{display:flex;align-items:center;flex-wrap:wrap;flex:1;gap:5px 12px;font-size:14px;min-width:0}
+#siteAnnouncement .announcementText{flex:1 1 245px;overflow-wrap:anywhere;white-space:pre-line}
+#siteAnnouncement .announcementTitle{font-weight:700}
+#siteAnnouncement .announcementArrow{border:0;background:none;color:inherit;font-size:20px;width:32px}
+#siteAnnouncement .announcementDots{display:none}
+#siteAnnouncement .announcementTime{font-size:12px}
+.simple :is(button,input,textarea,select){font:inherit;color:inherit}
+.simple :is(h1,h2,h3,p){margin:0}
+.simple h1{font-size:clamp(36px,4.2vw,56px);line-height:1.25;letter-spacing:.015em}
+.simple h2{font-size:clamp(21px,2vw,26px);line-height:1.4}
+.simple .siteBtn{font-size:14px;font-weight:650}
+.simple [hidden]{display:none!important}
+.simple .flow{flex-wrap:wrap}
+.simple .muted{font-size:14px;line-height:1.8;color:var(--sm)}
+.home #news{margin-top:40px}
+.home #news details{border-block:1px solid var(--sl);padding:18px 0;margin-top:15px}
+.home #news time{font-size:14px;color:var(--sm);margin-right:22px}
+.home #news details p{margin-top:12px;color:var(--sm)}
+@media(max-width:1050px){
+ body[class]>main.page,#sitebar .site-inner,.sitefoot{width:93%!important}
+ #sitebar nav{gap:21px}
+}
+@media(max-width:800px){
+ body[class]>main.page,#sitebar .site-inner,.sitefoot{width:calc(100% - 32px)!important}
+ body[class]>main.page{padding-block:16px 34px!important}
+ #sitebar .site-inner{height:62px}
+ #sitebar .brand{font-size:20px;gap:6px}
+ #sitebar .brand svg{width:34px}
+ #sitebar .brand span{font-size:15px;margin-left:0}
+ #sitebar .actions{margin-left:auto;margin-right:-8px}
+ #sitebar .actions:before,#sitebar nav a[aria-current]:after{display:none}
+ #sitebar #siteMenu{display:grid}
+ #sitebar nav{display:none;position:absolute;height:auto;right:16px;top:96%;border:1px solid var(--sl);border-radius:16px;background:var(--ss);padding:8px;box-shadow:0 10px 30px #001e3633}
+ #sitebar nav.open{display:block}
+ #sitebar nav a{height:auto;padding:12px 60px 12px 14px;border-radius:9px}
+ #sitebar nav a[aria-current]{background:var(--st)}
+}
+@media(max-width:680px){
+ .home #news{margin-top:26px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+.home #skinProfile{width:min(390px,92%);padding:17px 20px 24px;text-align:center;border:1px solid var(--sl);background:var(--ss);color:var(--si);border-radius:20px}
+.home #skinProfile::backdrop{background:#04171eb3;backdrop-filter:blur(5px)}
+.home #skinProfile img{max-width:100%;height:min(40vh,310px);object-fit:contain;margin:14px 0}
+.home #skinProfile .siteBtn{margin:18px auto 0}
+/* 情報頁共用 */
+body .page>.section{background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:0!important}
+.dataTitle,.eqTitle{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.dataTitle h1,.eqTitle h1{display:flex;align-items:center;gap:13px;color:var(--si);font-size:clamp(25px,2.45vw,34px);margin:0;line-height:1.35;font-weight:800}
+.dataTitle h1 .sicon,.eqTitle h1 .sicon{color:var(--sa);width:1.1em;height:1.1em}
+.eqTitle p{color:var(--sm);font-size:13px;margin:6px 0 0}
+.dataTitle nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dataTitle nav a{padding:8px 12px;background:var(--ss);border-radius:11px;border:1px solid var(--sl);font-size:14px;color:var(--sm);font-weight:600;text-decoration:none}
+.dataTitle nav a:hover{background:var(--st);color:var(--sa)}
+.upBtn{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));right:16px;align-items:center;justify-content:center;display:none;z-index:1050;background:var(--ss);color:var(--sa);border:1px solid var(--sl);box-shadow:0 5px 18px #122c4233;width:42px;height:42px;border-radius:50%;transform:rotate(180deg)}
+body:not(.map-expanded) .upBtn.isOn{display:flex}
+#sitebar .brand,#sitebar .brand span{background:none!important;border:none!important;box-shadow:none!important;padding:0!important}
+#sitebar .brand{display:flex!important;min-height:0!important}
+body[class] #sitebar .brand svg{display:block;flex:none}
+@media(max-width:650px){
+ .dataTitle nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px}
+ .dataTitle nav a{font-size:13px;text-align:center;padding:10px 2px}
+ .dataTitle,.eqTitle{margin-bottom:15px}
+}
+body[class] .page>.section{backdrop-filter:none!important}
+body[class] .page:has(.shareModal:not([hidden])),body[class] .page:has(.mapExpanded){z-index:3000!important}
+body[class] .page:has(.mapExpanded){position:relative}
+</style></head>
 <body class="seir-weather">
 <!--
 Requested style changes:
@@ -5717,64 +5833,44 @@ Implement by adjusting polygon style functions:
 - sea: fillPattern/red hatch instead of yellow.
 - land: fillColor:'#d40000', fillOpacity:1.
 -->
+<header id="sitebar"><div class="site-inner"><a class="brand" href="index.html" aria-label="筱風 ItzSeir 首頁">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 40" width="48" height="40" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><g transform="rotate(-12 24 20)" ><path d="M3 12Q11 3 23 7T45 5Q38 18 23 13T3 12M1 23Q9 14 22 18T46 16Q38 29 22 24T1 23M6 33Q12 26 21 29T38 28Q31 38 21 35T6 33" fill="currentColor" stroke="none" stroke-width="0" /></g><circle cx="41" cy="31" r="3.6" fill="#f86a3d"  /></svg>
+      筱風 <span>ItzSeir</span>
+    </a><nav id="siteLinks" aria-label="主選單"><a href="index.html">首頁</a><a href="cover.html">翻唱</a><a href="memories.html">記憶專區</a><a href="weather.html" aria-current="page">天氣情報</a><a href="earthquake.html">地震情報</a></nav><div class="actions"><button id="siteTheme" aria-label="切換色彩模式"></button><button id="siteMenu" aria-controls="siteLinks" aria-label="開啟選單"></button></div></div></header><script>(()=>{
+ const btn=document.getElementById('siteMenu'),nav=document.getElementById('siteLinks'),theme=document.getElementById('siteTheme'),root=document.documentElement;
+ function menu(open){
+  nav.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));
+  btn.innerHTML=open?'<svg class="sicon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg>':'<svg class="sicon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';btn.setAttribute('aria-label',open?'關閉選單':'開啟選單');
+ }
+ function sync(){
+  const d=root.dataset.mode==='dark';
+  theme.innerHTML=d?'<svg class="sicon" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>':'<svg class="sicon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9.15 9.15 0 1 0 10 10Z"/></svg>';
+  theme.title=d?'切換為淺色模式':'切換為深色模式';theme.setAttribute('aria-label',theme.title);
+ }
+ sync();menu(false);
+ theme.onclick=()=>{
+  root.dataset.mode=root.dataset.mode==='dark'?'light':'dark';
+  try{localStorage.setItem('seir.cover.mode',root.dataset.mode)}catch{}
+  sync();
+ };
+ btn.onclick=()=>menu(!nav.classList.contains('open'));
+ document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!btn.contains(e.target))menu(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);btn.focus()}});
+ matchMedia('(max-width:800px)').addEventListener('change',()=>menu(false));
+ window.addEventListener('storage',e=>{if(e.key==='seir.cover.mode'){root.dataset.mode=e.newValue||'light';sync()}});
+})();
+</script>
 <main class="page">
-<header aria-label="網站主導覽" class="seir-nav">
-<a aria-label="返回筱風個人首頁" class="seir-nav-brand" href="index.html">
-<span class="seir-nav-symbol"><img alt="筱風頭像" onerror="this.style.display='none';this.parentNode.classList.add('no-photo')" src="https://raw.githubusercontent.com/ItzSeir/ItzSeir/6e11844bbbe5bee145b1f21804d7f1f289abec1d/Profile%20Pitcure/ItzSeirProfile.png"/></span>
-<span><strong class="seir-nav-name">筱風 <span style="opacity:.57;font-weight:500">/</span> ItzSeir</strong><span class="seir-nav-caption">氣象觀測</span></span>
-</a>
-<div class="seir-nav-actions">
-<nav aria-label="頁面連結" class="seir-nav-links" id="seirLinks"><a href="index.html">首頁</a>
-<a href="cover.html">翻唱</a>
-<a aria-current="page" class="active" href="weather.html">天氣情報</a>
-<a href="earthquake.html">地震情報</a></nav>
-<span class="seir-nav-pill">PERSONAL SPACE</span>
-<button aria-controls="seirLinks" aria-expanded="false" aria-label="開啟選單" class="seir-menu-trigger" type="button"><span class="seir-menu-lines"><span></span><span></span><span></span></span></button>
-</div>
-</header>
 <div id="siteAnnouncement"></div>
-<nav class="weather-mobile-jump" aria-label="天氣頁面快速切換"><a href="#warnings">天氣警報</a><a href="#tracker">颱風動態</a><a href="#typhoonMapPanel">路徑地圖</a><a href="#fcstList">預報列表</a></nav>
-<section class="weatherHero" id="overview">
-<div class="weatherHeroCard">
-<div class="eyebrow">
-<span class="liveDot"></span>
-          即時天氣資訊
-        </div>
-<h1 class="weatherTitle">
-          天氣情報
-          <span>颱風警報</span>
-</h1>
-<p class="weatherDesc">
-</p>
-<div class="heroActions">
-<button class="actionBtn" onclick="document.getElementById('warnings').scrollIntoView({behavior:'smooth'});" type="button">
-            查看天氣警報
-          </button>
-<button class="actionBtn ghostBtn" onclick="document.getElementById('tracker').scrollIntoView({behavior:'smooth'});" type="button">
-            查看颱風警報
-          </button>
-</div>
-</div>
+<section class="weatherHero dataTitle" id="overview">
+<h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 134" width="208" height="134" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><g transform="translate(7 1)" ><g transform="rotate(0 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(22.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(45 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(67.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(90 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(112.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(135 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(157.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(180 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(202.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(225 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(247.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(270 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(292.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(315 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(337.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><circle cx="107" cy="58" r="33" fill="#ffc957" stroke="#162f32" stroke-width="3" /><g transform="translate(15 32) scale(.89)" ><path d="M12 81C-15 81 -14 46 9 45C7 21 33 8 52 18C77 -13 117 3 118 35C150 28 161 80 126 81Z" fill="#fff8df" stroke="#162f32" stroke-width="3" /></g><path d="M24 117h51m21 0h19m36 -33h26M8 109h23M141 96h18" fill="none" stroke="#162f32" stroke-width="3" /><g transform="translate(26 31) scale(0.4166666666666667)" ><path d="M0 -26 Q3 -4 21 0 Q3 2 0 26 Q-3 3 -21 0 Q-3 -4 0 -26" fill="#f86a3d" stroke="#162f32" stroke-width="3.6" /></g></g></svg>天氣情報</h1>
+<nav aria-label="天氣頁面快速切換"><a href="#details">警報詳情</a><a href="#tracker">颱風動態</a><a href="#typhoonMapPanel">路徑地圖</a><a href="#fcstList">預報列表</a></nav>
 </section>
 <section class="section" id="warnings">
-<div class="sectionHead">
-<div>
-<div class="sectionKicker">
-<span class="dot" style="background:#ef4444;"></span>
-            WEATHER WARNING CENTER
-          </div>
-<h2 class="sectionTitle">天氣警報中心</h2>
-<p class="sectionDesc">台灣、馬來西亞及香港共用一張警報地圖；各地詳盡情報集中在地圖下方。</p>
-</div>
-</div>
 <div class="warningBody">
 <section class="sharedWarningOverview" data-region="all" aria-label="台灣馬來西亞香港共用天氣警報地圖">
   <div class="sharedMapIntro">
-    <div class="sharedMapTitleWrap">
-      <span class="sharedMapEyebrow"><span class="sharedLiveDot"></span> WEATHER ADVISORY</span>
-      <h3>天氣警報總覽</h3>
-      <p>台灣、馬來西亞及香港的現行警報，集中顯示於同一張互動地圖。</p>
-    </div>
+    <div class="sharedMapTitleWrap"><h2>天氣警報總覽</h2></div>
     <div class="sharedMapTotals" aria-label="各地區警報數量">
       <div class="sharedTotal"><span>台灣</span><strong id="sharedTwCount">—</strong></div>
       <div class="sharedTotal"><span>馬來西亞</span><strong id="sharedMyCount">—</strong></div>
@@ -5792,7 +5888,11 @@ Implement by adjusting polygon style functions:
         </div>
         <button class="sharedMapReset" id="sharedMapReset" type="button" title="回到目前篩選的地區範圍">重設視野</button>
       </div>
-      <div class="sharedMapLegends" aria-label="各地區獨立警報圖例">
+      
+    </div>
+    <div id="sharedWarningsMap" role="region" aria-label="台灣、馬來西亞和香港的警報地圖"></div>
+    <div class="sharedMapFoot"><span id="sharedMapInfo">正在載入警報與地區邊界…</span><a href="#details">查看警報詳情 ↓</a></div>
+<details class="legendBox" open><summary>各地警報圖例</summary><div class="sharedMapLegends" aria-label="各地區獨立警報圖例">
         <div class="sharedLegendRegion" data-shared-legend="tw">
           <strong class="sharedLegendRegionTitle">台灣 <small>CWA</small></strong>
           <div class="sharedMapLegend">
@@ -5813,15 +5913,12 @@ Implement by adjusting polygon style functions:
         </div>
         <div class="sharedLegendRegion sharedLegendHongKong" data-shared-legend="hk">
           <strong class="sharedLegendRegionTitle">香港 <small>HKO</small></strong>
-          <div class="sharedMapLegend"><span>不在地圖上放固定標籤；警告情報於下方顯示</span></div>
+          <div class="sharedMapLegend"><span>請查看下方香港警告情報</span></div>
         </div>
-      </div>
-    </div>
-    <div id="sharedWarningsMap" role="region" aria-label="台灣、馬來西亞和香港的警報地圖"></div>
-    <div class="sharedMapFoot"><span id="sharedMapInfo">正在載入警報與地區邊界…</span><span>點選已上色區域可查看相關情報</span></div>
+      </div></details>
   </div>
 </section>
-<div class="sharedInfoHeading"><div><span>ADVISORY DETAILS</span><h3>各地天氣情報</h3></div><p>由上至下查看台灣、馬來西亞及香港的完整資訊</p></div>
+<div class="sharedInfoHeading" id="details"><div><h3>各地天氣情報</h3></div><a class="noticeLink" href="#warnings">回到地圖 ↑</a></div>
 <div class="warningPanel active" id="warnPanelTw">
 <div class="warningTop">
 <div>
@@ -5836,7 +5933,7 @@ Implement by adjusting polygon style functions:
               </label>
 <span class="chip" id="twStatus">—</span>
 <button class="btn" id="twRefresh" type="button">立即更新</button>
-<button class="btn warningExportPngBtn" id="twWarningPngBtn" type="button" title="以目前台灣警報分區與警特報資料輸出 PNG">生成圖片 PNG</button>
+<button class="btn warningExportPngBtn" id="twWarningPngBtn" type="button" title="以目前台灣警報分區與警特報資料輸出 PNG">匯出 PNG</button>
 </div>
 </div>
 <div class="twOfficialGrid">
@@ -5957,7 +6054,7 @@ Implement by adjusting polygon style functions:
 <p>資料來源：MET Malaysia / data.gov.my</p>
 </div>
 <div class="warningControls">
-<select class="warningSelect" id="myTypeFilter">
+<select class="warningSelect" id="myTypeFilter" aria-label="馬來西亞警報類型">
 <option value="all">全部警報</option>
 <option value="rain_all">所有降雨警報</option>
 <option value="thunderstorm">豪雨警報</option>
@@ -5967,7 +6064,7 @@ Implement by adjusting polygon style functions:
 </select>
 <span class="chip" id="myStatus">—</span>
 <button class="btn" id="myRefresh" type="button">重新整理</button>
-<button class="btn warningExportPngBtn" id="myWarningPngBtn" type="button" title="以目前馬來西亞警報類型輸出 PNG">生成圖片 PNG</button>
+<button class="btn warningExportPngBtn" id="myWarningPngBtn" type="button" title="以目前馬來西亞警報類型輸出 PNG">匯出 PNG</button>
 </div>
 </div>
 <div class="myWarningGrid">
@@ -6030,7 +6127,7 @@ Implement by adjusting polygon style functions:
 <p class="sub" id="sourceText"><b>來源：載入中...</b><br/></p>
 </div>
 <div aria-label="map controls" class="toolbar">
-<select class="warningSelect" id="typhoonSelect" style="width:auto;min-width:190px;height:38px;border-radius:999px;">
+<select class="warningSelect" id="typhoonSelect" aria-label="選擇颱風" style="width:auto;min-width:190px;height:38px;border-radius:999px;">
 <option value="all">全部颱風</option>
 </select>
 <label class="toggle">
@@ -6049,7 +6146,7 @@ Implement by adjusting polygon style functions:
 <input checked="" id="toggleWarningAreas" type="checkbox"/>
         警報區域
       </label>
-<button class="btn refreshJsonBtn" data-refresh-typhoon="" id="refreshTyphoonBtn" type="button">刷新</button>
+<button class="btn refreshJsonBtn" data-refresh-typhoon="" id="refreshTyphoonBtn" type="button">重新整理</button>
 <button class="btn" id="fitAllBtn" type="button">完整路徑</button>
 <button class="btn shareBtn" id="openShareModalBtn" type="button">分享</button>
 <div class="shareLegacyControls" aria-hidden="true">
@@ -6173,7 +6270,7 @@ Implement by adjusting polygon style functions:
 <span class="dot" style="background:#60a5fa;"></span>
 <span>預報列表</span>
 </div>
-<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;"><button class="btn refreshJsonBtn" data-refresh-typhoon="" type="button">刷新</button><span class="chip" id="fcstCount">0 筆</span></div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;"><button class="btn refreshJsonBtn" data-refresh-typhoon="" type="button">重新整理</button><span class="chip" id="fcstCount">0 筆</span></div>
 </div>
 <div aria-label="forecast-list" class="fcstList" id="fcstList"></div>
 </div>
@@ -6205,7 +6302,7 @@ Implement by adjusting polygon style functions:
 </div>
 
 </section>
-</main>
+</main><footer class="sitefoot"><span>© 筱風 ItzSeir</span><a href="#sitebar">回到頂端 ↑</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script>
@@ -6229,7 +6326,7 @@ Implement by adjusting polygon style functions:
       const warning = document.createElement('div');
       warning.className = 'mapbox-load-warning';
       warning.setAttribute('role','status');
-      warning.style.cssText = 'position:absolute;z-index:850;left:50%;top:14px;transform:translateX(-50%);max-width:calc(100% - 90px);padding:9px 14px;border:1px solid rgba(165,99,28,.22);border-radius:14px;background:rgba(255,251,237,.96);color:#8a4b14;font:700 12px/1.55 "Noto Sans TC",sans-serif;box-shadow:0 7px 22px rgba(20,45,58,.12);pointer-events:none;text-align:center;display:none;';
+      warning.style.cssText = 'position:absolute;z-index:850;left:50%;top:14px;transform:translateX(-50%);max-width:calc(100% - 90px);padding:9px 14px;border:1px solid rgba(165,99,28,.22);border-radius:14px;background:rgba(255,251,237,.96);color:#8a4b14;font:700 12px/1.55 "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif;box-shadow:0 7px 22px rgba(20,45,58,.12);pointer-events:none;text-align:center;display:none;';
       mapEl.appendChild(warning);
       function showWarning(message){warning.textContent = message;warning.style.display='block';}
       function hideWarning(){warning.style.display='none';}
@@ -8556,8 +8653,8 @@ Implement by adjusting polygon style functions:
         interactive:false,
         bubblingMouseEvents:false
       };
-      const lonLabelHtml = val => `<div style="font:800 12px 'Noto Sans TC','Segoe UI',Arial,sans-serif;color:#29414f;text-shadow:0 1px 0 rgba(255,255,255,.92);white-space:nowrap;">${Math.abs(Math.round(val))}°</div>`;
-      const latLabelHtml = val => `<div style="font:800 12px 'Noto Sans TC','Segoe UI',Arial,sans-serif;color:#29414f;text-shadow:0 1px 0 rgba(255,255,255,.92);white-space:nowrap;">${Math.abs(Math.round(val))}°</div>`;
+      const lonLabelHtml = val => `<div style="font:800 12px 'Noto Sans','Noto Sans TC','Site Noto','Site Noto TC','Segoe UI',Arial,sans-serif;color:#29414f;text-shadow:0 1px 0 rgba(255,255,255,.92);white-space:nowrap;">${Math.abs(Math.round(val))}°</div>`;
+      const latLabelHtml = val => `<div style="font:800 12px 'Noto Sans','Noto Sans TC','Site Noto','Site Noto TC','Segoe UI',Arial,sans-serif;color:#29414f;text-shadow:0 1px 0 rgba(255,255,255,.92);white-space:nowrap;">${Math.abs(Math.round(val))}°</div>`;
 
       for(let lon = Math.ceil(west / lonStep) * lonStep; lon <= east + 1e-6; lon += lonStep){
         // Leaflet draws in the current world copy; wrap only the label.
@@ -9105,7 +9202,7 @@ Implement by adjusting polygon style functions:
             maxWidth = undefined
           } = opts;
 
-          ctx.font = `${weight} ${size}px "Noto Sans TC","Segoe UI",Arial,sans-serif`;
+          ctx.font = `${weight} ${size}px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif`;
           ctx.fillStyle = color;
           ctx.textAlign = align;
           ctx.textBaseline = baseline;
@@ -9119,7 +9216,7 @@ Implement by adjusting polygon style functions:
           const maxLines = opts.maxLines || 3;
           let lines = 0;
 
-          ctx.font = `${opts.weight || 700} ${opts.size || 14}px "Noto Sans TC","Segoe UI",Arial,sans-serif`;
+          ctx.font = `${opts.weight || 700} ${opts.size || 14}px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif`;
           ctx.fillStyle = opts.color || "#647983";
 
           for(let i = 0; i < words.length; i++){
@@ -9247,7 +9344,7 @@ Implement by adjusting polygon style functions:
 
         function drawLabel(x, y, text, color, align = "left"){
           ctx.save();
-          ctx.font = `900 14px "Noto Sans TC","Segoe UI",Arial,sans-serif`;
+          ctx.font = `900 14px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif`;
           const padX = 12;
           const padY = 7;
           const tw = ctx.measureText(text).width;
@@ -9692,7 +9789,7 @@ Implement by adjusting polygon style functions:
             return !(a.x + a.w < b.x || b.x + b.w < a.x || a.y + a.h < b.y || b.y + b.h < a.y);
           }
           function placeMapLabel(pt, text, color){
-            ctx.font = `900 12px "Noto Sans TC","Segoe UI",Arial,sans-serif`;
+            ctx.font = `900 12px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif`;
             const w = Math.ceil(ctx.measureText(text).width) + 38;
             const h = 28;
             const bounds = clipBox || { x:innerMapX, y:innerMapY, w:innerMapW, h:innerMapH };
@@ -9995,7 +10092,7 @@ Implement by adjusting polygon style functions:
       }
       function drawTextLocal(ctx, text, x, y, opt={}){
         ctx.save();
-        ctx.font = `${opt.weight || 900} ${opt.size || 14}px "Noto Sans TC","Segoe UI",Arial,sans-serif`;
+        ctx.font = `${opt.weight || 900} ${opt.size || 14}px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif`;
         ctx.fillStyle = opt.color || "#102d40";
         ctx.textAlign = opt.align || "left";
         ctx.textBaseline = "alphabetic";
@@ -10004,7 +10101,7 @@ Implement by adjusting polygon style functions:
       }
       function drawLabelLocal(ctx, x, y, label, color){
         ctx.save();
-        ctx.font = `900 15px "Noto Sans TC","Segoe UI",Arial,sans-serif`;
+        ctx.font = `900 15px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif`;
         const w = Math.ceil(ctx.measureText(label).width) + 44;
         const h = 34;
         roundRectLocal(ctx, x, y-h/2, w, h, 17);
@@ -10023,7 +10120,7 @@ Implement by adjusting polygon style functions:
       }
       function drawMiniTimeLabelLocal(ctx, x, y, text, fromX=null, fromY=null){
         ctx.save();
-        ctx.font = `900 14px "Noto Sans TC","Segoe UI",Arial,sans-serif`;
+        ctx.font = `900 14px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif`;
         const padX = 9;
         const w = Math.ceil(ctx.measureText(text).width) + padX * 2;
         const h = 28;
@@ -10420,7 +10517,7 @@ Implement by adjusting polygon style functions:
         if(latestUpdateTime){
           const upText = `更新時間：${fmtTime(latestUpdateTime, "full")}`;
           ctx.save();
-          ctx.font = `900 13px "Noto Sans TC","Segoe UI",Arial,sans-serif`;
+          ctx.font = `900 13px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif`;
           const tw = ctx.measureText(upText).width;
           const bx = W - tw - 70;
           const by = 24;
@@ -16609,7 +16706,7 @@ ${a.instruction}` : ''
   // ==== Canvas helpers ====
   function rr(ctx, x,y,w,h,r){ const q=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+q,y); ctx.arcTo(x+w,y,x+w,y+h,q); ctx.arcTo(x+w,y+h,x,y+h,q); ctx.arcTo(x,y+h,x,y,q); ctx.arcTo(x,y,x+w,y,q); ctx.closePath(); }
   function panel(ctx, x,y,w,h,r, fill='rgba(255,255,255,.94)', stroke='rgba(25,42,58,.10)'){ rr(ctx,x,y,w,h,r); ctx.fillStyle=fill; ctx.fill(); ctx.strokeStyle=stroke; ctx.lineWidth=1; ctx.stroke(); }
-  function text(ctx, str, x,y, opt={}){ const {size=14,weight=800,color='#123044',align='left',baseline='alphabetic',maxWidth} = opt; ctx.font = `${weight} ${size}px "Noto Sans TC","Segoe UI",Arial,sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline=baseline; ctx.fillText(String(str ?? ''), x, y, maxWidth); }
+  function text(ctx, str, x,y, opt={}){ const {size=14,weight=800,color='#123044',align='left',baseline='alphabetic',maxWidth} = opt; ctx.font = `${weight} ${size}px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline=baseline; ctx.fillText(String(str ?? ''), x, y, maxWidth); }
   function dot(ctx, x,y,color,r=5, highlight=false){ ctx.save(); if(highlight){ ctx.beginPath(); ctx.arc(x,y,r+7,0,Math.PI*2); ctx.fillStyle=rgba(color,.15); ctx.fill(); } ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill(); ctx.lineWidth=highlight?3.4:2.5; ctx.strokeStyle=color; ctx.stroke(); if(highlight){ ctx.beginPath(); ctx.arc(x,y,2.8,0,Math.PI*2); ctx.fillStyle=color; ctx.fill(); } ctx.restore(); }
   async function loadImageSafe(src){ return new Promise(resolve=>{ const im = new Image(); im.crossOrigin='anonymous'; im.referrerPolicy='no-referrer'; im.onload=()=>resolve(im); im.onerror=()=>resolve(null); im.src=src; }); }
   function mx(lon){ return (lon + 180) / 360; }
@@ -16890,10 +16987,10 @@ ${a.instruction}` : ''
       ctx.save(); rr(ctx,mapX,mapY,mapW,mapH,20); ctx.clip(); await drawStaticMap(ctx, view, mapX,mapY,mapW,mapH); const proj = projector(view, mapX,mapY,mapW,mapH); drawWarningOverlay(ctx, proj); drawCone(ctx, pts, proj); drawRoute(ctx, pts, proj);
       const bounds = {x:mapX,y:mapY,w:mapW,h:mapH}, used = [], blocked = routeBoxes(pts, proj);
       const latestQ = proj(latest.lat, latest.lon), name = stripCwa(latest.typhoonName || '颱風');
-      ctx.font='900 13px "Noto Sans TC","Segoe UI",Arial,sans-serif'; const nameW = Math.max(96, Math.ceil(ctx.measureText(name).width)+38), nameH = 30;
+      ctx.font='900 13px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif'; const nameW = Math.max(96, Math.ceil(ctx.measureText(name).width)+38), nameH = 30;
       const nameBox = pickLabel([{x:latestQ.x+18,y:latestQ.y-42},{x:latestQ.x-nameW-18,y:latestQ.y-42},{x:latestQ.x+18,y:latestQ.y+16},{x:latestQ.x-nameW-18,y:latestQ.y+16},{x:latestQ.x-nameW/2,y:latestQ.y-58}], bounds, nameW, nameH, used, []);
       pill(ctx, nameBox, name, stormStyle.color, latestQ); used.push(nameBox);
-      forecastLabels(pts, 4).forEach((p,i)=>{ const q = proj(p.lat,p.lon), st = levelInfo(p.level), t = fmtTime(p.time,'short'); ctx.font='900 13px "Noto Sans TC","Segoe UI",Arial,sans-serif'; const w=Math.ceil(ctx.measureText(t).width)+40,h=30; const cands=[{x:q.x+22,y:q.y-48},{x:q.x-w-22,y:q.y-48},{x:q.x+22,y:q.y+18},{x:q.x-w-22,y:q.y+18},{x:q.x-w/2,y:q.y-60}]; const b = pickLabel(cands,bounds,w,h,used,blocked); pill(ctx,b,t,st.color,q); used.push(b); });
+      forecastLabels(pts, 4).forEach((p,i)=>{ const q = proj(p.lat,p.lon), st = levelInfo(p.level), t = fmtTime(p.time,'short'); ctx.font='900 13px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif'; const w=Math.ceil(ctx.measureText(t).width)+40,h=30; const cands=[{x:q.x+22,y:q.y-48},{x:q.x-w-22,y:q.y-48},{x:q.x+22,y:q.y+18},{x:q.x-w-22,y:q.y+18},{x:q.x-w/2,y:q.y-60}]; const b = pickLabel(cands,bounds,w,h,used,blocked); pill(ctx,b,t,st.color,q); used.push(b); });
       ctx.restore();
 
       const ly = mapY + mapH + 8; panel(ctx,mapX,ly,mapW,52,16,'rgba(255,255,255,.94)','rgba(25,42,58,.13)'); text(ctx,'圖例',mapX+16,ly+31,{size:13,weight:900,color:'#0f4c5c'}); let xx=mapX+74, yy=ly+27; ctx.lineCap='round'; ctx.lineWidth=4; ctx.strokeStyle='#6b7280'; ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(xx,yy); ctx.lineTo(xx+34,yy); ctx.stroke(); text(ctx,'歷史',xx+44,yy+5,{size:12,weight:900,color:'#617785'}); xx+=96; ctx.strokeStyle='#22c55e'; ctx.setLineDash([8,7]); ctx.beginPath(); ctx.moveTo(xx,yy); ctx.lineTo(xx+34,yy); ctx.stroke(); ctx.setLineDash([]); text(ctx,'預報',xx+44,yy+5,{size:12,weight:900,color:'#617785'}); xx+=102; panel(ctx,xx,yy-10,30,18,9,'rgba(96,165,250,.22)','rgba(96,165,250,.48)'); text(ctx,'70% 預測誤差範圍',xx+40,yy+5,{size:12,weight:900,color:'#617785'}); xx+=174; [['LOW','低壓'],['TD','熱低'],['TS','輕颱'],['TY','中颱'],['STY','強颱']].forEach(([k,l])=>{ const s=levelInfo(k); ctx.beginPath(); ctx.arc(xx,yy,5,0,Math.PI*2); ctx.fillStyle=s.color; ctx.fill(); text(ctx,l,xx+12,yy+5,{size:12,weight:900}); xx+=66; });
@@ -16923,8 +17020,8 @@ ${a.instruction}` : ''
       ctx.save(); rr(ctx,mapX,mapY,mapW,mapH,20); ctx.clip(); await drawTiles(ctx,view,mapX,mapY,mapW,mapH); const proj=projector(view,mapX,mapY,mapW,mapH);
       const used=[], blocked=[], bounds={x:mapX,y:mapY,w:mapW,h:mapH};
       groups.forEach(g=>{ drawCone(ctx,g.pts,proj); drawRoute(ctx,g.pts,proj); blocked.push(...routeBoxes(g.pts,proj)); });
-      groups.forEach(g=>{ const lp=latestObs(g.pts); if(!lp) return; const q=proj(lp.lat,lp.lon), st=levelInfo(lp.level), name=g.name; ctx.font='900 13px "Noto Sans TC","Segoe UI",Arial,sans-serif'; const w=Math.max(96, Math.ceil(ctx.measureText(name).width)+38), h=28; const b=pickLabel([{x:q.x+16,y:q.y-40},{x:q.x-w-16,y:q.y-40},{x:q.x+16,y:q.y+14},{x:q.x-w-16,y:q.y+14},{x:q.x-w/2,y:q.y-54}], bounds,w,h,used,[]); pill(ctx,b,name,st.color,q); used.push(b); });
-      groups.forEach(g=>{ forecastLabels(g.pts, groups.length <= 2 ? 2 : 1).forEach(p=>{ const q=proj(p.lat,p.lon), st=levelInfo(p.level), t=fmtTime(p.time,'short'); ctx.font='900 12px "Noto Sans TC","Segoe UI",Arial,sans-serif'; const w=Math.ceil(ctx.measureText(t).width)+38,h=28; const b=pickLabel([{x:q.x+20,y:q.y-42},{x:q.x-w-20,y:q.y-42},{x:q.x+20,y:q.y+14},{x:q.x-w-20,y:q.y+14}], bounds,w,h,used,blocked); pill(ctx,b,t,st.color,q); used.push(b); }); });
+      groups.forEach(g=>{ const lp=latestObs(g.pts); if(!lp) return; const q=proj(lp.lat,lp.lon), st=levelInfo(lp.level), name=g.name; ctx.font='900 13px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif'; const w=Math.max(96, Math.ceil(ctx.measureText(name).width)+38), h=28; const b=pickLabel([{x:q.x+16,y:q.y-40},{x:q.x-w-16,y:q.y-40},{x:q.x+16,y:q.y+14},{x:q.x-w-16,y:q.y+14},{x:q.x-w/2,y:q.y-54}], bounds,w,h,used,[]); pill(ctx,b,name,st.color,q); used.push(b); });
+      groups.forEach(g=>{ forecastLabels(g.pts, groups.length <= 2 ? 2 : 1).forEach(p=>{ const q=proj(p.lat,p.lon), st=levelInfo(p.level), t=fmtTime(p.time,'short'); ctx.font='900 12px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif'; const w=Math.ceil(ctx.measureText(t).width)+38,h=28; const b=pickLabel([{x:q.x+20,y:q.y-42},{x:q.x-w-20,y:q.y-42},{x:q.x+20,y:q.y+14},{x:q.x-w-20,y:q.y+14}], bounds,w,h,used,blocked); pill(ctx,b,t,st.color,q); used.push(b); }); });
       ctx.restore();
       const ly=py+ph-40; panel(ctx,px+14,ly,pw-28,28,14,'rgba(255,255,255,.92)','rgba(25,42,58,.10)'); let xx=px+34, yy=ly+18; text(ctx,'圖例',xx,yy+4,{size:12,weight:900,color:'#0f4c5c'}); xx+=58; ctx.lineCap='round'; ctx.lineWidth=4; ctx.strokeStyle='#6b7280'; ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(xx,yy); ctx.lineTo(xx+36,yy); ctx.stroke(); text(ctx,'歷史路徑',xx+48,yy+5,{size:12,weight:900,color:'#617785'}); xx+=140; ctx.strokeStyle='#2a9d8f'; ctx.setLineDash([10,8]); ctx.beginPath(); ctx.moveTo(xx,yy); ctx.lineTo(xx+36,yy); ctx.stroke(); ctx.setLineDash([]); text(ctx,'預報路徑',xx+48,yy+5,{size:12,weight:900,color:'#617785'}); xx+=140; panel(ctx,xx,yy-10,30,18,9,'rgba(96,165,250,.22)','rgba(96,165,250,.48)'); text(ctx,'70% 預測誤差範圍',xx+40,yy+5,{size:12,weight:900,color:'#617785'}); xx+=196; [['低壓','#94a3b8'],['熱帶低壓','#536ab8'],['輕度颱風','#22c55e'],['中度颱風','#f59e0b'],['強烈颱風','#ef4444']].forEach(([n,c])=>{ ctx.beginPath(); ctx.arc(xx+6,yy,6,0,Math.PI*2); ctx.fillStyle=c; ctx.fill(); text(ctx,n,xx+18,yy+5,{size:12,weight:900,color:'#617785'}); xx += n.length >= 4 ? 96 : 70; });
       downloadDataUrl('全部颱風路徑_預測誤差範圍_優化.png', cv.toDataURL('image/png'));
@@ -17031,7 +17128,7 @@ ${a.instruction}` : ''
 
   function rr(ctx,x,y,w,h,r){ const q=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+q,y); ctx.arcTo(x+w,y,x+w,y+h,q); ctx.arcTo(x+w,y+h,x,y+h,q); ctx.arcTo(x,y+h,x,y,q); ctx.arcTo(x,y,x+w,y,q); ctx.closePath(); }
   function panel(ctx,x,y,w,h,r,fill='rgba(255,255,255,.94)',stroke='rgba(25,42,58,.10)'){ rr(ctx,x,y,w,h,r); ctx.fillStyle=fill; ctx.fill(); ctx.strokeStyle=stroke; ctx.lineWidth=1; ctx.stroke(); }
-  function text(ctx,s,x,y,opt={}){ const {size=14,weight=800,color='#123044',align='left',baseline='alphabetic',maxWidth}=opt; ctx.font=`${weight} ${size}px "Noto Sans TC","Segoe UI",Arial,sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline=baseline; ctx.fillText(String(s??''), x, y, maxWidth); }
+  function text(ctx,s,x,y,opt={}){ const {size=14,weight=800,color='#123044',align='left',baseline='alphabetic',maxWidth}=opt; ctx.font=`${weight} ${size}px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline=baseline; ctx.fillText(String(s??''), x, y, maxWidth); }
   function dot(ctx,x,y,color,r=5,highlight=false){ ctx.save(); if(highlight){ ctx.beginPath(); ctx.arc(x,y,r+7,0,Math.PI*2); ctx.fillStyle=rgba(color,.15); ctx.fill(); } ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill(); ctx.lineWidth=highlight?3.4:2.5; ctx.strokeStyle=color; ctx.stroke(); if(highlight){ ctx.beginPath(); ctx.arc(x,y,2.8,0,Math.PI*2); ctx.fillStyle=color; ctx.fill(); } ctx.restore(); }
   function pillWidth(ctx, value, minW=58, pad=34, maxW=220){ return clamp(Math.ceil(ctx.measureText(String(value||'')).width) + pad, minW, maxW); }
   async function loadImageSafe(src){ return new Promise(resolve=>{ const im=new Image(); im.crossOrigin='anonymous'; im.referrerPolicy='no-referrer'; im.onload=()=>resolve(im); im.onerror=()=>resolve(null); im.src=src; }); }
@@ -17094,7 +17191,7 @@ ${a.instruction}` : ''
     }
 
     ctx.setLineDash([]);
-    ctx.font='800 12px "Noto Sans TC","Segoe UI",Arial,sans-serif';
+    ctx.font='800 12px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif';
     ctx.fillStyle='#29414f';
 
     ctx.textAlign='center';
@@ -17240,8 +17337,8 @@ ${a.instruction}` : ''
 
       const mapX=leftX+16,mapY=panelY+58,mapW=leftW-32,mapH=panelH-136, view=fitView(focusFit.length?focusFit:pts,mapW,mapH,90,11.2);
       ctx.save(); rr(ctx,mapX,mapY,mapW,mapH,20); ctx.clip(); await drawStaticMap(ctx,view,mapX,mapY,mapW,mapH); const proj=projector(view,mapX,mapY,mapW,mapH); drawWarningOverlay(ctx,proj); drawCone(ctx,pts,proj); drawRoute(ctx,pts,proj);
-      const bounds={x:mapX,y:mapY,w:mapW,h:mapH}, used=[], blocked=routeBoxes(pts,proj), latestQ=proj(latest.lat,latest.lon), name=stripCwa(latest.typhoonName||'颱風'); ctx.font='900 13px "Noto Sans TC","Segoe UI",Arial,sans-serif'; const nameW=pillWidth(ctx,name,60,34,220), nameH=30; const nameBox=pickLabel([{x:latestQ.x+18,y:latestQ.y-42},{x:latestQ.x-nameW-18,y:latestQ.y-42},{x:latestQ.x+18,y:latestQ.y+16},{x:latestQ.x-nameW-18,y:latestQ.y+16},{x:latestQ.x-nameW/2,y:latestQ.y-58}],bounds,nameW,nameH,used,[]); pill(ctx,nameBox,name,stormStyle.color,latestQ); used.push(nameBox);
-      forecastLabels(pts,4).forEach((p,i)=>{ const q=proj(p.lat,p.lon), st=levelInfo(p.level), v=fmtTime(p.time,'short'); ctx.font='900 13px "Noto Sans TC","Segoe UI",Arial,sans-serif'; const w=pillWidth(ctx,v,72,34,150), h=30; const b=pickLabel([{x:q.x+22,y:q.y-48},{x:q.x-w-22,y:q.y-48},{x:q.x+22,y:q.y+18},{x:q.x-w-22,y:q.y+18},{x:q.x-w/2,y:q.y-60}],bounds,w,h,used,blocked); pill(ctx,b,v,st.color,q); used.push(b); });
+      const bounds={x:mapX,y:mapY,w:mapW,h:mapH}, used=[], blocked=routeBoxes(pts,proj), latestQ=proj(latest.lat,latest.lon), name=stripCwa(latest.typhoonName||'颱風'); ctx.font='900 13px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif'; const nameW=pillWidth(ctx,name,60,34,220), nameH=30; const nameBox=pickLabel([{x:latestQ.x+18,y:latestQ.y-42},{x:latestQ.x-nameW-18,y:latestQ.y-42},{x:latestQ.x+18,y:latestQ.y+16},{x:latestQ.x-nameW-18,y:latestQ.y+16},{x:latestQ.x-nameW/2,y:latestQ.y-58}],bounds,nameW,nameH,used,[]); pill(ctx,nameBox,name,stormStyle.color,latestQ); used.push(nameBox);
+      forecastLabels(pts,4).forEach((p,i)=>{ const q=proj(p.lat,p.lon), st=levelInfo(p.level), v=fmtTime(p.time,'short'); ctx.font='900 13px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif'; const w=pillWidth(ctx,v,72,34,150), h=30; const b=pickLabel([{x:q.x+22,y:q.y-48},{x:q.x-w-22,y:q.y-48},{x:q.x+22,y:q.y+18},{x:q.x-w-22,y:q.y+18},{x:q.x-w/2,y:q.y-60}],bounds,w,h,used,blocked); pill(ctx,b,v,st.color,q); used.push(b); });
       ctx.restore();
 
       const ly=mapY+mapH+8; panel(ctx,mapX,ly,mapW,52,16,'rgba(255,255,255,.94)','rgba(25,42,58,.13)'); text(ctx,'圖例',mapX+16,ly+31,{size:13,weight:900,color:'#0f4c5c'}); let xx=mapX+74, yy=ly+27; ctx.lineCap='round'; ctx.lineWidth=4; ctx.strokeStyle='#6b7280'; ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(xx,yy); ctx.lineTo(xx+34,yy); ctx.stroke(); text(ctx,'歷史',xx+44,yy+5,{size:12,weight:900,color:'#617785'}); xx+=96; ctx.strokeStyle='#22c55e'; ctx.setLineDash([8,7]); ctx.beginPath(); ctx.moveTo(xx,yy); ctx.lineTo(xx+34,yy); ctx.stroke(); ctx.setLineDash([]); text(ctx,'預報',xx+44,yy+5,{size:12,weight:900,color:'#617785'}); xx+=102; panel(ctx,xx,yy-10,30,18,9,'rgba(96,165,250,.22)','rgba(96,165,250,.48)'); text(ctx,'70% 預測誤差範圍',xx+40,yy+5,{size:12,weight:900,color:'#617785'}); xx+=174; panel(ctx,xx,yy-10,30,18,9,'rgba(212,0,0,.18)','rgba(212,0,0,.50)'); text(ctx,'陸上颱風警報區',xx+40,yy+5,{size:12,weight:900,color:'#617785'}); xx+=154; [['LOW','低壓'],['TD','熱低'],['TS','輕颱'],['TY','中颱'],['STY','強颱']].forEach(([k,l])=>{ const s=levelInfo(k); ctx.beginPath(); ctx.arc(xx,yy,5,0,Math.PI*2); ctx.fillStyle=s.color; ctx.fill(); text(ctx,l,xx+12,yy+5,{size:12,weight:900}); xx+=62; }); text(ctx,`資料來源：${meta.source||'—'}`,width-36,988,{size:13,weight:900,color:'#617785',align:'right'});
@@ -17260,7 +17357,7 @@ ${a.instruction}` : ''
       const bg=ctx.createLinearGradient(0,0,0,height); bg.addColorStop(0,'#fbfdff'); bg.addColorStop(1,'#edf7fa'); ctx.fillStyle=bg; ctx.fillRect(0,0,width,height); const glow=ctx.createRadialGradient(1320,-50,20,1320,-50,500); glow.addColorStop(0,'rgba(124,58,237,.12)'); glow.addColorStop(1,'rgba(124,58,237,0)'); ctx.fillStyle=glow; ctx.fillRect(0,0,width,height);
       ctx.beginPath(); ctx.arc(44,38,5,0,Math.PI*2); ctx.fillStyle='#4f8cff'; ctx.fill(); text(ctx,'TYPHOON TRACKER',58,43,{size:14,weight:900,color:'#0f4c5c'}); text(ctx,'全部颱風路徑',34,95,{size:44,weight:900,color:'#102d40'}); text(ctx,'全部颱風歷史路徑、預報路徑與 70% 預測誤差範圍',36,127,{size:15,weight:800,color:'#617785'}); if(latest) text(ctx,`更新時間：${fmtTime(latest.time,'full')}`,1566,43,{size:13,weight:900,color:'#617785',align:'right'}); ctx.strokeStyle='rgba(25,42,58,.10)'; ctx.beginPath(); ctx.moveTo(34,142); ctx.lineTo(1566,142); ctx.stroke();
       const px=36,py=164,pw=1528,ph=720; panel(ctx,px,py,pw,ph,26,'rgba(255,255,255,.90)','rgba(25,42,58,.10)'); text(ctx,'全部颱風總覽',px+20,py+34,{size:16,weight:900}); text(ctx,'forecast cone 依預報中心線與各時效 70% 誤差半徑連續包絡',px+pw-20,py+34,{size:12,weight:900,color:'#617785',align:'right'});
-      const mapX=px+14,mapY=py+52,mapW=pw-28,mapH=ph-122, view=fitView(allPts.concat(conePts),mapW,mapH,86,8.8); ctx.save(); rr(ctx,mapX,mapY,mapW,mapH,20); ctx.clip(); await drawTiles(ctx,view,mapX,mapY,mapW,mapH); const proj=projector(view,mapX,mapY,mapW,mapH); const used=[], blocked=[], bounds={x:mapX,y:mapY,w:mapW,h:mapH}; groups.forEach(g=>{ drawCone(ctx,g.pts,proj); drawRoute(ctx,g.pts,proj); blocked.push(...routeBoxes(g.pts,proj)); }); groups.forEach(g=>{ const lp=latestObs(g.pts); if(!lp) return; const q=proj(lp.lat,lp.lon), st=levelInfo(lp.level), name=g.name; ctx.font='900 13px "Noto Sans TC","Segoe UI",Arial,sans-serif'; const w=pillWidth(ctx,name,60,34,220), h=28; const b=pickLabel([{x:q.x+16,y:q.y-40},{x:q.x-w-16,y:q.y-40},{x:q.x+16,y:q.y+14},{x:q.x-w-16,y:q.y+14},{x:q.x-w/2,y:q.y-54}],bounds,w,h,used,[]); pill(ctx,b,name,st.color,q); used.push(b); }); groups.forEach(g=>{ forecastLabels(g.pts,groups.length<=2?2:1).forEach(p=>{ const q=proj(p.lat,p.lon), st=levelInfo(p.level), v=fmtTime(p.time,'short'); ctx.font='900 12px "Noto Sans TC","Segoe UI",Arial,sans-serif'; const w=pillWidth(ctx,v,70,34,150), h=28; const b=pickLabel([{x:q.x+20,y:q.y-42},{x:q.x-w-20,y:q.y-42},{x:q.x+20,y:q.y+14},{x:q.x-w-20,y:q.y+14}],bounds,w,h,used,blocked); pill(ctx,b,v,st.color,q); used.push(b); }); }); ctx.restore();
+      const mapX=px+14,mapY=py+52,mapW=pw-28,mapH=ph-122, view=fitView(allPts.concat(conePts),mapW,mapH,86,8.8); ctx.save(); rr(ctx,mapX,mapY,mapW,mapH,20); ctx.clip(); await drawTiles(ctx,view,mapX,mapY,mapW,mapH); const proj=projector(view,mapX,mapY,mapW,mapH); const used=[], blocked=[], bounds={x:mapX,y:mapY,w:mapW,h:mapH}; groups.forEach(g=>{ drawCone(ctx,g.pts,proj); drawRoute(ctx,g.pts,proj); blocked.push(...routeBoxes(g.pts,proj)); }); groups.forEach(g=>{ const lp=latestObs(g.pts); if(!lp) return; const q=proj(lp.lat,lp.lon), st=levelInfo(lp.level), name=g.name; ctx.font='900 13px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif'; const w=pillWidth(ctx,name,60,34,220), h=28; const b=pickLabel([{x:q.x+16,y:q.y-40},{x:q.x-w-16,y:q.y-40},{x:q.x+16,y:q.y+14},{x:q.x-w-16,y:q.y+14},{x:q.x-w/2,y:q.y-54}],bounds,w,h,used,[]); pill(ctx,b,name,st.color,q); used.push(b); }); groups.forEach(g=>{ forecastLabels(g.pts,groups.length<=2?2:1).forEach(p=>{ const q=proj(p.lat,p.lon), st=levelInfo(p.level), v=fmtTime(p.time,'short'); ctx.font='900 12px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif'; const w=pillWidth(ctx,v,70,34,150), h=28; const b=pickLabel([{x:q.x+20,y:q.y-42},{x:q.x-w-20,y:q.y-42},{x:q.x+20,y:q.y+14},{x:q.x-w-20,y:q.y+14}],bounds,w,h,used,blocked); pill(ctx,b,v,st.color,q); used.push(b); }); }); ctx.restore();
       const ly=py+ph-48; panel(ctx,px+14,ly,pw-28,34,14,'rgba(255,255,255,.92)','rgba(25,42,58,.10)'); let xx=px+34, yy=ly+20; text(ctx,'圖例',xx,yy+4,{size:12,weight:900,color:'#0f4c5c'}); xx+=58; ctx.lineCap='round'; ctx.lineWidth=4; ctx.strokeStyle='#6b7280'; ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(xx,yy); ctx.lineTo(xx+36,yy); ctx.stroke(); text(ctx,'歷史路徑',xx+48,yy+5,{size:12,weight:900,color:'#617785'}); xx+=140; ctx.strokeStyle='#2a9d8f'; ctx.setLineDash([10,8]); ctx.beginPath(); ctx.moveTo(xx,yy); ctx.lineTo(xx+36,yy); ctx.stroke(); ctx.setLineDash([]); text(ctx,'預報路徑',xx+48,yy+5,{size:12,weight:900,color:'#617785'}); xx+=140; panel(ctx,xx,yy-10,30,18,9,'rgba(96,165,250,.22)','rgba(96,165,250,.48)'); text(ctx,'70% 預測誤差範圍',xx+40,yy+5,{size:12,weight:900,color:'#617785'}); xx+=196; [['低壓','#94a3b8'],['熱帶低壓','#536ab8'],['輕度颱風','#22c55e'],['中度颱風','#f59e0b'],['強烈颱風','#ef4444']].forEach(([n,c])=>{ ctx.beginPath(); ctx.arc(xx+6,yy,6,0,Math.PI*2); ctx.fillStyle=c; ctx.fill(); text(ctx,n,xx+18,yy+5,{size:12,weight:900,color:'#617785'}); xx+=n.length>=4?96:70; });
       downloadDataUrl('全部颱風路徑_預測誤差範圍_優化_v9.png', cv.toDataURL('image/png'));
     }catch(e){ console.error(e); alert('全部颱風 PNG 產生失敗，請重新整理後再試。'); }
@@ -17332,7 +17429,7 @@ ${a.instruction}` : ''
 
   function rr(ctx,x,y,w,h,r){ const q=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+q,y); ctx.arcTo(x+w,y,x+w,y+h,q); ctx.arcTo(x+w,y+h,x,y+h,q); ctx.arcTo(x,y+h,x,y,q); ctx.arcTo(x,y,x+w,y,q); ctx.closePath(); }
   function panel(ctx,x,y,w,h,r,fill='rgba(255,255,255,.94)',stroke='rgba(25,42,58,.10)'){ rr(ctx,x,y,w,h,r); ctx.fillStyle=fill; ctx.fill(); ctx.strokeStyle=stroke; ctx.lineWidth=1; ctx.stroke(); }
-  function text(ctx,s,x,y,opt={}){ const {size=14,weight=800,color='#123044',align='left',baseline='alphabetic',maxWidth}=opt; ctx.font=`${weight} ${size}px "Noto Sans TC","Segoe UI",Arial,sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline=baseline; ctx.fillText(String(s??''), x, y, maxWidth); }
+  function text(ctx,s,x,y,opt={}){ const {size=14,weight=800,color='#123044',align='left',baseline='alphabetic',maxWidth}=opt; ctx.font=`${weight} ${size}px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline=baseline; ctx.fillText(String(s??''), x, y, maxWidth); }
   function dot(ctx,x,y,color,r=5,highlight=false){ ctx.save(); if(highlight){ ctx.beginPath(); ctx.arc(x,y,r+7,0,Math.PI*2); ctx.fillStyle=rgba(color,.15); ctx.fill(); } ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill(); ctx.lineWidth=highlight?3.4:2.5; ctx.strokeStyle=color; ctx.stroke(); if(highlight){ ctx.beginPath(); ctx.arc(x,y,2.8,0,Math.PI*2); ctx.fillStyle=color; ctx.fill(); } ctx.restore(); }
   function pillWidth(ctx, value, minW=58, pad=34, maxW=220){ return clamp(Math.ceil(ctx.measureText(String(value||'')).width) + pad, minW, maxW); }
   async function loadImageSafe(src){ return new Promise(resolve=>{ const im=new Image(); im.crossOrigin='anonymous'; im.referrerPolicy='no-referrer'; im.onload=()=>resolve(im); im.onerror=()=>resolve(null); im.src=src; }); }
@@ -17478,8 +17575,8 @@ ${a.instruction}` : ''
 
       const mapX=leftX+16,mapY=panelY+58,mapW=leftW-32,mapH=panelH-136, view=fitView(focusFit.length?focusFit:pts,mapW,mapH,82,11.5);
       ctx.save(); rr(ctx,mapX,mapY,mapW,mapH,20); ctx.clip(); await drawStaticMap(ctx,view,mapX,mapY,mapW,mapH); const proj=projector(view,mapX,mapY,mapW,mapH); drawWarningOverlay(ctx,proj); drawCone(ctx,pts,proj); drawRoute(ctx,pts,proj);
-      const bounds={x:mapX,y:mapY,w:mapW,h:mapH}, used=[], blocked=routeBoxes(pts,proj), latestQ=proj(latest.lat,latest.lon), name=stripCwa(latest.typhoonName||'颱風'); ctx.font='900 13px "Noto Sans TC","Segoe UI",Arial,sans-serif'; const nameW=pillWidth(ctx,name,60,34,220), nameH=30; const nameBox=pickLabel([{x:latestQ.x+18,y:latestQ.y-42},{x:latestQ.x-nameW-18,y:latestQ.y-42},{x:latestQ.x+18,y:latestQ.y+16},{x:latestQ.x-nameW-18,y:latestQ.y+16},{x:latestQ.x-nameW/2,y:latestQ.y-58}],bounds,nameW,nameH,used,[]); pill(ctx,nameBox,name,stormStyle.color,latestQ); used.push(nameBox);
-      forecastLabels(pts,4).forEach((p,i)=>{ const q=proj(p.lat,p.lon), st=levelInfo(p.level), v=fmtTime(p.time,'short'); ctx.font='900 13px "Noto Sans TC","Segoe UI",Arial,sans-serif'; const w=pillWidth(ctx,v,72,34,150), h=30; const b=pickLabel([{x:q.x+22,y:q.y-48},{x:q.x-w-22,y:q.y-48},{x:q.x+22,y:q.y+18},{x:q.x-w-22,y:q.y+18},{x:q.x-w/2,y:q.y-60}],bounds,w,h,used,blocked); pill(ctx,b,v,st.color,q); used.push(b); });
+      const bounds={x:mapX,y:mapY,w:mapW,h:mapH}, used=[], blocked=routeBoxes(pts,proj), latestQ=proj(latest.lat,latest.lon), name=stripCwa(latest.typhoonName||'颱風'); ctx.font='900 13px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif'; const nameW=pillWidth(ctx,name,60,34,220), nameH=30; const nameBox=pickLabel([{x:latestQ.x+18,y:latestQ.y-42},{x:latestQ.x-nameW-18,y:latestQ.y-42},{x:latestQ.x+18,y:latestQ.y+16},{x:latestQ.x-nameW-18,y:latestQ.y+16},{x:latestQ.x-nameW/2,y:latestQ.y-58}],bounds,nameW,nameH,used,[]); pill(ctx,nameBox,name,stormStyle.color,latestQ); used.push(nameBox);
+      forecastLabels(pts,4).forEach((p,i)=>{ const q=proj(p.lat,p.lon), st=levelInfo(p.level), v=fmtTime(p.time,'short'); ctx.font='900 13px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif'; const w=pillWidth(ctx,v,72,34,150), h=30; const b=pickLabel([{x:q.x+22,y:q.y-48},{x:q.x-w-22,y:q.y-48},{x:q.x+22,y:q.y+18},{x:q.x-w-22,y:q.y+18},{x:q.x-w/2,y:q.y-60}],bounds,w,h,used,blocked); pill(ctx,b,v,st.color,q); used.push(b); });
       ctx.restore();
 
       const ly=mapY+mapH+8; panel(ctx,mapX,ly,mapW,52,16,'rgba(255,255,255,.94)','rgba(25,42,58,.13)'); text(ctx,'圖例',mapX+16,ly+31,{size:13,weight:900,color:'#0f4c5c'}); let xx=mapX+74, yy=ly+27; ctx.lineCap='round'; ctx.lineWidth=4; ctx.strokeStyle='#6b7280'; ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(xx,yy); ctx.lineTo(xx+34,yy); ctx.stroke(); text(ctx,'歷史',xx+44,yy+5,{size:12,weight:900,color:'#617785'}); xx+=96; ctx.strokeStyle='#22c55e'; ctx.setLineDash([8,7]); ctx.beginPath(); ctx.moveTo(xx,yy); ctx.lineTo(xx+34,yy); ctx.stroke(); ctx.setLineDash([]); text(ctx,'預報',xx+44,yy+5,{size:12,weight:900,color:'#617785'}); xx+=102; panel(ctx,xx,yy-10,30,18,9,'rgba(96,165,250,.22)','rgba(96,165,250,.48)'); text(ctx,'70% 預測誤差範圍',xx+40,yy+5,{size:12,weight:900,color:'#617785'}); xx+=174; [['LOW','低壓'],['TD','熱低'],['TS','輕颱'],['TY','中颱'],['STY','強颱']].forEach(([k,l])=>{ const s=levelInfo(k); ctx.beginPath(); ctx.arc(xx,yy,5,0,Math.PI*2); ctx.fillStyle=s.color; ctx.fill(); text(ctx,l,xx+12,yy+5,{size:12,weight:900}); xx+=66; }); text(ctx,`資料來源：${meta.source||'—'}`,width-36,988,{size:13,weight:900,color:'#617785',align:'right'});
@@ -17589,7 +17686,7 @@ ${a.instruction}` : ''
         const lp=latestObs(g.pts);
         if(!lp) return;
         const q=proj(lp.lat,lp.lon), st=levelInfo(lp.level), name=g.name;
-        ctx.font='900 13px "Noto Sans TC","Segoe UI",Arial,sans-serif';
+        ctx.font='900 13px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif';
         const w=pillWidth(ctx,name,60,34,220), h=28;
         const b=pickLabel([
           {x:q.x+16,y:q.y-40},
@@ -17606,7 +17703,7 @@ ${a.instruction}` : ''
       groups.forEach(g=>{
         forecastLabelsEvery24h(g.pts).forEach(p=>{
           const q=proj(p.lat,p.lon), st=levelInfo(p.level), v=fmtTime(p.time,'short');
-          ctx.font='900 12px "Noto Sans TC","Segoe UI",Arial,sans-serif';
+          ctx.font='900 12px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif';
           const w=pillWidth(ctx,v,70,34,150), h=28;
           const b=pickLabel([
             {x:q.x+20,y:q.y-42},
@@ -18154,7 +18251,7 @@ ${a.instruction}` : ''
 
   function rr(ctx,x,y,w,h,r){ const q=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+q,y); ctx.arcTo(x+w,y,x+w,y+h,q); ctx.arcTo(x+w,y+h,x,y+h,q); ctx.arcTo(x,y+h,x,y,q); ctx.arcTo(x,y,x+w,y,q); ctx.closePath(); }
   function panel(ctx,x,y,w,h,r,fill='rgba(255,255,255,.94)',stroke='rgba(25,42,58,.10)'){ rr(ctx,x,y,w,h,r); ctx.fillStyle=fill; ctx.fill(); ctx.strokeStyle=stroke; ctx.lineWidth=1; ctx.stroke(); }
-  function text(ctx,s,x,y,opt={}){ const {size=14,weight=800,color='#123044',align='left',baseline='alphabetic',maxWidth}=opt; ctx.font=`${weight} ${size}px "Noto Sans TC","Segoe UI",Arial,sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline=baseline; ctx.fillText(String(s??''), x, y, maxWidth); }
+  function text(ctx,s,x,y,opt={}){ const {size=14,weight=800,color='#123044',align='left',baseline='alphabetic',maxWidth}=opt; ctx.font=`${weight} ${size}px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline=baseline; ctx.fillText(String(s??''), x, y, maxWidth); }
   function dot(ctx,x,y,color,r=5,highlight=false){ ctx.save(); if(highlight){ ctx.beginPath(); ctx.arc(x,y,r+7,0,Math.PI*2); ctx.fillStyle=rgba(color,.15); ctx.fill(); } ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill(); ctx.lineWidth=highlight?3.4:2.5; ctx.strokeStyle=color; ctx.stroke(); if(highlight){ ctx.beginPath(); ctx.arc(x,y,2.8,0,Math.PI*2); ctx.fillStyle=color; ctx.fill(); } ctx.restore(); }
   function pillWidth(ctx, value, minW=58, pad=34, maxW=220){ return clamp(Math.ceil(ctx.measureText(String(value||'')).width) + pad, minW, maxW); }
   async function loadImageSafe(src){ return new Promise(resolve=>{ const im=new Image(); im.crossOrigin='anonymous'; im.referrerPolicy='no-referrer'; im.onload=()=>resolve(im); im.onerror=()=>resolve(null); im.src=src; }); }
@@ -18191,7 +18288,7 @@ ${a.instruction}` : ''
       ctx.beginPath(); ctx.moveTo(x, q.y); ctx.lineTo(x+w, q.y); ctx.stroke();
     }
     ctx.setLineDash([]);
-    ctx.font='800 12px "Noto Sans TC","Segoe UI",Arial,sans-serif';
+    ctx.font='800 12px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif';
     ctx.fillStyle='#29414f';
     ctx.textBaseline='alphabetic';
     ctx.textAlign='center';
@@ -18320,7 +18417,7 @@ ${a.instruction}` : ''
       const panelY=330,panelH=620; panel(ctx,leftX,panelY,leftW,panelH,26,'rgba(255,255,255,.90)','rgba(25,42,58,.10)'); text(ctx,'颱風警報圖',leftX+20,panelY+36,{size:16,weight:900}); text(ctx,'僅顯示目前位置與 24 小時後位置；不顯示 forecast cone',leftX+leftW-20,panelY+36,{size:12,weight:900,color:'#617785',align:'right'});
       const warningTop=164; const warningH=drawWarningPanel(ctx,rightX,warningTop,rightW,warn); const forecastY=warningTop+warningH+12; const forecastH=950-forecastY; drawForecastCardsComfort(ctx,rightX,forecastY,rightW,forecastH,fc);
       const mapX=leftX+16,mapY=panelY+58,mapW=leftW-32,mapH=panelH-136, view=fitView(mapFocus.length?mapFocus:pts,mapW,mapH,92,11.2);
-      ctx.save(); rr(ctx,mapX,mapY,mapW,mapH,20); ctx.clip(); await drawStaticMap(ctx,view,mapX,mapY,mapW,mapH); drawCanvasGrid(ctx,view,mapX,mapY,mapW,mapH); const proj=projector(view,mapX,mapY,mapW,mapH); if(typeof window.__drawCwaMarineWarningCanvas==='function') window.__drawCwaMarineWarningCanvas(ctx,proj); drawWarningOverlay(ctx,proj); if(future24) draw24hConnection(ctx,latest,future24,proj); if(future24) drawWindRingPair(ctx,future24,proj); drawWindRingPair(ctx,latest,proj); const bounds={x:mapX,y:mapY,w:mapW,h:mapH}, used=[]; const latestQ=proj(latest.lat,latest.lon), name=stripCwa(latest.typhoonName||'颱風'); ctx.font='900 13px "Noto Sans TC","Segoe UI",Arial,sans-serif'; const nameText=future24?`${name}（現在）`:name; const nameW=pillWidth(ctx,nameText,76,34,240), nameH=30; const nameBox=pickLabel([{x:latestQ.x+18,y:latestQ.y-42},{x:latestQ.x-nameW-18,y:latestQ.y-42},{x:latestQ.x+18,y:latestQ.y+16},{x:latestQ.x-nameW-18,y:latestQ.y+16},{x:latestQ.x-nameW/2,y:latestQ.y-58}],bounds,nameW,nameH,used,[]); pill(ctx,nameBox,nameText,stormStyle.color,latestQ); used.push(nameBox); if(future24){ const q=proj(future24.lat,future24.lon), st=levelInfo(future24.level), v=fmtTime(future24.time,'short'); const w=pillWidth(ctx,v,82,34,170), h=30; const b=pickLabel([{x:q.x+22,y:q.y-48},{x:q.x-w-22,y:q.y-48},{x:q.x+22,y:q.y+18},{x:q.x-w-22,y:q.y+18},{x:q.x-w/2,y:q.y-60}],bounds,w,h,used,[]); pill(ctx,b,v,st.color,q); used.push(b); } ctx.restore();
+      ctx.save(); rr(ctx,mapX,mapY,mapW,mapH,20); ctx.clip(); await drawStaticMap(ctx,view,mapX,mapY,mapW,mapH); drawCanvasGrid(ctx,view,mapX,mapY,mapW,mapH); const proj=projector(view,mapX,mapY,mapW,mapH); if(typeof window.__drawCwaMarineWarningCanvas==='function') window.__drawCwaMarineWarningCanvas(ctx,proj); drawWarningOverlay(ctx,proj); if(future24) draw24hConnection(ctx,latest,future24,proj); if(future24) drawWindRingPair(ctx,future24,proj); drawWindRingPair(ctx,latest,proj); const bounds={x:mapX,y:mapY,w:mapW,h:mapH}, used=[]; const latestQ=proj(latest.lat,latest.lon), name=stripCwa(latest.typhoonName||'颱風'); ctx.font='900 13px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif'; const nameText=future24?`${name}（現在）`:name; const nameW=pillWidth(ctx,nameText,76,34,240), nameH=30; const nameBox=pickLabel([{x:latestQ.x+18,y:latestQ.y-42},{x:latestQ.x-nameW-18,y:latestQ.y-42},{x:latestQ.x+18,y:latestQ.y+16},{x:latestQ.x-nameW-18,y:latestQ.y+16},{x:latestQ.x-nameW/2,y:latestQ.y-58}],bounds,nameW,nameH,used,[]); pill(ctx,nameBox,nameText,stormStyle.color,latestQ); used.push(nameBox); if(future24){ const q=proj(future24.lat,future24.lon), st=levelInfo(future24.level), v=fmtTime(future24.time,'short'); const w=pillWidth(ctx,v,82,34,170), h=30; const b=pickLabel([{x:q.x+22,y:q.y-48},{x:q.x-w-22,y:q.y-48},{x:q.x+22,y:q.y+18},{x:q.x-w-22,y:q.y+18},{x:q.x-w/2,y:q.y-60}],bounds,w,h,used,[]); pill(ctx,b,v,st.color,q); used.push(b); } ctx.restore();
       const ly=mapY+mapH+8; panel(ctx,mapX,ly,mapW,52,16,'rgba(255,255,255,.94)','rgba(25,42,58,.13)'); text(ctx,'圖例',mapX+16,ly+31,{size:13,weight:900,color:'#0f4c5c'}); let xx=mapX+74, yy=ly+27; ctx.lineCap='round'; ctx.lineWidth=4; ctx.strokeStyle='#a16207'; ctx.setLineDash([10,8]); ctx.beginPath(); ctx.moveTo(xx,yy); ctx.lineTo(xx+34,yy); ctx.stroke(); ctx.setLineDash([]); text(ctx,'24h 警報路徑',xx+44,yy+5,{size:12,weight:900,color:'#617785'}); xx+=150; panel(ctx,xx,yy-10,30,18,9,'rgba(220,38,38,.12)','rgba(220,38,38,.62)'); ctx.save(); ctx.beginPath(); ctx.rect(xx,yy-10,30,18); ctx.clip(); for(let lx=xx-20; lx<xx+50; lx+=8){ ctx.beginPath(); ctx.moveTo(lx,yy+9); ctx.lineTo(lx+18,yy-9); ctx.strokeStyle='rgba(220,38,38,.46)'; ctx.lineWidth=1.2; ctx.stroke(); } ctx.restore(); text(ctx,'海上颱風警報區',xx+40,yy+5,{size:12,weight:900,color:'#617785'}); xx+=178; panel(ctx,xx,yy-10,30,18,9,'rgba(212,0,0,.18)','rgba(212,0,0,.56)'); text(ctx,'陸上颱風警報區',xx+40,yy+5,{size:12,weight:900,color:'#617785'}); xx+=178; panel(ctx,xx,yy-10,30,18,9,'rgba(245,158,11,.14)','rgba(239,68,68,.92)'); text(ctx,'七級風圈',xx+40,yy+5,{size:12,weight:900,color:'#617785'}); xx+=120; panel(ctx,xx,yy-10,30,18,9,'rgba(245,158,11,.24)','rgba(161,98,7,.95)'); text(ctx,'十級風圈',xx+40,yy+5,{size:12,weight:900,color:'#617785'}); text(ctx,`資料來源：${meta.source||'—'}`,width-36,988,{size:13,weight:900,color:'#617785',align:'right'});
       downloadDataUrl(`${name || '颱風'}_${fmtTime(latest.time || Date.now(),'stamp')}.png`, cv.toDataURL('image/png'));
     }catch(e){ console.error(e); alert('PNG 產生失敗，請重新整理後再試。'); }
@@ -19065,7 +19162,7 @@ ${a.instruction}` : ''
     const b=NWP_BOUNDS, a=NWP_AXIS;
     const project=projector(view,width,height);
     const grid=svgEl('g',{'stroke':'rgba(30,55,75,.22)','stroke-width':'1','stroke-dasharray':'4 7'});
-    const outerLabels=svgEl('g',{'fill':'#29414f','font-size':'12','font-weight':'850','font-family':'Noto Sans TC, Segoe UI, Arial, sans-serif'});
+    const outerLabels=svgEl('g',{'fill':'#29414f','font-size':'12','font-weight':'850','font-family':'Noto Sans, Noto Sans TC, Site Noto, Site Noto TC, sans-serif'});
     for(let lon=b.west;lon<=b.east;lon+=10){
       const x=project((b.north+b.south)/2,lon).x;
       grid.appendChild(svgEl('line',{x1:x,y1:0,x2:x,y2:height}));
@@ -19092,7 +19189,7 @@ ${a.instruction}` : ''
     const lonStep=niceStep(Math.abs(br.lon-tl.lon)), latStep=niceStep(Math.abs(tl.lat-br.lat));
     const proj=projector(view,width,height);
     const g=svgEl('g', {'stroke':'rgba(30,50,65,.28)', 'stroke-width':'1', 'stroke-dasharray':'3 6'});
-    const labels=svgEl('g', {'fill':'#29414f', 'font-size':'12', 'font-weight':'800', 'font-family':'Noto Sans TC, Segoe UI, Arial, sans-serif'});
+    const labels=svgEl('g', {'fill':'#29414f', 'font-size':'12', 'font-weight':'800', 'font-family':'Noto Sans, Noto Sans TC, Site Noto, Site Noto TC, sans-serif'});
     for(let lon=Math.ceil(tl.lon/lonStep)*lonStep; lon<=br.lon; lon+=lonStep){
       const q=proj((tl.lat+br.lat)/2, lon);
       g.appendChild(svgEl('line',{x1:q.x,y1:0,x2:q.x,y2:height}));
@@ -19341,7 +19438,7 @@ ${a.instruction}` : ''
       const center=rectCenter(box);
       addForecastDateLeader(svg,q,box,'rgba(78,110,132,.38)');
       svg.appendChild(svgEl('rect',{x:box.x,y:box.y,width:w,height:h,rx:14,fill:'rgba(255,255,255,.95)',stroke:basinColors[idx%basinColors.length],'stroke-width':'1.4'}));
-      const t=svgEl('text',{x:box.x+w/2,y:box.y+18,fill:'#173040','text-anchor':'middle','font-size':'12','font-weight':'900','font-family':'Noto Sans TC, Segoe UI, Arial, sans-serif'});
+      const t=svgEl('text',{x:box.x+w/2,y:box.y+18,fill:'#173040','text-anchor':'middle','font-size':'12','font-weight':'900','font-family':'Noto Sans, Noto Sans TC, Site Noto, Site Noto TC, sans-serif'});
       t.textContent=label; svg.appendChild(t);
       nameBoxes.push(box);
     });
@@ -19588,7 +19685,7 @@ ${a.instruction}` : ''
         x:best.box.x+w/2,y:best.box.y+h/2+(entry.h===22?3.7:3.4),
         fill:'#173040','text-anchor':'middle',
         'font-size':entry.h===22?'10.5':'9.4','font-weight':'900',
-        'font-family':'Noto Sans TC, Segoe UI, Arial, sans-serif'
+        'font-family':'Noto Sans, Noto Sans TC, Site Noto, Site Noto TC, sans-serif'
       });
       label.textContent=entry.time;
       svg.appendChild(label);
@@ -20386,7 +20483,7 @@ ${a.instruction}` : ''
     }
 
     const legendMetricsCtx=document.createElement('canvas').getContext('2d');
-    legendMetricsCtx.font='900 11px "Noto Sans TC","Microsoft JhengHei","Segoe UI",Arial,sans-serif';
+    legendMetricsCtx.font='900 11px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Microsoft JhengHei","Segoe UI",Arial,sans-serif';
     function legendItemWidth(item){
       const labelW=legendMetricsCtx.measureText(item.label).width;
       if(item.type==='line') return 24+10+labelW;
@@ -20441,7 +20538,7 @@ ${a.instruction}` : ''
 
     function text(str,x,y,opt={}){
       ctx.save();
-      ctx.font=`${opt.weight||800} ${opt.size||12}px "Noto Sans TC","Microsoft JhengHei","Segoe UI",Arial,sans-serif`;
+      ctx.font=`${opt.weight||800} ${opt.size||12}px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Microsoft JhengHei","Segoe UI",Arial,sans-serif`;
       ctx.fillStyle=opt.color||'#102d40';
       ctx.textAlign=opt.align||'left';
       ctx.textBaseline=opt.baseline||'alphabetic';
@@ -20517,7 +20614,7 @@ ${a.instruction}` : ''
       ctx.restore();
       if(missingBasemap){
         ctx.save();
-        ctx.font='700 11px "Noto Sans TC",sans-serif';
+        ctx.font='700 11px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';
         ctx.textAlign='right';
         ctx.fillStyle='rgba(59,83,98,.8)';
         ctx.fillText('底圖未載入 · 路徑及預報資料已顯示',plotX+mapDrawW-10,plotY+mapDrawH-12);
@@ -20911,7 +21008,7 @@ ${a.instruction}` : ''
     border-radius:999px;
     background:rgba(255,255,255,.96);
     color:#173649;
-    font-family:"Noto Sans TC","Segoe UI",Arial,sans-serif;
+    font-family:"Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif;
     font-size:11.5px;
     font-weight:900;
     line-height:1;
@@ -20941,7 +21038,7 @@ ${a.instruction}` : ''
     border:1px solid rgba(25,42,58,.14);
     color:#173649;
     box-shadow:0 8px 22px rgba(31,53,72,.14);
-    font-family:"Noto Sans TC","Segoe UI",Arial,sans-serif;
+    font-family:"Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif;
     font-size:12px;
     font-weight:900;
     white-space:nowrap;
@@ -21807,7 +21904,7 @@ function animStrengthAt(firstLevel,lastLevel,fraction){
 @media(max-width:520px){.ty-video-quality{flex:1 1 calc(50% - 7px);min-width:0;width:100%}}
 #exportTyphoonGifBtn:hover{box-shadow:0 8px 23px rgba(15,76,92,.25)}
 #exportTyphoonGifBtn:disabled{opacity:.65;cursor:progress}
-.ty-gif-progress{position:fixed;right:18px;bottom:18px;z-index:99999;width:min(390px,calc(100vw - 36px));padding:18px 19px 17px;border:1px solid rgba(26,94,111,.14);border-radius:20px;background:rgba(255,255,255,.98);box-shadow:0 18px 55px rgba(10,47,65,.24);color:#18394b;font:700 12px/1.6 'Noto Sans TC',sans-serif;backdrop-filter:blur(12px)}
+.ty-gif-progress{position:fixed;right:18px;bottom:18px;z-index:99999;width:min(390px,calc(100vw - 36px));padding:18px 19px 17px;border:1px solid rgba(26,94,111,.14);border-radius:20px;background:rgba(255,255,255,.98);box-shadow:0 18px 55px rgba(10,47,65,.24);color:#18394b;font:700 12px/1.6 'Noto Sans','Noto Sans TC','Site Noto','Site Noto TC',sans-serif;backdrop-filter:blur(12px)}
 .ty-gif-progress-head{display:flex;align-items:center;gap:9px;margin-bottom:9px}
 .ty-gif-progress-head i{height:26px;width:26px;display:grid;place-items:center;font-style:normal;border-radius:9px;background:#e7f5f2;color:#198b7e}
 .ty-gif-progress strong{font-size:14px;letter-spacing:.01em}
@@ -22300,7 +22397,7 @@ function drawLegendUi(ctx){
  rounded(ctx,16,HEIGHT-46,715,30,14);ctx.fillStyle='rgba(255,255,255,.96)';ctx.fill();
  ctx.shadowColor='transparent';ctx.shadowBlur=0;
  const y=HEIGHT-28;
- ctx.font='800 11px "Noto Sans TC",sans-serif';
+ ctx.font='800 11px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';
  dot(ctx,{x:31,y:y-1},4,ROUTE_HISTORY,'transparent',0);ctx.fillStyle='#426078';ctx.fillText('歷史',42,y+3);
  dot(ctx,{x:90,y:y-1},4,'#ef4444','transparent',0);ctx.fillStyle='#426078';ctx.fillText('強颱',101,y+3);
  dot(ctx,{x:149,y:y-1},4,'#f59e0b','transparent',0);ctx.fillStyle='#426078';ctx.fillText('中颱',160,y+3);
@@ -22391,18 +22488,18 @@ function drawStormInfoPanel(ctx,item,items,labels){
  ctx.save();
  let x=startX;
  card(x,nameW);
- ctx.fillStyle='#688693';ctx.font='800 10px "Noto Sans TC",sans-serif';ctx.fillText('颱風資訊',x+16,rowY+18);
- ctx.fillStyle='#17384a';ctx.font='900 24px "Noto Sans TC",sans-serif';fitLabel(ctx,plainName(item.g.name||'颱風'),x+16,rowY+48,130);
- const intensity=stageName(current.level);ctx.font='900 11px "Noto Sans TC",sans-serif';
+ ctx.fillStyle='#688693';ctx.font='800 10px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';ctx.fillText('颱風資訊',x+16,rowY+18);
+ ctx.fillStyle='#17384a';ctx.font='900 24px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';fitLabel(ctx,plainName(item.g.name||'颱風'),x+16,rowY+48,130);
+ const intensity=stageName(current.level);ctx.font='900 11px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';
  const chipW=Math.min(120,Math.max(70,Math.ceil(ctx.measureText(intensity).width)+24));
  rounded(ctx,x+nameW-chipW-16,rowY+18,chipW,24,12);ctx.fillStyle=rgba(accent,.13);ctx.fill();ctx.strokeStyle=rgba(accent,.38);ctx.lineWidth=1;ctx.stroke();
  ctx.fillStyle=accent;ctx.textAlign='center';ctx.fillText(intensity,x+nameW-chipW/2-16,rowY+34);ctx.textAlign='left';
- ctx.fillStyle='#7e949f';ctx.font='700 11px "Noto Sans TC",sans-serif';ctx.fillText('兩個預報點間的強度為動畫插值',x+16,rowY+66);
+ ctx.fillStyle='#7e949f';ctx.font='700 11px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';ctx.fillText('兩個預報點間的強度為動畫插值',x+16,rowY+66);
  function metricCard(px,title,val,unit){
    card(px,metricW);
-   ctx.fillStyle='#718a97';ctx.font='800 11px "Noto Sans TC",sans-serif';ctx.fillText(title,px+14,rowY+20);
-   ctx.fillStyle='#14384b';ctx.font='900 26px "Noto Sans TC",sans-serif';ctx.fillText(val,px+14,rowY+48,metricW-28);
-   ctx.fillStyle='#7d919c';ctx.font='700 11px "Noto Sans TC",sans-serif';ctx.fillText(val==='—'?'無資料':unit,px+14,rowY+66);
+   ctx.fillStyle='#718a97';ctx.font='800 11px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';ctx.fillText(title,px+14,rowY+20);
+   ctx.fillStyle='#14384b';ctx.font='900 26px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';ctx.fillText(val,px+14,rowY+48,metricW-28);
+   ctx.fillStyle='#7d919c';ctx.font='700 11px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';ctx.fillText(val==='—'?'無資料':unit,px+14,rowY+66);
  }
  x += nameW + gap;
  metricCard(x,'最大風速',wind===null?'—':Number(wind.toFixed(1)).toString(),'m/s');
@@ -22412,18 +22509,18 @@ function drawStormInfoPanel(ctx,item,items,labels){
  metricCard(x,'暴風半徑',radius===null?'—':Math.round(radius).toString(),'km');
  x += metricW + gap;
  card(x,nextW);
- ctx.fillStyle='#688693';ctx.font='800 11px "Noto Sans TC",sans-serif';ctx.fillText('下一個預報',x+14,rowY+20);
+ ctx.fillStyle='#688693';ctx.font='800 11px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';ctx.fillText('下一個預報',x+14,rowY+20);
  if(upcoming){
-   ctx.fillStyle='#153b4d';ctx.font='900 20px "Noto Sans TC",sans-serif';ctx.fillText(stageName(upcoming.level),x+14,rowY+47,120);
-   ctx.fillStyle='#2a6878';ctx.font='900 13px "Noto Sans TC",sans-serif';ctx.fillText(textTime(upcoming._t),x+14,rowY+67,nextW-28);
+   ctx.fillStyle='#153b4d';ctx.font='900 20px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';ctx.fillText(stageName(upcoming.level),x+14,rowY+47,120);
+   ctx.fillStyle='#2a6878';ctx.font='900 13px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';ctx.fillText(textTime(upcoming._t),x+14,rowY+67,nextW-28);
  } else {
-   ctx.fillStyle='#5f7c8a';ctx.font='900 18px "Noto Sans TC",sans-serif';ctx.fillText('暫無後續預報',x+14,rowY+48);
+   ctx.fillStyle='#5f7c8a';ctx.font='900 18px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';ctx.fillText('暫無後續預報',x+14,rowY+48);
  }
  x += nextW + gap;
  card(x,timeW);
- ctx.fillStyle='#688693';ctx.font='800 11px "Noto Sans TC",sans-serif';ctx.fillText('目前時間',x+14,rowY+20);
- ctx.fillStyle='#0f4960';ctx.font='900 28px "Noto Sans TC",sans-serif';ctx.textAlign='center';ctx.fillText(textTime(item.displayTime ?? item.time),x+timeW/2,rowY+50);
- ctx.fillStyle='#7d919c';ctx.font='700 11px "Noto Sans TC",sans-serif';ctx.fillText(item.smoothMotion?'平順過渡 · 時間按小時更新':'逐小時路徑動畫',x+timeW/2,rowY+68);
+ ctx.fillStyle='#688693';ctx.font='800 11px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';ctx.fillText('目前時間',x+14,rowY+20);
+ ctx.fillStyle='#0f4960';ctx.font='900 28px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';ctx.textAlign='center';ctx.fillText(textTime(item.displayTime ?? item.time),x+timeW/2,rowY+50);
+ ctx.fillStyle='#7d919c';ctx.font='700 11px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';ctx.fillText(item.smoothMotion?'平順過渡 · 時間按小時更新':'逐小時路徑動畫',x+timeW/2,rowY+68);
  ctx.textAlign='left';
  ctx.restore();
 }
@@ -22494,7 +22591,7 @@ function draws(ctx,bg,groups,view,t,frameIndex,displayTime=t,smoothMotion=false)
  for(const item of active){
   const {g,p,ring,color,time}=item;
   const labelName=plainName(g.name),date=textTime(Math.min(displayTime,g.end)),tag=`${labelName} ${date}`;
-  ctx.font='900 14px "Noto Sans TC",sans-serif';const lw=Math.min(WIDTH-34,Math.max(172,Math.ceil(ctx.measureText(tag).width)+44)),lh=38;
+  ctx.font='900 14px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';const lw=Math.min(WIDTH-34,Math.max(172,Math.ceil(ctx.measureText(tag).width)+44)),lh=38;
   let best=null;
   const angles=[-Math.PI/4,-3*Math.PI/4,Math.PI/4,3*Math.PI/4,0,Math.PI,-Math.PI/2,Math.PI/2];
   angles.forEach((angle,i)=>{
@@ -22512,7 +22609,7 @@ function draws(ctx,bg,groups,view,t,frameIndex,displayTime=t,smoothMotion=false)
   ctx.save();ctx.beginPath();ctx.moveTo(p.x+dx/len*Math.min(Math.max(ring,8),len),p.y+dy/len*Math.min(Math.max(ring,8),len));ctx.lineTo(cx-dx/len*(lw*.22),cy-dy/len*10);ctx.strokeStyle=rgba(color,.76);ctx.lineWidth=1.5;ctx.stroke();
   ctx.shadowColor='rgba(14,45,60,.16)';ctx.shadowBlur=8;ctx.shadowOffsetY=2;rounded(ctx,best.x,best.y,lw,lh,18);ctx.fillStyle='rgba(255,255,255,.97)';ctx.fill();ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.strokeStyle=rgba(color,.74);ctx.lineWidth=1.1;ctx.stroke();
   dot(ctx,{x:best.x+16,y:best.y+lh/2},4.2,color,'transparent',0);
-  ctx.fillStyle='#17384a';ctx.font='900 14px "Noto Sans TC",sans-serif';ctx.fillText(tag,best.x+28,best.y+24);
+  ctx.fillStyle='#17384a';ctx.font='900 14px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';ctx.fillText(tag,best.x+28,best.y+24);
   ctx.restore();
  }
  drawTopUi(ctx,textTime(displayTime));
@@ -22829,20 +22926,7 @@ function install(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
 })();
 </script>
-<script id="seir-unified-navigation">
-(function(){
-  const nav=document.querySelector('.seir-nav');
-  const btn=document.querySelector('.seir-menu-trigger');
-  if(!nav||!btn)return;
-  const links=nav.querySelector('.seir-nav-links');
-  function closeMenu(){nav.classList.remove('menu-open');btn.setAttribute('aria-expanded','false');}
-  btn.addEventListener('click',()=>{const show=!nav.classList.contains('menu-open');nav.classList.toggle('menu-open',show);btn.setAttribute('aria-expanded',String(show));});
-  document.addEventListener('click',e=>{if(!nav.contains(e.target))closeMenu();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
-  links?.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
-  window.matchMedia('(min-width:741px)').addEventListener('change',closeMenu);
-})();
-</script>
+
 
 <!-- Official CWA CAP marine warning polygons; uses CWA area[].polygon with red hatched sea-warning overlay -->
 <style>
@@ -23154,7 +23238,7 @@ const G=(name,defaultValue)=>{try{const v=Function('return (typeof '+name+'!=="u
 const ts=t=>{const v=Date.parse(t||'');return Number.isFinite(v)?v:NaN;};
 const pretty=t=>{const d=new Date(t);if(!Number.isFinite(d.getTime()))return '—';return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const shortPretty=t=>{const d=new Date(t);if(!Number.isFinite(d.getTime()))return '—';return `${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
-const fillText=(c,str,x,y,size=18,color='#142d3e',weight=800)=>{c.font=`${weight} ${size}px "Noto Sans TC","Segoe UI",Arial,sans-serif`;c.fillStyle=color;c.fillText(String(str),x,y)};
+const fillText=(c,str,x,y,size=18,color='#142d3e',weight=800)=>{c.font=`${weight} ${size}px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif`;c.fillStyle=color;c.fillText(String(str),x,y)};
 const levelColor=lev=>({LOW:'#94a3b8',TD:'#536ab8',TS:'#22c55e',STS:'#22c55e',TY:'#f59e0b',STY:'#ef4444'})[String(lev||'').toUpperCase()]||'#ef4444';
 // Self-contained helper: this poster runs in its own closure.
 const plainName=name=>String(name||'颱風').replace(/^\s*CWA\s*[｜|]\s*/i,'').replace(/\bCWA\b/gi,'').replace(/中央氣象署/g,'').replace(/^[\s｜|\-–—:：]+|[\s｜|\-–—:：]+$/g,'').trim()||'颱風';
@@ -23231,7 +23315,7 @@ function drawFallback(){ctx.fillStyle='#e8f3f8';ctx.fillRect(0,MAPY,WIDTH,MAPH)}
 function viewBounds(view){const scale=512*Math.pow(2,view.zoom),cx=mx(view.lon)*scale,cy=my(view.lat)*scale; const west=(cx-WIDTH/2)/scale*360-180, east=(cx+WIDTH/2)/scale*360-180; const north=revY((cy-MAPH/2)/scale), south=revY((cy+MAPH/2)/scale); return {west,east,north,south};}
 function niceGridStep(span){ if(span<=2) return .5; if(span<=4) return 1; if(span<=8) return 2; if(span<=12) return 2.5; return 5; }
 function fmtDeg(v,axis){const abs=Math.abs(v).toFixed(Math.abs(v)%1<0.05?0:1).replace(/\.0$/,''); return axis==='lat' ? `${abs}°${v>=0?'N':'S'}` : `${abs}°${v>=0?'E':'W'}`;}
-function drawCoordGrid(view,proj){ const b=viewBounds(view), lonStep=niceGridStep(Math.abs(b.east-b.west)), latStep=niceGridStep(Math.abs(b.north-b.south)); ctx.save(); ctx.strokeStyle='rgba(120,145,160,.28)'; ctx.lineWidth=1.2; ctx.setLineDash([5,9]); for(let lon=Math.ceil(b.west/lonStep)*lonStep; lon<=b.east+.0001; lon+=lonStep){ const p1=proj(b.north,lon), p2=proj(b.south,lon); ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.stroke(); ctx.font='800 12px "Noto Sans TC",sans-serif'; ctx.fillStyle='rgba(88,110,124,.78)'; const label=fmtDeg(lon,'lon'); const tw=ctx.measureText(label).width; ctx.fillText(label,Math.min(WIDTH-tw-8,Math.max(8,p1.x-tw/2)),MAPY+18); } for(let lat=Math.ceil(b.south/latStep)*latStep; lat<=b.north+.0001; lat+=latStep){ const p1=proj(lat,b.west), p2=proj(lat,b.east); ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.stroke(); ctx.font='800 12px "Noto Sans TC",sans-serif'; ctx.fillStyle='rgba(88,110,124,.78)'; const label=fmtDeg(lat,'lat'); ctx.fillText(label,10,Math.min(MAPY+MAPH-8,Math.max(MAPY+14,p1.y-4))); } ctx.restore(); }
+function drawCoordGrid(view,proj){ const b=viewBounds(view), lonStep=niceGridStep(Math.abs(b.east-b.west)), latStep=niceGridStep(Math.abs(b.north-b.south)); ctx.save(); ctx.strokeStyle='rgba(120,145,160,.28)'; ctx.lineWidth=1.2; ctx.setLineDash([5,9]); for(let lon=Math.ceil(b.west/lonStep)*lonStep; lon<=b.east+.0001; lon+=lonStep){ const p1=proj(b.north,lon), p2=proj(b.south,lon); ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.stroke(); ctx.font='800 12px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif'; ctx.fillStyle='rgba(88,110,124,.78)'; const label=fmtDeg(lon,'lon'); const tw=ctx.measureText(label).width; ctx.fillText(label,Math.min(WIDTH-tw-8,Math.max(8,p1.x-tw/2)),MAPY+18); } for(let lat=Math.ceil(b.south/latStep)*latStep; lat<=b.north+.0001; lat+=latStep){ const p1=proj(lat,b.west), p2=proj(lat,b.east); ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.stroke(); ctx.font='800 12px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif'; ctx.fillStyle='rgba(88,110,124,.78)'; const label=fmtDeg(lat,'lat'); ctx.fillText(label,10,Math.min(MAPY+MAPH-8,Math.max(MAPY+14,p1.y-4))); } ctx.restore(); }
 async function drawMap(view){
   const style=G('MAPBOX_STYLE',''),token=G('MAPBOX_TOKEN','');
   if(!style||!token)return false;
@@ -23291,7 +23375,7 @@ function drawForecastSegment(now,future,proj,pathPoints=[]){
 function windCircle(point,km,proj,color,inner){ if(!(km>0&&km<1500)) return; ctx.save(); ctx.beginPath(); for(let a=0;a<=360;a+=4){ const q=dest(Number(point.lat),Number(point.lon),a,km), p=proj(q[0],q[1]); if(!a)ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y) } ctx.closePath(); ctx.fillStyle=inner?rgba(color,.26):rgba(color,.13); ctx.fill(); ctx.strokeStyle=inner?'#9a6c1b':color; ctx.lineWidth=inner?2.4:3; ctx.setLineDash([]); ctx.stroke(); ctx.restore(); }
 function maxWindRadiusPx(point,proj){ const km=Math.max(Number(point?.storm_radius_km)||0, Number(point?.storm_radius_10_km)||0, 0); if(!(km>0)) return 0; const c=proj(Number(point.lat),Number(point.lon)); const e=dest(Number(point.lat),Number(point.lon),90,km); const pe=proj(e[0],e[1]); return Math.hypot(pe.x-c.x, pe.y-c.y); }
 function boxOverlap(a,b,pad=8){ return !(a.x+a.w+pad<b.x || b.x+b.w+pad<a.x || a.y+a.h+pad<b.y || b.y+b.h+pad<a.y); }
-function centerDot(point,proj,color,usedBoxes=[]){ const p=proj(Number(point.lat),Number(point.lon)); ctx.beginPath(); ctx.arc(p.x,p.y,10,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill(); ctx.strokeStyle=color; ctx.lineWidth=3.5; ctx.stroke(); const str=shortPretty(point.time); ctx.font='900 17px "Noto Sans TC",sans-serif'; const w=Math.min(240,ctx.measureText(str).width+30), h=36; const r=maxWindRadiusPx(point,proj); const gap=Math.max(16,Math.min(44,r*0.18)); const candidates=[ {x:p.x + r + gap, y:p.y - h/2}, {x:p.x + 18, y:p.y - r - h - gap}, {x:p.x - w - 18, y:p.y - r - h - gap}, {x:p.x - w - r - gap, y:p.y - h/2}, {x:p.x + 18, y:p.y + r + gap}, {x:p.x - w - 18, y:p.y + r + gap} ]; let chosen=null; for(const c of candidates){ const box={x:Math.max(14,Math.min(WIDTH-w-14,c.x)), y:Math.max(MAPY+14,Math.min(MAPY+MAPH-h-14,c.y)), w, h}; const coversCenter=(p.x>=box.x-6 && p.x<=box.x+box.w+6 && p.y>=box.y-6 && p.y<=box.y+box.h+6); if(coversCenter) continue; if(usedBoxes.some(b=>boxOverlap(box,b,10))) continue; chosen=box; break; } if(!chosen) chosen={x:Math.max(16,Math.min(WIDTH-w-16,p.x+r+gap)), y:Math.max(MAPY+20,Math.min(MAPY+MAPH-40,p.y-h-r-gap)), w, h}; usedBoxes.push(chosen); ctx.fillStyle='rgba(255,255,255,.98)'; ctx.strokeStyle=rgba(color,.9); ctx.lineWidth=1.2; ctx.beginPath(); ctx.roundRect(chosen.x,chosen.y,w,h,14); ctx.fill(); ctx.stroke(); fillText(ctx,str,chosen.x+15,chosen.y+25,16,'#132c3d',900) }
+function centerDot(point,proj,color,usedBoxes=[]){ const p=proj(Number(point.lat),Number(point.lon)); ctx.beginPath(); ctx.arc(p.x,p.y,10,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill(); ctx.strokeStyle=color; ctx.lineWidth=3.5; ctx.stroke(); const str=shortPretty(point.time); ctx.font='900 17px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif'; const w=Math.min(240,ctx.measureText(str).width+30), h=36; const r=maxWindRadiusPx(point,proj); const gap=Math.max(16,Math.min(44,r*0.18)); const candidates=[ {x:p.x + r + gap, y:p.y - h/2}, {x:p.x + 18, y:p.y - r - h - gap}, {x:p.x - w - 18, y:p.y - r - h - gap}, {x:p.x - w - r - gap, y:p.y - h/2}, {x:p.x + 18, y:p.y + r + gap}, {x:p.x - w - 18, y:p.y + r + gap} ]; let chosen=null; for(const c of candidates){ const box={x:Math.max(14,Math.min(WIDTH-w-14,c.x)), y:Math.max(MAPY+14,Math.min(MAPY+MAPH-h-14,c.y)), w, h}; const coversCenter=(p.x>=box.x-6 && p.x<=box.x+box.w+6 && p.y>=box.y-6 && p.y<=box.y+box.h+6); if(coversCenter) continue; if(usedBoxes.some(b=>boxOverlap(box,b,10))) continue; chosen=box; break; } if(!chosen) chosen={x:Math.max(16,Math.min(WIDTH-w-16,p.x+r+gap)), y:Math.max(MAPY+20,Math.min(MAPY+MAPH-40,p.y-h-r-gap)), w, h}; usedBoxes.push(chosen); ctx.fillStyle='rgba(255,255,255,.98)'; ctx.strokeStyle=rgba(color,.9); ctx.lineWidth=1.2; ctx.beginPath(); ctx.roundRect(chosen.x,chosen.y,w,h,14); ctx.fill(); ctx.stroke(); fillText(ctx,str,chosen.x+15,chosen.y+25,16,'#132c3d',900) }
 function legendRoundedBox(x,y,w,h,fill,stroke){ ctx.save(); rr(x,y,w,h,7); ctx.fillStyle=fill; ctx.fill(); ctx.strokeStyle=stroke; ctx.lineWidth=1.5; ctx.stroke(); ctx.restore(); }
 function drawKey(){
  const y=MAPY+MAPH+35;
@@ -23306,7 +23390,7 @@ function drawKey(){
      if(kind==='sea'){ctx.save();ctx.beginPath(); rr(x,y-16,32,22,7); ctx.clip(); for(let q=-18;q<45;q+=9){ctx.beginPath();ctx.moveTo(x+q,y+6);ctx.lineTo(x+q+22,y-16);ctx.strokeStyle='rgba(212,59,71,.72)';ctx.lineWidth=1.3;ctx.stroke()}ctx.restore()}
    }
    fillText(ctx,label,x+44,y+2,15,'#536b7a',800);
-   ctx.font='800 15px "Noto Sans TC",sans-serif';x+=Math.max(184,ctx.measureText(label).width+100);
+   ctx.font='800 15px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';x+=Math.max(184,ctx.measureText(label).width+100);
  }
 }
 
@@ -23419,7 +23503,7 @@ async function render(){
 }
 window.addEventListener('typhoon:routes-updated',()=>{lastSignature='';render();});
 function install(){ const hero=document.querySelector('main.page .weatherHero'); if(!hero||card)return; card=document.createElement('section'); card.id='cwa24WarningPoster'; card.setAttribute('aria-label','24 小時海陸颱風警報圖'); card.innerHTML='<div class="cwa24Top"><div><h2>颱風警報 · 24 小時路徑</h2><p>目前中心、24 小時預報位置與海陸警戒區</p></div><div class="controls"><button id="cwa24Save" type="button">儲存警報 PNG</button></div></div><canvas id="cwa24Canvas" width="1600" height="1060"></canvas><div class="cwa24Foot">僅顯示生效中的颱風警報。若未提供接近 +24 小時的預報點，則只顯示目前中心；沒有半徑資料時不推算風圈。</div>';
-hero.parentElement.insertBefore(card,hero); canvas=card.querySelector('canvas'); ctx=canvas.getContext('2d'); card.querySelector('#cwa24Save').addEventListener('click',()=>{ try{ const a=document.createElement('a'); a.download='24小時颱風警報圖.png'; a.href=canvas.toDataURL('image/png'); a.click(); }catch(e){ alert('PNG 無法儲存，可能是地圖來源限制跨來源畫布。'); } }); setTimeout(render,1400); setInterval(render,12000); }
+hero.insertAdjacentElement("afterend",card); canvas=card.querySelector('canvas'); ctx=canvas.getContext('2d'); card.querySelector('#cwa24Save').addEventListener('click',()=>{ try{ const a=document.createElement('a'); a.download='24小時颱風警報圖.png'; a.href=canvas.toDataURL('image/png'); a.click(); }catch(e){ alert('PNG 無法儲存，可能是地圖來源限制跨來源畫布。'); } }); setTimeout(render,1400); setInterval(render,12000); }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
 })();
 </script>
@@ -23602,7 +23686,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <style id="weather-warnings-image-export-style">
-.marineZoneMapLabel{font:800 10px/18px 'Noto Sans TC',sans-serif;text-align:center;color:#17475c;background:rgba(255,255,255,.85);border:1px solid rgba(17,76,100,.17);border-radius:7px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 5px rgba(14,45,60,.05)}
+.marineZoneMapLabel{font:800 10px/18px 'Noto Sans','Noto Sans TC','Site Noto','Site Noto TC',sans-serif;text-align:center;color:#17475c;background:rgba(255,255,255,.85);border:1px solid rgba(17,76,100,.17);border-radius:7px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 5px rgba(14,45,60,.05)}
 #twWarningPngBtn,#myWarningPngBtn{background:linear-gradient(135deg,#0f4c5c,#2a9d8f);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(15,76,92,.15)}
 #twWarningPngBtn:hover,#myWarningPngBtn:hover{box-shadow:0 9px 22px rgba(15,76,92,.23)}
 #twWarningPngBtn:disabled,#myWarningPngBtn:disabled{cursor:progress;opacity:.65}
@@ -23631,7 +23715,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}
   }
   function txt(ctx,s,x,y,size=19,color=PAL.ink,weight=600,maxWidth){
-    ctx.font=`${weight} ${size}px "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif`;
+    ctx.font=`${weight} ${size}px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", "Microsoft JhengHei", "Segoe UI", sans-serif`;
     ctx.fillStyle=color;ctx.textBaseline='alphabetic';
     if(maxWidth)ctx.fillText(String(s??''),x,y,maxWidth);else ctx.fillText(String(s??''),x,y);
   }
@@ -23746,7 +23830,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(items?.length){
       items.slice(0,2).forEach((item,i)=>{
         const y=94+i*43;
-        ctx.font='800 14px "Noto Sans TC",sans-serif';
+        ctx.font='800 14px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';
         txt(ctx,ellipsis(ctx,item.title||'警報',120),1190,y,14,'#31576b',850);
         txt(ctx,fmtDisplayTime(item.issued,region==='台灣'?'tw':'my'),1320,y,17,'#173a50',850,218);
       });
@@ -23771,7 +23855,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       const d=items[i],c=d.color||'#199989';
       rr(ctx,1180,y,366,h-12,18,'#f9fbfc','#e1eaee');
       rr(ctx,1196,y+14,48,28,999,c,'transparent');txt(ctx,String(i+1).padStart(2,'0'),1209,y+34,14,'#ffffff',900);
-      ctx.font='900 18px "Noto Sans TC",sans-serif';
+      ctx.font='900 18px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';
       txt(ctx,ellipsis(ctx,d.title||'警報',270),1255,y+36,18,'#19384b',900);
       ctx.strokeStyle='#e2ebef';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(1200,y+52);ctx.lineTo(1526,y+52);ctx.stroke();
       const issued=fmtDisplayTime(d.issued,region),from=fmtDisplayTime(d.validFrom,region),to=fmtDisplayTime(d.validTo,region);
@@ -23783,7 +23867,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         txt(ctx,'至',1200,y+197,13,'#78909c',750);
         txt(ctx,to,1229,y+202,19,'#173a50',850);
         if(d.sub && h>=270){
-          ctx.font='600 12px "Noto Sans TC",sans-serif';
+          ctx.font='600 12px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';
           txt(ctx,ellipsis(ctx,d.sub,316),1200,y+243,12,'#7a919d',600);
         }
       }else{
@@ -23796,7 +23880,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         }else{
           const sameDay=from.slice(0,10)===to.slice(0,10);
           const condensed=sameDay?`${from} → ${to.slice(11)}`:`${from} → ${to}`;
-          ctx.font='760 14px "Noto Sans TC",sans-serif';
+          ctx.font='760 14px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';
           txt(ctx,ellipsis(ctx,condensed,275),1250,y+100,14,'#173a50',780,275);
         }
       }
@@ -23835,7 +23919,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     items.forEach(([label,color])=>{
       rr(ctx,x,y-13,15,15,4,color,'rgba(19,61,77,.2)');
       txt(ctx,label,x+23,y,15,'#4b6672',780);
-      ctx.font='780 15px "Noto Sans TC",sans-serif';
+      ctx.font='780 15px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';
       x+=Math.max(122,ctx.measureText(label).width+46);
     });
   }
@@ -23844,7 +23928,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     rr(ctx,x,y,w,h,18,'#ffffff');ctx.restore();
     rr(ctx,x,y,w,h,18,null,'#dae5e7');
     rr(ctx,x+17,y+20,5,43,2,item.color||'#4aa7c6');
-    ctx.font='900 22px "Noto Sans TC", sans-serif';
+    ctx.font='900 22px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
     txt(ctx,ellipsis(ctx,item.title||'氣象警報',w-155),x+37,y+48,22,'#183b50',900);
     txt(ctx,String(i+1).padStart(2,'0'),x+w-60,y+46,21,'#92a8ae',900);
     ctx.strokeStyle='#ebf0ef';ctx.lineWidth=1;
@@ -23854,7 +23938,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     txt(ctx,'有效',x+24,y+128,14,'#718994',740);
     const from=fmtDisplayTime(item.validFrom,'my'),to=fmtDisplayTime(item.validTo,'my');
     const str=(from==='—'&&to==='—')?'—':(from===to?from:`${from} － ${to}`);
-    ctx.font='740 14px "Noto Sans TC",sans-serif';
+    ctx.font='740 14px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';
     txt(ctx,ellipsis(ctx,str,w-104),x+82,y+128,14,'#1e4557',740);
   }
   function geoFeatureBox(f){
@@ -24240,7 +24324,7 @@ body.seir-weather #warnings .sharedMapReset:hover{background:#eaf6f8;}
 body.seir-weather #warnings #sharedWarningsMap{height:clamp(470px,51vw,720px)!important;width:100%!important;display:block!important;border-radius:16px;background:#e8f5f8;overflow:hidden;touch-action:pan-x pan-y;z-index:1;}
 body.seir-weather #warnings .sharedMapFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 7px 4px;color:#6b8591;font-size:11px;font-weight:700;}
 body.seir-weather #warnings .sharedMapFoot span:last-child{color:#8096a0;}
-body.seir-weather #warnings .sharedMapRegionMarker{background:#fff;color:#124b5c;border:1px solid #aed4dc;padding:7px 11px;border-radius:99px;box-shadow:0 5px 15px rgba(18,61,78,.13);font-family:'Noto Sans TC',sans-serif;font-size:12px;font-weight:900;white-space:nowrap;}
+body.seir-weather #warnings .sharedMapRegionMarker{background:#fff;color:#124b5c;border:1px solid #aed4dc;padding:7px 11px;border-radius:99px;box-shadow:0 5px 15px rgba(18,61,78,.13);font-family:'Noto Sans','Noto Sans TC','Site Noto','Site Noto TC',sans-serif;font-size:12px;font-weight:900;white-space:nowrap;}
 body.seir-weather #warnings .sharedMapMarkerIcon{background:transparent;border:none;}
 body.seir-weather #warnings .sharedMapRegionMarker b{color:#007c8e;margin-left:4px;}
 body.seir-weather #warnings .sharedMapLoadError{color:#be6146;}
@@ -24345,15 +24429,21 @@ body.seir-weather #warnings .warningPanel[hidden]{display:none!important;}
   function counts(){return {tw:countTw(),my:activeMyWarnings().length,hk:countHk()};}
   function updateTotals(){
     const c=counts();
-    if($('sharedTwCount'))$('sharedTwCount').textContent=c.tw;
-    if($('sharedMyCount'))$('sharedMyCount').textContent=c.my;
-    if($('sharedHkCount'))$('sharedHkCount').textContent=c.hk;
+    const waiting=k=>{const msg=$(k+'Status')?.textContent?.trim()||'';
+      if(/失敗|錯誤|讀取中|loading/i.test(msg))return true;
+      if(k==='tw')return !Array.isArray(window.__twAllCapAlerts)&&!Array.isArray(window.__twCapAlerts)&&toCount(msg)===null;
+      return toCount(msg)===null};
+    if($('sharedTwCount'))$('sharedTwCount').textContent=waiting('tw')?'—':c.tw;
+    if($('sharedMyCount'))$('sharedMyCount').textContent=waiting('my')?'—':c.my;
+    if($('sharedHkCount'))$('sharedHkCount').textContent=waiting('hk')?'—':c.hk;
     updateMapInfo();
   }
   function updateMapInfo(){
     const el=$('sharedMapInfo');
     if(!el || !initialLoaded)return;
     const c=counts();
+    const keys=selectedRegion==='all'?['Tw','My','Hk']:[selectedRegion[0].toUpperCase()+selectedRegion.slice(1)];
+    if(keys.some(k=>$('shared'+k+'Count')?.textContent==='—')){el.textContent='部分警報數量尚未取得，請查看各地資料狀態。';return}
     const names={all:'全部地區',tw:'台灣',my:'馬來西亞',hk:'香港'};
     const count=selectedRegion==='all'?c.tw+c.my+c.hk:c[selectedRegion];
     el.textContent=selectedRegion==='hk'
@@ -24524,7 +24614,7 @@ body.seir-weather #warnings .warningPanel[hidden]{display:none!important;}
   }
   window.__sharedWarningFilter={select:selectRegion,getRegion:()=>selectedRegion};
   function start(){
-    init();if(!map)return;
+    init();if(!map){$('sharedMapInfo').textContent='地圖無法載入，請檢查網路並查看下方各地情報。';return}
     loadGeometry().then(()=>refresh(true));
     refresh(true);
     const observer=new MutationObserver(()=>refresh());
@@ -24658,5 +24748,142 @@ body.seir-weather #warnPanelMy .myEnhancedNotice .myBulletinTime strong{overflow
 }
 </style>
 
+<style id="module-layout">body.seir-weather main.page #warnings,body.seir-weather main.page #tracker{box-shadow:none!important;background:none!important;border:0!important;padding:0!important;overflow:visible!important}
+body.seir-weather .weatherHero.dataTitle{display:flex!important;grid-template-columns:none!important;padding:0!important;margin:0 0 22px!important;align-items:center!important;justify-content:space-between;min-height:0!important}
+body.seir-weather #warnings .warningBody{padding:0!important}
+body.seir-weather #warnings .sharedMapIntro{gap:12px;align-items:center;flex-direction:row;flex-wrap:wrap}
+body.seir-weather #warnings .sharedMapTitleWrap h2,body.seir-weather #warnings .sharedInfoHeading h3{font-size:22px;color:var(--si);margin:0;font-weight:750;letter-spacing:0}
+body.seir-weather #warnings .sharedMapTotals{gap:8px;width:auto}
+body.seir-weather #warnings .sharedTotal{box-shadow:none;min-width:0;background:var(--ss);border-color:var(--sl);padding:6px 13px;border-radius:10px;gap:12px}
+body.seir-weather #warnings .sharedTotal span{font-size:13px;font-weight:550;color:var(--sm)}
+body.seir-weather #warnings .sharedTotal strong{color:var(--sa);font-size:17px;font-weight:750}
+body.seir-weather #warnings .sharedMapFrame{background:var(--ss);box-shadow:var(--shade);border-color:var(--sl);border-radius:18px;padding:14px}
+body.seir-weather #warnings .sharedMapFilters{border-color:var(--sl);background:var(--sp);border-radius:12px}
+body.seir-weather #warnings .sharedRegionFilter{font-size:14px;font-weight:600;color:var(--sm);border-radius:9px;padding:9px 16px}
+body.seir-weather #warnings .sharedRegionFilter.is-active{background:var(--sa);color:var(--ss);border-color:transparent;box-shadow:none}
+body.seir-weather #warnings .sharedRegionFilter:not(.is-active):hover{background:var(--st)}
+body.seir-weather #warnings .sharedMapReset{font-size:13px;font-weight:600;color:var(--sa);background:var(--st);border:0}
+body.seir-weather #warnings #sharedWarningsMap{height:clamp(390px,57vh,650px)!important;border-radius:12px}
+body.seir-weather #warnings .sharedMapToolbar{padding:0 0 12px}
+body.seir-weather #warnings .sharedMapFoot{padding:12px 3px 2px;font-size:13px;color:var(--sm);font-weight:500}
+body.seir-weather #warnings .legendBox{color:var(--sm);font-size:13px;padding:10px 4px 0}
+.legendBox summary{font-size:14px;font-weight:650;color:var(--sa);padding:3px 0}
+body.seir-weather #warnings .sharedMapLegends{margin:9px 0}
+body.seir-weather #warnings .sharedLegendRegion{padding:10px 13px;background:var(--sp);border-color:var(--sl)}
+body.seir-weather #warnings .sharedLegendRegionTitle{font-size:14px;color:var(--si)}
+body.seir-weather #warnings .sharedLegendRegionTitle small,body.seir-weather #warnings .sharedMapLegend span{color:var(--sm);font-weight:550;font-size:13px}
+body.seir-weather #warnings .sharedInfoHeading{border:0;padding:0;margin:10px 0 0}
+body.seir-weather #warnings .warningPanel{padding:24px!important;background:white!important;border:1px solid #dce7ea!important;border-radius:18px!important;box-shadow:none!important;margin:16px 0 0!important;color:#17394a}
+body.seir-weather main.page #tracker{margin-top:36px!important;border:1px solid #dce7ea!important;border-radius:18px!important;background:#fff!important;color:#183343}
+body.seir-weather #tracker .trackerHead{background:#fff!important;border-radius:18px 18px 0 0!important}
+body.seir-weather #tracker .sectionTitle,body.seir-weather #warnings .warningTop h3{font-size:22px!important;letter-spacing:0!important}
+body.seir-weather main.page :is(.warningTop,.trackerHead) :is(.btn,.toggle,.chip,.warningSelect){border-radius:10px!important;box-shadow:none!important;font-size:13px!important;font-weight:600!important}
+body.seir-weather #warnings .warningTop p{font-size:13px!important;font-weight:500!important}
+body.seir-weather .section :is(.warningPill,.sectionKicker,.sourceLabel,.warningInfoBelowHead>div>span){display:none!important}
+body.seir-weather .section .warningInfoBelowHead:has(h4){padding-bottom:5px}
+body.seir-weather #warnings .noticeLink{color:var(--sa);font-size:14px;font-weight:600;text-decoration:none}
+body.seir-weather #warnings .warningPanel[hidden]{display:none!important}
+body.seir-weather #warnings .sharedMapFrame .sharedMapFoot a{color:var(--sa);font-weight:700;text-decoration:none}
+@media(max-width:720px){
+ body.seir-weather #warnings .sharedMapTotals{width:100%;gap:6px}
+ body.seir-weather #warnings .sharedTotal{flex:auto;padding:7px;gap:5px}
+ body.seir-weather #warnings .sharedTotal span{font-size:12px}
+ body.seir-weather #warnings .sharedMapFrame{padding:9px}
+ body.seir-weather #warnings .sharedRegionFilter{font-size:13px;padding:8px 4px}
+ body.seir-weather #warnings .sharedMapFilters{grid-template-columns:1.15fr .75fr 1.2fr .75fr}
+ body.seir-weather #warnings #sharedWarningsMap{height:clamp(310px,48dvh,475px)!important}
+ body.seir-weather #warnings .warningPanel{padding:15px 12px!important}
+ body.seir-weather #warnings .sharedMapFilterRow{gap:6px}
+ body.seir-weather #warnings .sharedMapReset{min-height:35px;padding:6px 10px}
+ body.seir-weather #warnings .sharedMapFoot{font-size:12px}
+ body.seir-weather #warnings .sharedMapFoot a{display:inline-block!important}
+ body.seir-weather #warnings .warningTop :is(.warningControls,select){max-width:100%!important;min-width:0!important}
+}
+@media(max-width:380px){
+ body.seir-weather #warnings .sharedRegionFilter{font-size:12px;padding:8px 1px}
+ body.seir-weather #warnings .sharedTotal{padding:6px 4px}
+}
+</style><a class="upBtn" href="#sitebar" aria-label="回到頂端"><svg class="sicon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a><script>
+ (()=>{const btn=document.querySelector('.upBtn');const update=()=>btn.classList.toggle('isOn',window.scrollY>660);window.addEventListener('scroll',update,{passive:true});update()})();
+ </script><style id="seir-print">
+:root{
+ --sp:#faf7ee;--ss:#fffdf7;--si:#162f32;--sm:#4c6260;--sa:#12776f;--sl:#cbd3c8;--st:#d5efe2;
+ --o:#f86a3d;--key:#162f32;--accentLine:#1b3536;--shadowInk:#162f32;
+}
+:root[data-mode=dark]{
+ --sp:#12272a;--ss:#1b3437;--si:#fff8e6;--sm:#bdd0c9;--sa:#90e1c3;--sl:#3a5555;--st:#214945;--o:#ff845b;
+ --accentLine:#698381;--shadowInk:#081a1c;
+}
+::selection{background:#ffdb91;color:#162f32}
+#sitebar,.mast{background:var(--sp);border-bottom:1.5px solid var(--sl)}
+#sitebar .brand svg,.mast .brand svg{height:auto;color:var(--sa)}
+#sitebar .brand span,.mast .brand span{font-weight:750;color:var(--si)}
+#sitebar nav a,.mast nav a{font-weight:600;color:var(--sm)}
+#sitebar nav a:hover,#sitebar nav a[aria-current],.mast nav a:hover,.mast nav a[aria-current]{color:var(--si)}
+#sitebar nav a[aria-current],.mast nav a[aria-current]{font-weight:800}
+#sitebar nav a[aria-current]:after,.mast nav a[aria-current]:after{background:var(--o);bottom:15px;height:4px;border-radius:50% 14% 35% 29%;transform:rotate(-3deg)}
+#sitebar button#siteTheme,.mast #theme{border:1.5px solid var(--accentLine);background:var(--ss);color:var(--si)}
+#sitebar button#siteTheme:hover,.mast #theme:hover{background:var(--st)}
+#sitebar .actions:before,.mastBtns:before{display:none}
+.simple .siteBtn{border-radius:24px;padding:10px 19px;font-weight:700;font-size:15px;border:1.6px solid var(--sl);transition:transform .18s,box-shadow .18s}
+.simple .solid,.simple .siteBtn.primary{background:var(--si);color:var(--sp);border-color:var(--si)}
+.simple .borderBtn{background:none;color:var(--si);border:1.7px solid var(--si)}
+.simple .siteBtn:enabled:hover,.simple a.siteBtn:hover{filter:none;transform:translateY(-2px);box-shadow:0 3px var(--o)}
+.simple .siteBtn:active{transform:translateY(1px)}
+.simple dialog{border:2px solid var(--accentLine)}
+.simple dialog::backdrop{background:#081b1cc2;backdrop-filter:blur(4px)}
+.sitefoot{border-top:1.5px solid var(--sl);font-weight:500}
+@media(max-width:800px){
+ #sitebar nav,.mast nav{border:1.5px solid var(--accentLine);box-shadow:3px 4px var(--shadowInk)}
+}
+@media(max-width:470px){
+ .simple .siteBtn{font-size:14px;padding:9px 14px;gap:6px}
+}
+body.seir-weather .weatherHero.dataTitle,#tracker .eqTitle{
+ position:relative;isolation:isolate;overflow:hidden;padding:14px 24px!important;
+ border-radius:18px!important;border:1.8px solid var(--key)!important;
+ background:#ffdf9f!important;box-shadow:3px 4px var(--shadowInk)!important;
+ display:flex!important;align-items:center!important;justify-content:space-between;gap:10px;
+ min-height:101px!important;margin-bottom:24px!important
+}
+#tracker .eqTitle{background:#b1e3cf!important}
+.weatherHero.dataTitle:after,#tracker .eqTitle:after{
+ content:'';position:absolute;inset:0 18% 0 35%;z-index:-1;
+ background:radial-gradient(#18343340 1px,transparent 1.4px) 0 0 / 8px 8px;
+ mask-image:linear-gradient(110deg,transparent 10%,black 65%,transparent 95%);pointer-events:none
+}
+body.seir-weather .dataTitle h1,#tracker .eqTitle h1{font-weight:850!important;color:var(--key)!important;letter-spacing:.02em!important;display:flex!important;align-items:center;gap:14px!important}
+body.seir-weather .dataTitle h1>svg,#tracker .eqTitle h1>svg{width:102px;height:auto;flex:none}
+#tracker #trackerSource{color:#294f4e!important;font-weight:500;line-height:1.5;margin:-9px 0 3px 116px}
+#tracker .eqTitle h1>svg{transform:translateY(7px)}
+#tracker .eqTitle .countrySwitch,body.seir-weather .dataTitle nav a{border-radius:13px;border:1.5px solid #162f32;background:var(--ss);box-shadow:1px 2px #162f32}
+#tracker .eqTitle .countryTab{border-radius:9px}
+body.seir-weather .dataTitle nav a:hover{background:var(--st);color:var(--sa)}
+body.seir-weather .dataTitle nav{gap:9px}
+#tracker :is(.mapShell:not(.mapExpanded),.panelBox){box-shadow:none;border:1.5px solid var(--sl)}
+@media(max-width:842px){
+ body.seir-weather .weatherHero.dataTitle,#tracker .eqTitle{padding:13px 16px!important}
+ body.seir-weather .dataTitle h1>svg,#tracker .eqTitle h1>svg{width:78px}
+ #tracker #trackerSource{margin:-3px 0 0 92px}
+ body.seir-weather .dataTitle nav{gap:6px}
+ body.seir-weather .dataTitle nav a{font-size:13px;padding:8px}
+}
+@media(max-width:690px){
+ body.seir-weather .weatherHero.dataTitle,#tracker .eqTitle{padding:12px 13px 15px!important;display:flex!important;align-items:stretch!important;flex-direction:column!important;gap:13px!important;margin-bottom:20px!important}
+ .weatherHero.dataTitle:after,#tracker .eqTitle:after{inset:0 0 50% 60%}
+ body.seir-weather .dataTitle h1,#tracker .eqTitle h1{gap:8px!important;font-size:clamp(21px,5.8vw,26px)!important}
+ body.seir-weather .dataTitle h1>svg,#tracker .eqTitle h1>svg{width:61px}
+ #tracker #trackerSource{margin:1px 0 0 69px;font-size:12px}
+ body.seir-weather .dataTitle nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px}
+ body.seir-weather .dataTitle nav a{font-size:clamp(12px,3vw,14px);text-align:center;padding:9px 0;border-radius:9px}
+ #tracker .eqTitle .countrySwitch{width:100%}
+ #tracker .eqTitle .countryTab{flex:1;font-size:14px;min-height:34px}
+}
+@media(max-width:361px){
+ body.seir-weather .weatherHero.dataTitle,#tracker .eqTitle{padding:10px 8px 12px!important}
+ #tracker .eqTitle h1>svg{width:47px}
+ #tracker #trackerSource{margin-left:55px}
+}
+</style>
 </body>
 </html>
