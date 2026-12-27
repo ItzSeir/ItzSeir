@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>筱風｜天氣情報</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0MCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQwIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGFyaWEtaGlkZGVuPSJ0cnVlIiA+PGcgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDI0IDIwKSIgPjxwYXRoIGQ9Ik0zIDEyUTExIDMgMjMgN1Q0NSA1UTM4IDE4IDIzIDEzVDMgMTJNMSAyM1E5IDE0IDIyIDE4VDQ2IDE2UTM4IDI5IDIyIDI0VDEgMjNNNiAzM1ExMiAyNiAyMSAyOVQzOCAyOFEzMSAzOCAyMSAzNVQ2IDMzIiBmaWxsPSIjMTg4OTdmIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgLz48L2c+PGNpcmNsZSBjeD0iNDEiIGN5PSIzMSIgcj0iMy42IiBmaWxsPSIjZjg2YTNkIiAgLz48L3N2Zz4=">
+<link rel="icon" href="assets/ItzSeirProfile.png" type="image/png">
 <link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -5821,7 +5821,84 @@ body[class] #sitebar .brand svg{display:block;flex:none}
 body[class] .page>.section{backdrop-filter:none!important}
 body[class] .page:has(.shareModal:not([hidden])),body[class] .page:has(.mapExpanded){z-index:3000!important}
 body[class] .page:has(.mapExpanded){position:relative}
-</style></head>
+</style><script id="report-design">/* Report drawing primitives. All layout units are independent of PNG density. */
+window.SeirPrint=(()=>{
+ const navy='#171e3e',ink='#182449',sub='#566688',line='#d9e1f2',paper='#f2f5fc',blue='#485acc',lav='#aab7ff',coral='#ff9985';
+ const fonts='"Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif';
+ const font=(c,size,w=600)=>c.font=Math.round(w/100)*100+' '+Number(size.toFixed(1))+'px '+fonts;
+ const clean=v=>String(v??'').replace(/\s+/g,' ').trim();
+ async function ready(){
+  if(!document.fonts?.load)return;
+  const timeout=new Promise(r=>setTimeout(r,2400));
+  await Promise.race([timeout,Promise.allSettled([400,700,900].map(w=>document.fonts.load(w+' 24px '+fonts,'筱風 地震 颱風 警報 2026')))]);
+ }
+ function rect(c,x,y,w,h,r,fill,border,width=1.4){
+  c.save();c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill()}
+  if(border){c.strokeStyle=border;c.lineWidth=width;c.stroke()}c.restore();
+ }
+ function rule(c,x,y,w,color=line,h=1.5){c.save();c.fillStyle=color;c.fillRect(x,y,w,h);c.restore()}
+ function dot(c,x,y,r,color){c.save();c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill();c.restore()}
+ function fit(c,s,max){
+  if(c.measureText(s).width<=max)return s;
+  let parts=Array.from(s),l=0,r=parts.length;
+  while(l<r){const m=Math.ceil((l+r)/2);if(c.measureText(parts.slice(0,m).join('')+'…').width<=max)l=m;else r=m-1}
+  return parts.slice(0,l).join('')+'…';
+ }
+ function text(c,value,x,y,size=20,color=ink,weight=700,width=3000,align='left',min=size){
+  c.save();const s=clean(value)||'—';font(c,size,weight);
+  while(size>min&&c.measureText(s).width>width)font(c,--size,weight);
+  c.fillStyle=color;c.textBaseline='alphabetic';c.textAlign=align;
+  c.fillText(fit(c,s,width),x,y);c.restore()
+ }
+ function wrap(c,s,width,size,weight=600,limit=3){
+  font(c,size,weight);let rest=clean(s),rows=[];
+  while(rest&&rows.length<limit){
+   if(rows.length===limit-1||c.measureText(rest).width<=width){rows.push(fit(c,rest,width));break}
+   let row='';for(const a of rest){if(row&&c.measureText(row+a).width>width)break;row+=a}
+   const idx=row.lastIndexOf(' ');if(idx>row.length*.65&&/[A-Za-z]/.test(row.slice(idx)))row=row.slice(0,idx);
+   rows.push(row);rest=rest.slice(row.length).trimStart()
+  }return rows
+ }
+ function base(c,W,H,scale=1){
+  c.canvas.width=Math.ceil(W*scale);c.canvas.height=Math.ceil(H*scale);
+  c.setTransform(scale,0,0,scale,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';rule(c,0,0,W,paper,H)
+ }
+ function banner(c,W,H,color=lav){
+  c.save();c.beginPath();c.rect(0,0,W,H);c.clip();
+  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#151a36');g.addColorStop(.56,'#262e60');g.addColorStop(1,'#323a76');rule(c,0,0,W,g,H);
+  c.strokeStyle='rgba(170,191,255,.13)';c.lineWidth=H*.007;
+  for(let i=0;i<13;i++){
+   c.beginPath();c.ellipse(W*.57,H*1.42,H*(.84+i*.14),H*(.5+i*.072),-.48,0,Math.PI*2);c.stroke()
+  }
+  for(let i=0;i<14;i++)for(let j=0;j<7;j++)dot(c,W-10-i*H*.085,j*H*.08+6,H*.007,'#a7b8ff35');
+  rule(c,0,H-5,W,color,5);rule(c,0,H-5,W*.14,coral,5);rule(c,W*.14,H-5,W*.06,'#ffd17d',5);
+  c.restore()
+ }
+ function header(c,W,H,tag,title,desc,metrics=[],space=.53,theme=lav){
+  const q=H/180,margin=36*q,left=metrics.length?W*space:W-margin;
+  banner(c,W,H,theme);
+  dot(c,margin+6*q,34*q,6*q,theme);text(c,tag,margin+23*q,41*q,19*q,'#c9d5ff',750,left-margin-28*q);
+  text(c,title,margin,104*q,45*q,'#ffffff',900,left-margin-18*q,'left',28*q);
+  text(c,desc,margin,146*q,21*q,'#d5dffc',550,left-margin-18*q,'left',16*q);
+  const slot=(W-left-margin)/metrics.length;
+  metrics.forEach(([k,v,clr],i)=>{
+   const x=left+i*slot;
+   rule(c,x,40*q,1.5*q,'#ffffff35',94*q);
+   text(c,k,x+23*q,67*q,19*q,'#d3dcff',650,slot-30*q);
+   text(c,v,x+23*q,119*q,34*q,clr||'#fff',850,slot-29*q,'left',19*q)
+  });
+ }
+ function foot(c,W,H,source,note='',pad=36){
+  rule(c,pad,H-61,W-2*pad);text(c,source,pad,H-23,17,sub,600,W*.62-pad,'left',14);
+  text(c,note||'筱風  /  ItzSeir',W-pad,H-23,17,sub,650,W*.37-pad,'right',13)
+ }
+ function section(c,x,y,t,info='',right=0){
+  rect(c,x,y-21,6,24,3,blue);text(c,t,x+18,y,24,ink,800);
+  if(info)text(c,info,right,y,17,sub,600,Math.max(130,right-x-210),'right',14)
+ }
+ return {navy,ink,sub,line,paper,blue,lav,coral,font,clean,ready,rect,rule,dot,fit,text,wrap,base,banner,header,foot,section}
+})();
+</script></head>
 <body class="seir-weather">
 <!--
 Requested style changes:
@@ -5833,10 +5910,10 @@ Implement by adjusting polygon style functions:
 - sea: fillPattern/red hatch instead of yellow.
 - land: fillColor:'#d40000', fillOpacity:1.
 -->
-<header id="sitebar"><div class="site-inner"><a class="brand" href="index.html" aria-label="筱風 ItzSeir 首頁">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 40" width="48" height="40" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><g transform="rotate(-12 24 20)" ><path d="M3 12Q11 3 23 7T45 5Q38 18 23 13T3 12M1 23Q9 14 22 18T46 16Q38 29 22 24T1 23M6 33Q12 26 21 29T38 28Q31 38 21 35T6 33" fill="currentColor" stroke="none" stroke-width="0" /></g><circle cx="41" cy="31" r="3.6" fill="#f86a3d"  /></svg>
-      筱風 <span>ItzSeir</span>
-    </a><nav id="siteLinks" aria-label="主選單"><a href="index.html">首頁</a><a href="cover.html">翻唱</a><a href="memories.html">記憶專區</a><a href="weather.html" aria-current="page">天氣情報</a><a href="earthquake.html">地震情報</a></nav><div class="actions"><button id="siteTheme" aria-label="切換色彩模式"></button><button id="siteMenu" aria-controls="siteLinks" aria-label="開啟選單"></button></div></div></header><script>(()=>{
+<header id="sitebar"><div class="site-inner"><a class="brand" href="index.html" aria-label="筱風 ItzSeir 個人空間首頁">
+ <img class="avatar" src="assets/ItzSeirProfile.png" alt="" width="48" height="48" fetchpriority="high">
+ <span class="identity"><strong>筱風 <i>/</i> ItzSeir</strong><small>個人空間</small></span>
+</a><nav id="siteLinks" aria-label="主選單"><a href="index.html">首頁</a><a href="cover.html">翻唱</a><a href="memories.html">記憶專區</a><a href="weather.html" aria-current="page">天氣情報</a><a href="earthquake.html">地震情報</a></nav><div class="actions"><button id="siteTheme" aria-label="切換色彩模式"></button><button id="siteMenu" aria-controls="siteLinks" aria-label="開啟選單"></button></div></div></header><script>(()=>{
  const btn=document.getElementById('siteMenu'),nav=document.getElementById('siteLinks'),theme=document.getElementById('siteTheme'),root=document.documentElement;
  function menu(open){
   nav.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));
@@ -5861,9 +5938,9 @@ Implement by adjusting polygon style functions:
 })();
 </script>
 <main class="page">
-<div id="siteAnnouncement"></div>
+<div id="siteAnnouncement" role="region" aria-label="網站公告" hidden></div>
 <section class="weatherHero dataTitle" id="overview">
-<h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 134" width="208" height="134" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><g transform="translate(7 1)" ><g transform="rotate(0 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(22.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(45 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(67.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(90 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(112.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(135 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(157.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(180 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(202.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(225 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(247.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(270 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(292.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(315 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><g transform="rotate(337.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#162f32" stroke-width="3" /></g><circle cx="107" cy="58" r="33" fill="#ffc957" stroke="#162f32" stroke-width="3" /><g transform="translate(15 32) scale(.89)" ><path d="M12 81C-15 81 -14 46 9 45C7 21 33 8 52 18C77 -13 117 3 118 35C150 28 161 80 126 81Z" fill="#fff8df" stroke="#162f32" stroke-width="3" /></g><path d="M24 117h51m21 0h19m36 -33h26M8 109h23M141 96h18" fill="none" stroke="#162f32" stroke-width="3" /><g transform="translate(26 31) scale(0.4166666666666667)" ><path d="M0 -26 Q3 -4 21 0 Q3 2 0 26 Q-3 3 -21 0 Q-3 -4 0 -26" fill="#f86a3d" stroke="#162f32" stroke-width="3.6" /></g></g></svg>天氣情報</h1>
+<h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 134" width="208" height="134" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><g transform="translate(7 1)" ><g transform="rotate(0 107 58)" ><path d="M107 6v11" fill="none" stroke="#171b39" stroke-width="3" /></g><g transform="rotate(22.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#171b39" stroke-width="3" /></g><g transform="rotate(45 107 58)" ><path d="M107 6v11" fill="none" stroke="#171b39" stroke-width="3" /></g><g transform="rotate(67.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#171b39" stroke-width="3" /></g><g transform="rotate(90 107 58)" ><path d="M107 6v11" fill="none" stroke="#171b39" stroke-width="3" /></g><g transform="rotate(112.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#171b39" stroke-width="3" /></g><g transform="rotate(135 107 58)" ><path d="M107 6v11" fill="none" stroke="#171b39" stroke-width="3" /></g><g transform="rotate(157.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#171b39" stroke-width="3" /></g><g transform="rotate(180 107 58)" ><path d="M107 6v11" fill="none" stroke="#171b39" stroke-width="3" /></g><g transform="rotate(202.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#171b39" stroke-width="3" /></g><g transform="rotate(225 107 58)" ><path d="M107 6v11" fill="none" stroke="#171b39" stroke-width="3" /></g><g transform="rotate(247.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#171b39" stroke-width="3" /></g><g transform="rotate(270 107 58)" ><path d="M107 6v11" fill="none" stroke="#171b39" stroke-width="3" /></g><g transform="rotate(292.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#171b39" stroke-width="3" /></g><g transform="rotate(315 107 58)" ><path d="M107 6v11" fill="none" stroke="#171b39" stroke-width="3" /></g><g transform="rotate(337.5 107 58)" ><path d="M107 6v11" fill="none" stroke="#171b39" stroke-width="3" /></g><circle cx="107" cy="58" r="33" fill="#ffcb77" stroke="#171b39" stroke-width="3" /><g transform="translate(15 32) scale(.89)" ><path d="M12 81C-15 81 -14 46 9 45C7 21 33 8 52 18C77 -13 117 3 118 35C150 28 161 80 126 81Z" fill="#fff3df" stroke="#171b39" stroke-width="3" /></g><path d="M24 117h51m21 0h19m36 -33h26M8 109h23M141 96h18" fill="none" stroke="#171b39" stroke-width="3" /><g transform="translate(26 31) scale(0.4166666666666667)" ><path d="M0 -26 Q3 -4 21 0 Q3 2 0 26 Q-3 3 -21 0 Q-3 -4 0 -26" fill="#ff8069" stroke="#171b39" stroke-width="3.6" /></g></g></svg>天氣情報</h1>
 <nav aria-label="天氣頁面快速切換"><a href="#details">警報詳情</a><a href="#tracker">颱風動態</a><a href="#typhoonMapPanel">路徑地圖</a><a href="#fcstList">預報列表</a></nav>
 </section>
 <section class="section" id="warnings">
@@ -6096,6 +6173,7 @@ Implement by adjusting polygon style functions:
 <div class="warningControls">
 <span class="chip" id="hkStatus">—</span>
 <button class="btn" id="hkRefresh" type="button">重新整理</button>
+<button class="btn warningExportPngBtn" id="hkWarningPngBtn" type="button">匯出 PNG</button>
 </div>
 </div>
 <section class="warningInfoBelow" aria-label="香港天氣警告詳細情報">
@@ -6174,7 +6252,7 @@ Implement by adjusting polygon style functions:
     <div class="shareModalHeader">
       <div class="shareModalTitle">
         <h3 id="shareExportTitle">分享匯出</h3>
-        <p>把圖片與影片整合成同一個分享入口，所有設定都在彈窗內選擇。</p>
+        <p>選擇一個颱風或整個西北太平洋的路徑。</p>
       </div>
       <button class="shareCloseBtn" id="shareExportCloseBtn" type="button" aria-label="關閉">×</button>
     </div>
@@ -6188,18 +6266,18 @@ Implement by adjusting polygon style functions:
           </label>
           <label class="shareOption">
             <input type="radio" name="shareExportType" value="video">
-            <div><div>GIF／影片</div><small>輸出 MP4 / WebM 動畫</small></div>
+            <div><div>影片</div><small>輸出 MP4 / WebM 動畫</small></div>
           </label>
         </div>
       </section>
       <section class="shareGroup" id="shareTargetSection">
         <div class="shareGroupTitle"><strong>要輸出哪個颱風？</strong><span>圖片 / 影片 共用</span></div>
         <div class="shareStormList" id="shareStormChoices" role="radiogroup" aria-label="選擇颱風"></div>
-        <div class="shareHint">圖片與 GIF／影片都可以選擇一個指定颱風，或輸出全部颱風。</div>
+        <div class="shareHint">這裡的選擇不會改變正在查看的地圖。</div>
       </section>
       <section class="shareGroup" id="shareImageSection">
         <div class="shareGroupTitle"><strong>圖片設定</strong><span>PNG</span></div>
-        <div class="shareHint">選擇單一颱風時輸出單張 PNG；選擇「全部颱風」時會一次輸出全部颱風 PNG。</div>
+        <div class="shareHint">選擇「全部颱風」會下載一張路徑總覽。選定單一颱風可另選預報詳情。</div><label id="detailToggle" hidden><input id="stormDetail" type="checkbox">匯出預報詳情與風圈圖</label>
       </section>
       <section class="shareGroup" hidden id="shareVideoSection">
         <div class="shareGroupTitle"><strong>影片設定</strong><span>MP4 / WebM</span></div>
@@ -12295,7 +12373,7 @@ Implement by adjusting polygon style functions:
         const box = q("hkList");
         box.innerHTML = "";
 
-        const warns = Object.values(data || {});
+        const warns = Object.values(data || {});window.__seirHK=warns;
         q("hkStatus").textContent = `${warns.length} 項警告`;
 
         if(warns.length === 0){
@@ -16359,113 +16437,7 @@ ${a.instruction}` : ''
   window.addEventListener('load', () => setTimeout(refreshAreaDetail, 1200));
 })();
 </script>
-<script>
-(async () => {
-  const box = document.getElementById("siteAnnouncement");
-  if(!box) return;
-
-  function escapeHtml(text){
-    return String(text ?? "")
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;")
-      .replaceAll("'", "&#039;");
-  }
-
-  function parseBold(text){
-    return escapeHtml(text).replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-  }
-
-  try{
-    const res = await fetch("data/announcement.json?t=" + Date.now(), { cache:"no-store" });
-    if(!res.ok) throw new Error(`公告資料載入失敗：HTTP ${res.status}`);
-
-    const data = await res.json();
-    const announcements = Array.isArray(data.announcements) ? data.announcements : [];
-
-    if(!data.enabled || !announcements.length){
-      box.remove();
-      return;
-    }
-
-    let current = 0;
-    let timer = null;
-
-    function render(index){
-      const item = announcements[index] || {};
-      const text = item.text || item.content || item.message || "";
-
-      box.innerHTML = `
-        <div class="announcementBar">
-          <div class="announcementIcon" aria-hidden="true">📢</div>
-
-          <div class="announcementContent">
-            <div class="announcementTitle">${escapeHtml(item.title || "重要公告")}</div>
-
-            ${item.pill ? `
-              <div class="announcementPill">${escapeHtml(item.pill)}</div>
-            ` : ""}
-
-            <div class="announcementText">${parseBold(text)}</div>
-
-            ${item.updated ? `
-              <div class="announcementTime">更新時間：${escapeHtml(item.updated)}</div>
-            ` : ""}
-          </div>
-
-          ${announcements.length > 1 ? `
-            <div class="announcementControls" aria-label="公告切換">
-              <button class="announcementArrow" id="annPrev" type="button" aria-label="上一則公告">‹</button>
-              <button class="announcementArrow" id="annNext" type="button" aria-label="下一則公告">›</button>
-            </div>
-
-            <div class="announcementDots" aria-label="公告頁面">
-              ${announcements.map((_, i) => `
-                <button
-                  class="announcementDot ${i === current ? "active" : ""}"
-                  data-index="${i}"
-                  type="button"
-                  aria-label="查看第 ${i + 1} 則公告"
-                ></button>
-              `).join("")}
-            </div>
-          ` : ""}
-        </div>
-      `;
-
-      box.querySelector("#annPrev")?.addEventListener("click", () => manualGo(current - 1));
-      box.querySelector("#annNext")?.addEventListener("click", () => manualGo(current + 1));
-      box.querySelectorAll(".announcementDot").forEach(dot => {
-        dot.addEventListener("click", () => manualGo(Number(dot.dataset.index)));
-      });
-    }
-
-    function go(index){
-      current = (index + announcements.length) % announcements.length;
-      render(current);
-    }
-
-    function restartTimer(){
-      if(timer) clearInterval(timer);
-      if(announcements.length > 1){
-        timer = setInterval(() => go(current + 1), 5000);
-      }
-    }
-
-    function manualGo(index){
-      go(index);
-      restartTimer();
-    }
-
-    render(current);
-    restartTimer();
-  }catch(error){
-    console.error("Announcement error:", error);
-    box.remove();
-  }
-})();
-</script>
+<script src="assets/notice.js" defer></script>
 <script>
 (function(){
   'use strict';
@@ -18260,7 +18232,7 @@ ${a.instruction}` : ''
   function imy(y){ const n=Math.PI - 2*Math.PI*y; return 180/Math.PI * Math.atan(.5*(Math.exp(n)-Math.exp(-n))); }
   function fitView(srcPoints,w,h,pad=88,maxZoom=10.5){ const pts=(srcPoints||[]).filter(p=>Number.isFinite(p?.lat)&&Number.isFinite(p?.lon)); if(!pts.length) return {lat:23.7,lon:121.5,zoom:5}; let minLat=Math.min(...pts.map(p=>p.lat)), maxLat=Math.max(...pts.map(p=>p.lat)), minLon=Math.min(...pts.map(p=>p.lon)), maxLon=Math.max(...pts.map(p=>p.lon)); if(maxLat-minLat<1.0){ minLat-=.5; maxLat+=.5; } if(maxLon-minLon<1.2){ minLon-=.6; maxLon+=.6; } const x1=mx(minLon),x2=mx(maxLon),y1=my(maxLat),y2=my(minLat),dx=Math.max(1e-5,x2-x1),dy=Math.max(1e-5,y2-y1); const z=clamp(Math.min(Math.log2((w-pad*2)/(512*dx)), Math.log2((h-pad*2)/(512*dy))),1,maxZoom); return {lon:((x1+x2)/2)*360-180, lat:imy((y1+y2)/2), zoom:z}; }
   function projector(view,x,y,w,h){ const s=512*Math.pow(2,view.zoom), cx=mx(view.lon)*s, cy=my(view.lat)*s; return (lat,lon)=>({x:x+w/2+(mx(lon)*s-cx), y:y+h/2+(my(lat)*s-cy)}); }
-  async function drawStaticMap(ctx,view,x,y,w,h){ let ok=false; const style=G('MAPBOX_STYLE',''), token=G('MAPBOX_TOKEN',''); if(style && token){ try{ const url=`https://api.mapbox.com/styles/v1/${style}/static/${view.lon.toFixed(6)},${view.lat.toFixed(6)},${view.zoom.toFixed(2)},0/${Math.round(w)}x${Math.round(h)}@2x?access_token=${token}&logo=false&attribution=false`; const im=await loadImageSafe(url); if(im){ ctx.drawImage(im,x,y,w,h); ok=true; } }catch(e){} } if(!ok){ const bg=ctx.createLinearGradient(x,y,x,y+h); bg.addColorStop(0,'#dff2f7'); bg.addColorStop(1,'#eef8fb'); ctx.fillStyle=bg; ctx.fillRect(x,y,w,h); } }
+  async function drawStaticMap(ctx,view,x,y,w,h){ let ok=false; const style=G('MAPBOX_STYLE',''), token=G('MAPBOX_TOKEN',''); if(style && token){ try{ const url=`https://api.mapbox.com/styles/v1/${style}/static/${view.lon.toFixed(6)},${view.lat.toFixed(6)},${view.zoom.toFixed(2)},0/${Math.round(w)}x${Math.round(h)}@2x?access_token=${token}&logo=false&attribution=false`; const im=await loadImageSafe(url); if(im){ ctx.drawImage(im,x,y,w,h); ok=true; } }catch(e){} } if(!ok){ const bg=ctx.createLinearGradient(x,y,x,y+h); bg.addColorStop(0,'#dff2f7'); bg.addColorStop(1,'#eef8fb'); ctx.fillStyle=bg; ctx.fillRect(x,y,w,h); }  return ok; }
 
   function invertProject(view,x,y,w,h,px,py){ const s=512*Math.pow(2,view.zoom), cx=mx(view.lon)*s, cy=my(view.lat)*s; return { lon:((cx + (px - (x + w/2)))/s)*360 - 180, lat:imy((cy + (py - (y + h/2)))/s) }; }
   function niceCanvasGridStep(span){ if(span<=4) return 1; if(span<=8) return 2; if(span<=18) return 5; if(span<=40) return 10; return 20; }
@@ -18399,32 +18371,70 @@ ${a.instruction}` : ''
     ctx.restore();
   }
 
-  async function exportTyphoonPngV15(btnId='printBtn', suffix='單一颱風警報圖'){
-    const btn=document.getElementById(btnId), old=btn?.textContent||''; const pts=sortPts(G('points',[])); if(!pts.length){ alert('颱風資料尚未載入完成。'); return; }
-    try{
-      if(btn){ btn.disabled=true; btn.textContent='PNG 產生中...'; }
-      syncTitles();
-      const width=1600,height=1000,dpr=2, cv=document.createElement('canvas'); cv.width=width*dpr; cv.height=height*dpr; const ctx=cv.getContext('2d'); ctx.scale(dpr,dpr); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
-      const meta=G('weatherMeta',{title:'颱風情報',source:'—'}), latest=latestObs(pts)||pts[0], fc=pts.filter(p=>p.kind==='fcst'), warn=warningEntries(), stormStyle=levelInfo(latest.level), mainTitle=desiredTitle();
-      const future24=pickForecast24hCanvas(pts);
-      const mapFocus=[{lat:Number(latest.lat),lon:Number(latest.lon)}];
-      pushRingFitPts(mapFocus, latest);
-      if(future24){ mapFocus.push({lat:Number(future24.lat),lon:Number(future24.lon)}); pushRingFitPts(mapFocus, future24); }
-      const bg=ctx.createLinearGradient(0,0,0,height); bg.addColorStop(0,'#fbfdff'); bg.addColorStop(1,'#edf7fa'); ctx.fillStyle=bg; ctx.fillRect(0,0,width,height); const glow=ctx.createRadialGradient(1370,-70,20,1370,-70,520); glow.addColorStop(0,'rgba(124,58,237,.14)'); glow.addColorStop(1,'rgba(124,58,237,0)'); ctx.fillStyle=glow; ctx.fillRect(0,0,width,height);
-      ctx.beginPath(); ctx.arc(44,42,5,0,Math.PI*2); ctx.fillStyle='#ef4444'; ctx.fill(); text(ctx,'颱風防災特別提醒',58,47,{size:14,weight:900,color:'#b91c1c'}); text(ctx,mainTitle,34,94,{size:44,weight:900,color:'#102d40'}); text(ctx,'目前位置與 24 小時後預報位置，顯示七級／十級暴風圈與警報區',36,126,{size:16,weight:800,color:'#617785'}); text(ctx,`資料來源：${meta.source||'—'}`,1566,47,{size:13,weight:900,color:'#617785',align:'right'}); ctx.strokeStyle='rgba(25,42,58,.10)'; ctx.beginPath(); ctx.moveTo(34,152); ctx.lineTo(1566,152); ctx.stroke();
-      const leftX=34,leftW=1006,rightX=1060,rightW=506; panel(ctx,leftX,164,leftW,150,26,'rgba(255,255,255,.88)','rgba(25,42,58,.11)'); panel(ctx,leftX+20,184,270,40,20,'#fff',rgba(stormStyle.color,.36)); ctx.beginPath(); ctx.arc(leftX+40,204,5.5,0,Math.PI*2); ctx.fillStyle=stormStyle.color; ctx.fill(); text(ctx,stormStyle.label,leftX+55,209,{size:15,weight:900}); text(ctx,`時間：${fmtTime(latest.time,'full')}`,leftX+leftW-24,208,{size:14,weight:900,color:'#617785',align:'right'});
-      const cards=[['目前座標',`${Number(latest.lat).toFixed(2)}, ${Number(latest.lon).toFixed(2)}`],['中心附近最大風速',fmtWind(latest.wind)],['中心氣壓',latest.pressure?`${latest.pressure} hPa`:'—']]; const gap=12, sw=Math.floor((leftW-40-gap*2)/3); cards.forEach((c,i)=>{ const x=leftX+20+i*(sw+gap); panel(ctx,x,238,sw,58,17,'#fff','rgba(25,42,58,.10)'); text(ctx,c[1],x+18,263,{size:i===0?23:24,weight:900,maxWidth:sw-36}); text(ctx,c[0],x+18,286,{size:12,weight:900,color:'#718692'}); });
-      const panelY=330,panelH=620; panel(ctx,leftX,panelY,leftW,panelH,26,'rgba(255,255,255,.90)','rgba(25,42,58,.10)'); text(ctx,'颱風警報圖',leftX+20,panelY+36,{size:16,weight:900}); text(ctx,'僅顯示目前位置與 24 小時後位置；不顯示 forecast cone',leftX+leftW-20,panelY+36,{size:12,weight:900,color:'#617785',align:'right'});
-      const warningTop=164; const warningH=drawWarningPanel(ctx,rightX,warningTop,rightW,warn); const forecastY=warningTop+warningH+12; const forecastH=950-forecastY; drawForecastCardsComfort(ctx,rightX,forecastY,rightW,forecastH,fc);
-      const mapX=leftX+16,mapY=panelY+58,mapW=leftW-32,mapH=panelH-136, view=fitView(mapFocus.length?mapFocus:pts,mapW,mapH,92,11.2);
-      ctx.save(); rr(ctx,mapX,mapY,mapW,mapH,20); ctx.clip(); await drawStaticMap(ctx,view,mapX,mapY,mapW,mapH); drawCanvasGrid(ctx,view,mapX,mapY,mapW,mapH); const proj=projector(view,mapX,mapY,mapW,mapH); if(typeof window.__drawCwaMarineWarningCanvas==='function') window.__drawCwaMarineWarningCanvas(ctx,proj); drawWarningOverlay(ctx,proj); if(future24) draw24hConnection(ctx,latest,future24,proj); if(future24) drawWindRingPair(ctx,future24,proj); drawWindRingPair(ctx,latest,proj); const bounds={x:mapX,y:mapY,w:mapW,h:mapH}, used=[]; const latestQ=proj(latest.lat,latest.lon), name=stripCwa(latest.typhoonName||'颱風'); ctx.font='900 13px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif'; const nameText=future24?`${name}（現在）`:name; const nameW=pillWidth(ctx,nameText,76,34,240), nameH=30; const nameBox=pickLabel([{x:latestQ.x+18,y:latestQ.y-42},{x:latestQ.x-nameW-18,y:latestQ.y-42},{x:latestQ.x+18,y:latestQ.y+16},{x:latestQ.x-nameW-18,y:latestQ.y+16},{x:latestQ.x-nameW/2,y:latestQ.y-58}],bounds,nameW,nameH,used,[]); pill(ctx,nameBox,nameText,stormStyle.color,latestQ); used.push(nameBox); if(future24){ const q=proj(future24.lat,future24.lon), st=levelInfo(future24.level), v=fmtTime(future24.time,'short'); const w=pillWidth(ctx,v,82,34,170), h=30; const b=pickLabel([{x:q.x+22,y:q.y-48},{x:q.x-w-22,y:q.y-48},{x:q.x+22,y:q.y+18},{x:q.x-w-22,y:q.y+18},{x:q.x-w/2,y:q.y-60}],bounds,w,h,used,[]); pill(ctx,b,v,st.color,q); used.push(b); } ctx.restore();
-      const ly=mapY+mapH+8; panel(ctx,mapX,ly,mapW,52,16,'rgba(255,255,255,.94)','rgba(25,42,58,.13)'); text(ctx,'圖例',mapX+16,ly+31,{size:13,weight:900,color:'#0f4c5c'}); let xx=mapX+74, yy=ly+27; ctx.lineCap='round'; ctx.lineWidth=4; ctx.strokeStyle='#a16207'; ctx.setLineDash([10,8]); ctx.beginPath(); ctx.moveTo(xx,yy); ctx.lineTo(xx+34,yy); ctx.stroke(); ctx.setLineDash([]); text(ctx,'24h 警報路徑',xx+44,yy+5,{size:12,weight:900,color:'#617785'}); xx+=150; panel(ctx,xx,yy-10,30,18,9,'rgba(220,38,38,.12)','rgba(220,38,38,.62)'); ctx.save(); ctx.beginPath(); ctx.rect(xx,yy-10,30,18); ctx.clip(); for(let lx=xx-20; lx<xx+50; lx+=8){ ctx.beginPath(); ctx.moveTo(lx,yy+9); ctx.lineTo(lx+18,yy-9); ctx.strokeStyle='rgba(220,38,38,.46)'; ctx.lineWidth=1.2; ctx.stroke(); } ctx.restore(); text(ctx,'海上颱風警報區',xx+40,yy+5,{size:12,weight:900,color:'#617785'}); xx+=178; panel(ctx,xx,yy-10,30,18,9,'rgba(212,0,0,.18)','rgba(212,0,0,.56)'); text(ctx,'陸上颱風警報區',xx+40,yy+5,{size:12,weight:900,color:'#617785'}); xx+=178; panel(ctx,xx,yy-10,30,18,9,'rgba(245,158,11,.14)','rgba(239,68,68,.92)'); text(ctx,'七級風圈',xx+40,yy+5,{size:12,weight:900,color:'#617785'}); xx+=120; panel(ctx,xx,yy-10,30,18,9,'rgba(245,158,11,.24)','rgba(161,98,7,.95)'); text(ctx,'十級風圈',xx+40,yy+5,{size:12,weight:900,color:'#617785'}); text(ctx,`資料來源：${meta.source||'—'}`,width-36,988,{size:13,weight:900,color:'#617785',align:'right'});
-      downloadDataUrl(`${name || '颱風'}_${fmtTime(latest.time || Date.now(),'stamp')}.png`, cv.toDataURL('image/png'));
-    }catch(e){ console.error(e); alert('PNG 產生失敗，請重新整理後再試。'); }
-    finally{ if(btn){ btn.disabled=false; btn.textContent=old||'下載 PNG'; } }
+  function dest(lat,lon,bearing,km){
+    const radians=Math.PI/180, d=km/6371, t=bearing*radians, a=lat*radians;
+    const b=Math.asin(Math.sin(a)*Math.cos(d)+Math.cos(a)*Math.sin(d)*Math.cos(t));
+    const dl=Math.atan2(Math.sin(t)*Math.sin(d)*Math.cos(a),Math.cos(d)-Math.sin(a)*Math.sin(b));
+    return [b/radians,(lon+dl/radians+540)%360-180];
   }
-
-
+  async function exportTyphoonPngV15(btnId='printBtn',suffix='颱風預報',choice=null){
+    const btn=document.getElementById(btnId),old=btn?.textContent;
+    const pts=sortPts(choice?.points||G('points',[]));
+    if(!pts.length)throw Error('颱風資料尚未完成載入。');
+    try{
+      if(btn){btn.disabled=true;btn.textContent='正在繪製預報…'}
+      const P=window.SeirPrint,{text,rect,rule,section,ink,sub,blue}=P;
+      const cv=document.createElement('canvas'),ctx=cv.getContext('2d');
+      const latest=latestObs(pts)||pts[0],mainTitle=stripCwa(choice?.name||latest.typhoonName||currentTyphoonName()||'熱帶氣旋');
+      const fc=pts.filter(p=>p.kind==='fcst'),stormStyle=levelInfo(latest.level),warn=warningEntries();
+      const future24=pickForecast24hCanvas(pts),mapFocus=[{lat:Number(latest.lat),lon:Number(latest.lon)}];
+      pushRingFitPts(mapFocus,latest);
+      if(future24){mapFocus.push({lat:Number(future24.lat),lon:Number(future24.lon)});pushRingFitPts(mapFocus,future24)}
+      const width=1740,extra=Math.max(0,Math.ceil((fc.length-10)/2))*76,height=1070+extra+Math.ceil(warn.length/2)*111;
+      await P.ready();
+      P.base(ctx,width,height,Math.min(1.8,Math.sqrt(14500000/(width*height))));
+      const coords=p=>Number.isFinite(+p.lat)&&Number.isFinite(+p.lon)?Math.abs(+p.lat).toFixed(2)+'°'+(p.lat<0?'S':'N')+'  '+Math.abs(+p.lon).toFixed(2)+'°'+(p.lon<0?'W':'E'):'—';
+      const wind=p=>p.wind==null?'—':fmtWind(p.wind);
+      const pressure=p=>p.pressure?p.pressure+' hPa':'—';
+      P.header(ctx,width,178,'熱帶氣旋  /  '+stormStyle.label,mainTitle+' · 預報詳情','最近觀測　'+fmtTime(latest.time,'full'),[['目前座標',coords(latest)],['最大風速',wind(latest)],['中心氣壓',pressure(latest)]],.46);
+      section(ctx,36,234,'中心位置與風圈',future24?'預報時間  '+fmtTime(future24.time,'full'):'尚無預報',1035);
+      const mapX=36,mapY=258,mapW=1000,mapH=656,view=fitView(mapFocus,mapW,mapH,94,11.2);
+      ctx.save(); rr(ctx,mapX,mapY,mapW,mapH,20); ctx.clip(); const baseOK=await drawStaticMap(ctx,view,mapX,mapY,mapW,mapH); drawCanvasGrid(ctx,view,mapX,mapY,mapW,mapH); const proj=projector(view,mapX,mapY,mapW,mapH); if(typeof window.__drawCwaMarineWarningCanvas==='function') window.__drawCwaMarineWarningCanvas(ctx,proj); drawWarningOverlay(ctx,proj); if(future24) draw24hConnection(ctx,latest,future24,proj); if(future24) drawWindRingPair(ctx,future24,proj); drawWindRingPair(ctx,latest,proj); const bounds={x:mapX,y:mapY,w:mapW,h:mapH}, used=[]; const latestQ=proj(latest.lat,latest.lon), name=stripCwa(latest.typhoonName||'颱風'); ctx.font='900 13px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Segoe UI",Arial,sans-serif'; const nameText=future24?`${name}（現在）`:name; const nameW=pillWidth(ctx,nameText,76,34,240), nameH=30; const nameBox=pickLabel([{x:latestQ.x+18,y:latestQ.y-42},{x:latestQ.x-nameW-18,y:latestQ.y-42},{x:latestQ.x+18,y:latestQ.y+16},{x:latestQ.x-nameW-18,y:latestQ.y+16},{x:latestQ.x-nameW/2,y:latestQ.y-58}],bounds,nameW,nameH,used,[]); pill(ctx,nameBox,nameText,stormStyle.color,latestQ); used.push(nameBox); if(future24){ const q=proj(future24.lat,future24.lon), st=levelInfo(future24.level), v=fmtTime(future24.time,'short'); const w=pillWidth(ctx,v,82,34,170), h=30; const b=pickLabel([{x:q.x+22,y:q.y-48},{x:q.x-w-22,y:q.y-48},{x:q.x+22,y:q.y+18},{x:q.x-w-22,y:q.y+18},{x:q.x-w/2,y:q.y-60}],bounds,w,h,used,[]); pill(ctx,b,v,st.color,q); used.push(b); } ctx.restore();
+      const leg=['預報路徑','海上警報區','陸上警報區','七級風圈','十級風圈'];
+      leg.forEach((k,i)=>{
+        const x=mapX+202*i;
+        if(i===0){ctx.save();ctx.strokeStyle='#a16207';ctx.lineWidth=4;ctx.setLineDash([8,5]);ctx.beginPath();ctx.moveTo(x,953);ctx.lineTo(x+33,953);ctx.stroke();ctx.restore()}
+        else{rect(ctx,x,943,32,20,5,i<3?'#ffd9dc':i===3?'#ffedbc':'#ffd297',i<3?'#ce3546':'#b97110');
+          if(i===1){ctx.save();ctx.beginPath();ctx.rect(x,943,32,20);ctx.clip();ctx.strokeStyle='#ce3546';for(let d=-20;d<34;d+=7){ctx.beginPath();ctx.moveTo(x+d,963);ctx.lineTo(x+d+20,943);ctx.stroke()}ctx.restore()}}
+        text(ctx,k,x+43,960,18,sub,700)
+      });
+      const rx=1066,rw=638;
+      section(ctx,rx,234,'預報時序',fc.length+' 筆預報',rx+rw);
+      rect(ctx,rx,258,rw,728,16,'white',P.line);
+      ['時間與強度','中心座標','風速','氣壓'].forEach((n,i)=>text(ctx,n,rx+[23,204,466,614][i],300,17,sub,700,160,i>=2?'right':'left'));
+      rule(ctx,rx+18,320,rw-36);
+      const lh=Math.min(85,650/Math.max(1,Math.min(10,fc.length)));
+      function entry(p,i,x,y,h){
+        const s=levelInfo(p.level);
+        if(i%2===0||i>=10)rect(ctx,x,y,rw,h-4,9,i>=10?'white':'#f0f4ff');
+        P.dot(ctx,x+30,y+h/2-2,7,s.color);
+        text(ctx,fmtTime(p.time,'short'),x+48,y+h/2-5,19,ink,750,146,'left',15);text(ctx,s.label,x+48,y+h/2+17,15,sub,650,130);
+        text(ctx,coords(p),x+204,y+h/2+5,17,ink,650,165,'left',14);
+        text(ctx,wind(p),x+466,y+h/2+5,18,blue,750,93,'right',14);text(ctx,pressure(p),x+614,y+h/2+5,18,ink,700,131,'right',14)
+      }
+      if(!fc.length)text(ctx,'尚無預報資料',rx+23,379,21,sub);
+      fc.forEach((p,i)=>{if(i<10)entry(p,i,rx,328+i*lh,lh);else entry(p,i,36+840*(i%2),1000+Math.floor((i-10)/2)*76,74)});
+      warn.forEach((w,i)=>{
+        const x=36+i%2*843,y=1000+extra+Math.floor(i/2)*111;
+        rect(ctx,x,y,825,95,12,'#fff',P.line);P.dot(ctx,x+26,y+31,7,w.color);
+        text(ctx,'台灣警報  /  '+w.title,x+45,y+39,20,ink,750,736);
+        text(ctx,w.areaText,x+21,y+74,17,sub,600,783);
+      });
+      P.foot(ctx,width,height,'資料來源  '+(G('weatherMeta',{})?.source||'中央氣象署')+'  ·  © Mapbox © OpenStreetMap',baseOK?'筱風  /  ItzSeir':'底圖未載入  /  ItzSeir');
+      downloadDataUrl(mainTitle.replace(/[\\/:*?"<>|]/g,'_')+'_'+suffix+'_'+fmtTime(latest.time,'stamp')+'.png',cv.toDataURL('image/png'));
+    }finally{if(btn){btn.disabled=false;btn.textContent=old}}
+  }
+  window.seirStormReport=exportTyphoonPngV15;
   function apply(){ injectStyles(); try{ window.renderForecastList = renderForecastListComfort; }catch(e){} try{ renderForecastList = renderForecastListComfort; }catch(e){} syncTitles(); renderForecastListComfort(); hookSelectionChange(); window.exportTyphoonPng = exportTyphoonPngV15; }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', apply, {once:true}); else apply();
 })();
@@ -19764,6 +19774,10 @@ ${a.instruction}` : ''
     );
     const plot=frame.querySelector('.trackPlot');
     plot.classList.add('trackAxesOutside');
+    frame.dataset.stormId=String(group.id);
+    const [ms,kmh]=latest?.wind!=null?fmtWindMetric(latest.wind).split(' · '):[];
+    frame.dataset.ms=ms||'—';frame.dataset.kmh=kmh||'—';
+    frame.dataset.hpa=latest?.pressure?fmtPressure(latest.pressure):'—';
     const svg=frame.querySelector('.trackSvgLayer');
     const tileLayer=frame.querySelector('.trackTileLayer');
     const axisSvg=svgEl('svg',{'class':'trackOverviewAxes','aria-label':'地圖外側經緯度刻度'});
@@ -19796,14 +19810,14 @@ ${a.instruction}` : ''
     const allPts = groups.flatMap(g=>sortPts(g.points || []));
     const frame=makeFigureFrame(
       '西北太平洋全部颱風路徑',
-      `更新時間：${allPts.length ? fmtTime(allPts.map(p=>p.time).sort((a,b)=>tval(b)-tval(a))[0], true) : '—'}`,
+      `更新時間：${allPts.length ? fmtTime((allPts.some(p=>p.kind==="obs")?allPts.filter(p=>p.kind==="obs"):allPts).map(p=>p.time).sort((a,b)=>tval(b)-tval(a))[0], true) : '—'}`,
       '',
       true,
       true,
       true
     );
     const plot=frame.querySelector('.trackPlot');
-    plot.classList.add('trackGeoBounded');
+    plot.classList.add('trackGeoBounded');frame.dataset.stormCount=String(groups.length);
     const svg=frame.querySelector('.trackSvgLayer');
     const tileLayer=frame.querySelector('.trackTileLayer');
     const axisSvg=svgEl('svg',{'class':'trackOverviewAxes','aria-label':'地圖外側經緯度刻度'});
@@ -20426,6 +20440,7 @@ ${a.instruction}` : ''
     }
 
     frame.dataset.converting='1';
+    await window.SeirPrint.ready();
     const ready=await waitForFigureReady(frame,7000);
     if(!ready){
       delete frame.dataset.converting;
@@ -20445,7 +20460,7 @@ ${a.instruction}` : ''
 
     const width=Math.round(plot.clientWidth);
     const rawPlotH=Math.round(plot.clientHeight);
-    const metaH=meta ? 94 : 0;
+    const metaH=meta ? (width>1000?141:110) : 0;
     const legendText=(legend?.textContent||'').replace(/\s+/g,' ').trim();
 
     const isGeoOverview=frame.dataset.geoBounds==='90,180,0,50';
@@ -20483,7 +20498,7 @@ ${a.instruction}` : ''
     }
 
     const legendMetricsCtx=document.createElement('canvas').getContext('2d');
-    legendMetricsCtx.font='900 11px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Microsoft JhengHei","Segoe UI",Arial,sans-serif';
+    legendMetricsCtx.font='700 15px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC","Microsoft JhengHei","Segoe UI",Arial,sans-serif';
     function legendItemWidth(item){
       const labelW=legendMetricsCtx.measureText(item.label).width;
       if(item.type==='line') return 24+10+labelW;
@@ -20492,7 +20507,7 @@ ${a.instruction}` : ''
     }
     function measureLegendHeight(){
       if(!legendItems.length) return 0;
-      const leftPad=16,rightPad=16,gap=14,rowH=28,topPad=12,bottomPad=12;
+      const leftPad=16,rightPad=16,gap=18,rowH=32,topPad=11,bottomPad=9;
       const maxW=width-leftPad-rightPad;
       let rows=1,rowW=0;
       legendItems.forEach(item=>{
@@ -20504,8 +20519,8 @@ ${a.instruction}` : ''
     }
 
     const legendH = legend ? measureLegendHeight() : 0;
-    const totalH=metaH + rawPlotH + legendH;
-    if(width<100 || rawPlotH<100 || totalH<160) return;
+    const totalH=metaH + rawPlotH + legendH+41;
+    if(width<100 || rawPlotH<100 || totalH<160){delete frame.dataset.converting;return}
 
     await Promise.all(tileImgs.map(img=>waitForImage(img,5000)));
     await wait(220);
@@ -20547,25 +20562,15 @@ ${a.instruction}` : ''
     }
 
     try{
-      // overall background
-      ctx.fillStyle='#ffffff';
-      ctx.fillRect(0,0,width,totalH);
-
-      // meta/header area
-      if(metaH>0){
-        const g=ctx.createLinearGradient(0,0,width,metaH);
-        g.addColorStop(0,'#f7fafc');
-        g.addColorStop(1,'#edf4f6');
-        ctx.fillStyle=g;
-        ctx.fillRect(0,0,width,metaH);
-        ctx.strokeStyle='rgba(31,53,72,.12)';
-        ctx.beginPath();
-        ctx.moveTo(0,metaH-.5); ctx.lineTo(width,metaH-.5); ctx.stroke();
-        text(title,18,31,{size:18,weight:900,color:'#102d40'});
-        if(subtitle) text(subtitle,18,64,{size:12,weight:800,color:'#6a7d89'});
-        rightLines.forEach((line,i)=>text(line,width-18,30+i*28,{size:i===0?14:13,weight:900,color:'#33424c',align:'right'}));
+      const P=window.SeirPrint;
+      P.rule(ctx,0,0,width,'#fff',totalH);
+      const titleText=title.replace(/^CWA\s*[｜|]\s*/i,'');
+      if(isGeoOverview){
+        P.header(ctx,width,metaH,'熱帶氣旋  /  西北太平洋','西北太平洋颱風路徑',subtitle,[['追蹤中',frame.dataset.stormCount?frame.dataset.stormCount+' 個':'—'],['經緯度範圍','90°E – 180°E  /  0° – 50°N']],.55);
+      }else{
+        const [ms,kmh,hpa]=[frame.dataset.ms,frame.dataset.kmh,frame.dataset.hpa];
+        P.header(ctx,width,metaH,'熱帶氣旋  /  路徑預報',titleText,subtitle,[['最大風速',ms||'—'],['換算風速',kmh||'—'],['中心氣壓',hpa||'—']],.47);
       }
-
       // Plot, single-storm and overview both use real outside-axis margins,
       // which are now preserved in the rasterised downloadable PNG.
       const outerPlotY=metaH + plotInsetTop;
@@ -20612,15 +20617,6 @@ ${a.instruction}` : ''
       }
       ctx.drawImage(overlay,plotX,plotY,mapDrawW,mapDrawH);
       ctx.restore();
-      if(missingBasemap){
-        ctx.save();
-        ctx.font='700 11px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';
-        ctx.textAlign='right';
-        ctx.fillStyle='rgba(59,83,98,.8)';
-        ctx.fillText('底圖未載入 · 路徑及預報資料已顯示',plotX+mapDrawW-10,plotY+mapDrawH-12);
-        ctx.restore();
-      }
-
       ctx.strokeStyle='rgba(31,53,72,.14)';
       ctx.lineWidth=1;
       ctx.strokeRect(plotX+.5,plotY+.5,mapDrawW-1,mapDrawH-1);
@@ -20647,9 +20643,9 @@ ${a.instruction}` : ''
         ctx.beginPath();
         ctx.moveTo(0,legendY+.5); ctx.lineTo(width,legendY+.5); ctx.stroke();
 
-        const leftPad=16, rightPad=16, gap=14, rowH=28, topPad=12;
+        const leftPad=16, rightPad=16, gap=18, rowH=32, topPad=11;
         const maxW=width-rightPad;
-        let x=leftPad, y=legendY + topPad + 14;
+        let x=leftPad, y=legendY + topPad + 20;
 
         const itemWidth = legendItemWidth;
 
@@ -20673,7 +20669,7 @@ ${a.instruction}` : ''
             ctx.lineTo(x+24, y-4);
             ctx.stroke();
             ctx.restore();
-            text(item.label, x+34, y, {size:11,weight:900,color:'#4d6673'});
+            text(item.label, x+34, y, {size:15,weight:700,color:'#4d6673'});
             x += w + gap;
           }else if(item.type === 'cone' || item.type === 'land-warning' || item.type === 'sea-warning'){
             const isLand=item.type === 'land-warning', isSea=item.type === 'sea-warning';
@@ -20697,19 +20693,22 @@ ${a.instruction}` : ''
               }
             }
             ctx.restore();
-            text(item.label, x+30, y, {size:11,weight:900,color:'#4d6673'});
+            text(item.label, x+30, y, {size:15,weight:700,color:'#4d6673'});
             x += w + gap;
           }else{
             ctx.beginPath();
             ctx.arc(x+5, y-5, 5, 0, Math.PI*2);
             ctx.fillStyle=item.color;
             ctx.fill();
-            text(item.label, x+16, y, {size:11,weight:900,color:'#4d6673'});
+            text(item.label, x+16, y, {size:15,weight:700,color:'#4d6673'});
             x += w + gap;
           }
         });
       }
 
+      P.rule(ctx,16,totalH-40,width-32,P.line,1);
+      P.text(ctx,'© Mapbox © OpenStreetMap',17,totalH-14,13,P.sub,600,width*.47);
+      P.text(ctx,missingBasemap?'底圖未完整載入  /  ItzSeir':'筱風  /  ItzSeir',width-17,totalH-14,13,P.sub,650,width*.47,'right');
       const dataUrl=canvas.toDataURL('image/png');
       const image=document.createElement('img');
       image.className='trackDownloadImage trackZoomableImage';
@@ -23232,7 +23231,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script id="cwa24-warning-poster">
 (function(){
 'use strict';
-const WIDTH=1600,HEIGHT=1060, MAPY=174, MAPH=770, R=6371;
+const WIDTH=1600,HEIGHT=1080, MAPY=174, MAPH=770, R=6371;
 let card=null,canvas=null,ctx=null,rendering=false,pending=false,lastSignature='',lastRenderAt=0;
 const G=(name,defaultValue)=>{try{const v=Function('return (typeof '+name+'!=="undefined")?'+name+':undefined')();return v===undefined?defaultValue:v;}catch(_){return window[name]??defaultValue;}};
 const ts=t=>{const v=Date.parse(t||'');return Number.isFinite(v)?v:NaN;};
@@ -23338,7 +23337,7 @@ async function drawMap(view){
     const x=tile.tx*tileSize-left, y=MAPY+tile.ty*tileSize-top;
     try{ctx.drawImage(tile.im,x,y,tileSize+1,tileSize+1);drawn++}catch(_){ }
   }
-  return drawn>0;
+  return drawn>0&&drawn===pending.length;
 }
 function geoPath(feature,proj){ const g=feature.geometry; if(!g)return; const polys=g.type==='Polygon'?[g.coordinates]:(g.type==='MultiPolygon'?g.coordinates:[]); for(const poly of polys) for(const ring of poly){ ring.forEach((xy,i)=>{const p=proj(xy[1],xy[0]); if(i===0)ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y)}); ctx.closePath(); } }
 function fillLand(land,proj){ ctx.save(); for(const f of land){ ctx.beginPath(); geoPath(f,proj); ctx.fillStyle='rgba(220,40,55,.34)'; ctx.fill('evenodd'); ctx.strokeStyle='rgba(198,24,39,.96)'; ctx.lineWidth=1.8; ctx.stroke(); } ctx.restore(); }
@@ -23378,7 +23377,7 @@ function boxOverlap(a,b,pad=8){ return !(a.x+a.w+pad<b.x || b.x+b.w+pad<a.x || a
 function centerDot(point,proj,color,usedBoxes=[]){ const p=proj(Number(point.lat),Number(point.lon)); ctx.beginPath(); ctx.arc(p.x,p.y,10,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill(); ctx.strokeStyle=color; ctx.lineWidth=3.5; ctx.stroke(); const str=shortPretty(point.time); ctx.font='900 17px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif'; const w=Math.min(240,ctx.measureText(str).width+30), h=36; const r=maxWindRadiusPx(point,proj); const gap=Math.max(16,Math.min(44,r*0.18)); const candidates=[ {x:p.x + r + gap, y:p.y - h/2}, {x:p.x + 18, y:p.y - r - h - gap}, {x:p.x - w - 18, y:p.y - r - h - gap}, {x:p.x - w - r - gap, y:p.y - h/2}, {x:p.x + 18, y:p.y + r + gap}, {x:p.x - w - 18, y:p.y + r + gap} ]; let chosen=null; for(const c of candidates){ const box={x:Math.max(14,Math.min(WIDTH-w-14,c.x)), y:Math.max(MAPY+14,Math.min(MAPY+MAPH-h-14,c.y)), w, h}; const coversCenter=(p.x>=box.x-6 && p.x<=box.x+box.w+6 && p.y>=box.y-6 && p.y<=box.y+box.h+6); if(coversCenter) continue; if(usedBoxes.some(b=>boxOverlap(box,b,10))) continue; chosen=box; break; } if(!chosen) chosen={x:Math.max(16,Math.min(WIDTH-w-16,p.x+r+gap)), y:Math.max(MAPY+20,Math.min(MAPY+MAPH-40,p.y-h-r-gap)), w, h}; usedBoxes.push(chosen); ctx.fillStyle='rgba(255,255,255,.98)'; ctx.strokeStyle=rgba(color,.9); ctx.lineWidth=1.2; ctx.beginPath(); ctx.roundRect(chosen.x,chosen.y,w,h,14); ctx.fill(); ctx.stroke(); fillText(ctx,str,chosen.x+15,chosen.y+25,16,'#132c3d',900) }
 function legendRoundedBox(x,y,w,h,fill,stroke){ ctx.save(); rr(x,y,w,h,7); ctx.fillStyle=fill; ctx.fill(); ctx.strokeStyle=stroke; ctx.lineWidth=1.5; ctx.stroke(); ctx.restore(); }
 function drawKey(){
- const y=MAPY+MAPH+35;
+ const y=MAPY+MAPH+43;
  const items=[['line','#146a9a','歷史路徑'],['dash','#a37329','預報路徑'],['sea','#d43b47','海上警戒'],['land','#d43b47','陸上警戒'],['ring','#f59e0b','七級風圈'],['inner','#a37329','十級風圈']];
  let x=34;ctx.textBaseline='alphabetic';
  for(const [kind,color,label] of items){
@@ -23389,42 +23388,21 @@ function drawKey(){
      legendRoundedBox(x,y-16,32,22,fill,color);
      if(kind==='sea'){ctx.save();ctx.beginPath(); rr(x,y-16,32,22,7); ctx.clip(); for(let q=-18;q<45;q+=9){ctx.beginPath();ctx.moveTo(x+q,y+6);ctx.lineTo(x+q+22,y-16);ctx.strokeStyle='rgba(212,59,71,.72)';ctx.lineWidth=1.3;ctx.stroke()}ctx.restore()}
    }
-   fillText(ctx,label,x+44,y+2,15,'#536b7a',800);
-   ctx.font='800 15px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';x+=Math.max(184,ctx.measureText(label).width+100);
+   fillText(ctx,label,x+44,y+2,19,'#455575',800);
+   ctx.font='800 15px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';x+=254;
  }
 }
 
 function signature(storm,sea){ return JSON.stringify([storm?.name,storm?.now?.time,storm?.fut?.time,storm?.history?.length,(storm?.forecastPath||[]).map(p=>[p.time,p.lat,p.lon]),storm?.now?.lat,storm?.now?.lon,storm?.fut?.lat,storm?.fut?.lon,storm?.now?.storm_radius_km,storm?.now?.storm_radius_10_km,storm?.fut?.storm_radius_km,storm?.fut?.storm_radius_10_km,sea.map(f=>f.properties?.areaDesc).sort(),getAlerts().map(a=>a.headline).sort()]) }
 async function paint(storm,sea,land){
-  ctx.clearRect(0,0,WIDTH,HEIGHT);
-  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-  ctx.fillStyle='#f8fbfc';ctx.fillRect(0,0,WIDTH,HEIGHT);
-  // Original weather.html visual language: quiet typography, white cards, teal accents.
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,WIDTH,MAPY);
-  ctx.fillStyle='#d54348';ctx.fillRect(0,0,6,MAPY);
-  // Keep this status badge close to the text, instead of leaving a wide empty pill.
-  panel(30,23,101,31,15,'rgba(213,67,72,.08)','rgba(213,67,72,.20)');
-  fillText(ctx,'颱風警報',49,44,15,'#c52c37',900);
-  fillText(ctx,`${plainName(storm.name)} · 未來 24 小時`,32,95,39,'#122c3b',900);
-  fillText(ctx,`最新實況 ${pretty(storm.now.time)}   ·   預報位置 ${storm.fut?pretty(storm.fut.time):'尚無預報'}`,32,130,17,'#687c8b',750);
-  const stats=[
-    {k:'風速',v:Number.isFinite(Number(storm.now.wind))?storm.now.wind+' m/s':'—'},
-    {k:'氣壓',v:storm.now.pressure?storm.now.pressure+' hPa':'—'},
-    {k:'七級風圈',v:(storm.now.storm_radius_km||'—')+' km'},
-    {k:'十級風圈',v:(storm.now.storm_radius_10_km||'—')+' km'}
-  ];
-  // Four roomy metrics use the spare width next to the title.
-  // This only changes the new top warning poster, not the site's other cards.
-  const statX=690, statY=34, statW=208, statH=89, statGap=12;
-  stats.forEach((item,i)=>{
-    const x=statX+i*(statW+statGap), y=statY;
-    panel(x,y,statW,statH,17,'rgba(248,251,252,.97)','rgba(27,64,82,.12)');
-    ctx.save();
-    panel(x+16,y+17,5,5,2.5,i>=2?'#dc6560':'#238b8c','transparent');
-    ctx.restore();
-    fillText(ctx,item.k,x+29,y+23,14,'#748a96',850);
-    fillText(ctx,item.v,x+17,y+67,28,'#203e51',900);
-  });
+  const P=window.SeirPrint;
+  await P.ready();
+  P.base(ctx,WIDTH,HEIGHT,1.5);
+  const metric=(v,unit)=>v!=null&&Number.isFinite(+v)&&+v>0?v+' '+unit:'—';
+  P.header(ctx,WIDTH,MAPY,'中央氣象署   /   海陸颱風警報',plainName(storm.name)+' · 未來 24 小時',
+    '實況 '+pretty(storm.now.time)+'   /   預報 '+(storm.fut?pretty(storm.fut.time):'尚無預報'),
+    [['最大風速',metric(storm.now.wind,'m/s')],['中心氣壓',metric(storm.now.pressure,'hPa')],['七級風圈',metric(storm.now.storm_radius_km,'km')],['十級風圈',metric(storm.now.storm_radius_10_km,'km')]],.45,'#ff9f93');
+  let baseOK=false;
   let view;
   try{view=createView(storm,sea,land);}catch(err){
     console.warn('[24h poster map framing]',err);
@@ -23436,7 +23414,7 @@ async function paint(storm,sea,land){
   const safeLayer=(label,task)=>{try{return task();}catch(err){console.warn('[24h warning poster layer]',label,err);return null;}};
   try{
     drawFallback();
-    try{await drawMap(view);}catch(err){console.warn('[24h warning poster map tiles]',err);}
+    try{baseOK=await drawMap(view);}catch(err){console.warn('[24h warning poster map tiles]',err);}
     safeLayer('coordinate-grid',()=>drawCoordGrid(view,proj));
     safeLayer('marine-area',()=>drawSea(sea,proj));
     safeLayer('land-area',()=>fillLand(land,proj));
@@ -23457,7 +23435,7 @@ async function paint(storm,sea,land){
   // Compact, aligned native weather-site legend below the map.
   ctx.fillStyle='#fff';ctx.fillRect(0,MAPY+MAPH,WIDTH,HEIGHT-MAPY-MAPH);
   drawKey();
-  fillText(ctx,'資料：中央氣象署',32,HEIGHT-15,13,'#778b96',700);
+  P.foot(ctx,WIDTH,HEIGHT,'氣象資料  中央氣象署   ·   © Mapbox © OpenStreetMap',baseOK?'筱風  /  ItzSeir':'底圖未完整載入  /  ItzSeir');
 }
 
 async function render(){
@@ -23519,7 +23497,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const imageSection=$s('shareImageSection'), videoSection=$s('shareVideoSection');
   let selectedStormId='all';
   const getStorms=()=>{
-    try{return Array.isArray(allTyphoons) ? allTyphoons.filter(t=>t && Array.isArray(t.points) && t.points.length) : []}
+    try{return Array.isArray(allTyphoons) ? allTyphoons.map((g,i)=>g&&({...g,id:String(g.id||g.typhoonId||g.name||('typhoon-'+i))})).filter(t=>t && Array.isArray(t.points) && t.points.length) : []}
     catch(_){return []}
   };
   function displayName(raw){
@@ -23550,7 +23528,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       label.append(input,mark,name);
       label.classList.toggle('is-active',input.checked);
       input.addEventListener('change',()=>{
-        selectedStormId=entry.id;
+        selectedStormId=entry.id;refreshSections();
         choices.querySelectorAll('.shareStormItem').forEach(row=>{
           row.classList.toggle('is-active',row.querySelector('input')?.checked===true);
         });
@@ -23562,6 +23540,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function refreshSections(){
     const isVideo=selectedType()==='video';
     imageSection.hidden=isVideo;videoSection.hidden=!isVideo;
+    $s('detailToggle').hidden=selectedStormId==='all';
+    if(selectedStormId==='all')$s('stormDetail').checked=false;
     confirmBtn.textContent=isVideo?'開始生成影片':'下載 PNG';
     modal.querySelectorAll('.shareOption').forEach(label=>{
       label.classList.toggle('is-active',label.querySelector('input')?.checked===true);
@@ -23604,7 +23584,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       await new Promise(resolve=>setTimeout(resolve,900));
       frames=[...document.querySelectorAll('#trackCardGrid > .trackMapFrame')];
     }
-    const frame=frames[index];
+    const frame=frames.find(f=>f.dataset.stormId===id)||(frames.some(f=>f.dataset.stormId)?null:frames[index]);
     if(!frame)throw new Error('指定颱風的路徑圖片尚未生成，請重新整理後再試。');
     if(frame.dataset.realImage!=='1' && typeof window.makeRealImage==='function'){
       await window.makeRealImage(frame);
@@ -23639,7 +23619,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       return;
     }
     close();
-    try{await exportPngForStorm(id)}
+    try{
+      if(id!=='all'&&$s('stormDetail').checked){
+        const g=getStorms().find(t=>String(t.id)===id);
+        if(!g)throw Error('最新資料中沒有這個颱風。');
+        await window.seirStormReport('openShareModalBtn','預報詳情',g);
+      }else await exportPngForStorm(id)
+    }
     catch(err){console.error('[Share PNG]',err);alert(err?.message||'圖片輸出失敗');}
   });
   refreshSections();
@@ -23715,7 +23701,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}
   }
   function txt(ctx,s,x,y,size=19,color=PAL.ink,weight=600,maxWidth){
-    ctx.font=`${weight} ${size}px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", "Microsoft JhengHei", "Segoe UI", sans-serif`;
+    ctx.font=`${Math.round(weight/100)*100} ${size}px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", "Microsoft JhengHei", "Segoe UI", sans-serif`;
     ctx.fillStyle=color;ctx.textBaseline='alphabetic';
     if(maxWidth)ctx.fillText(String(s??''),x,y,maxWidth);else ctx.fillText(String(s??''),x,y);
   }
@@ -23814,93 +23800,177 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function pill(ctx,x,y,w,text,fill,stroke,color){
     rr(ctx,x,y,w,28,999,fill,stroke);txt(ctx,text,x+16,y+19,14,color,850,Math.max(20,w-30));
   }
-  function stage(ctx,region,titleText,countText,legend,items){
-    const grd=ctx.createLinearGradient(0,0,0,H);grd.addColorStop(0,'#f9fcfd');grd.addColorStop(.52,'#eef6f7');grd.addColorStop(1,'#edf3f8');ctx.fillStyle=grd;ctx.fillRect(0,0,W,H);
-    ctx.fillStyle='rgba(34,197,94,.05)';ctx.beginPath();ctx.arc(1410,120,170,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='rgba(14,165,233,.05)';ctx.beginPath();ctx.arc(128,72,120,0,Math.PI*2);ctx.fill();
-    rr(ctx,34,28,1532,130,28,'#ffffff','#dfe9ee');
-    rr(ctx,34,172,1110,804,28,'#fff','#dde9ee');
-    rr(ctx,1160,172,406,804,28,'#fff','#dde9ee');
-    rr(ctx,56,46,9,88,5,'#199989');
-    txt(ctx,`天氣警報 · ${region}`,82,82,40,PAL.ink,900);
-    txt(ctx,titleText,83,116,17,'#647986',650,900);
-    pill(ctx,82,124,128,countText,'#eef7fb','#d7e9f0','#25556a');
-    // Do not merge dates from different warning bulletins into a single ambiguous interval.
-    txt(ctx,'發布時間',1190,60,16,'#647986',800);
-    if(items?.length){
-      items.slice(0,2).forEach((item,i)=>{
-        const y=94+i*43;
-        ctx.font='800 14px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';
-        txt(ctx,ellipsis(ctx,item.title||'警報',120),1190,y,14,'#31576b',850);
-        txt(ctx,fmtDisplayTime(item.issued,region==='台灣'?'tw':'my'),1320,y,17,'#173a50',850,218);
-      });
-    }else txt(ctx,'—',1190,108,20,'#647986',700);
-    txt(ctx,'受影響地區',60,212,24,PAL.ink,900);
-    let lx=67;
-    legend.forEach(([name,color])=>{
-      rr(ctx,lx,228,18,18,5,color,'#7f969f');txt(ctx,name,lx+28,243,15,'#526a78',760);
-      lx+=Math.max(148,ctx.measureText(name).width+74);
-    });
-    txt(ctx,'警報摘要',1184,212,25,PAL.ink,900);
-    ctx.strokeStyle='#e2eaed';ctx.beginPath();ctx.moveTo(1184,236);ctx.lineTo(1542,236);ctx.stroke();
-    rr(ctx,34,986,1532,40,14,'#eaf1f4');
-    txt(ctx,'來源：氣象局',58,1012,15,'#516a76',650);
+  const print=window.SeirPrint;
+  function layoutHeight(h){return Math.min(1.6,14500/h,Math.sqrt(13200000/(W*h)))}
+  function latestIssue(items,region){
+    const all=items.map(m=>fmtDisplayTime(m.issued,region)).filter(s=>/^\d{4}\//.test(s)).sort();
+    return all.at(-1)||'—';
   }
-  function cards(ctx,items,emptyMsg,region='my'){
-    const total=Math.min(6,items.length);let y=256;
-    if(!total){rr(ctx,1180,y,366,128,18,'#f5fafb','#e3ecef');txt(ctx,emptyMsg,1202,y+62,17,'#6c8390',760,322);return}
-    // Two warnings: give each bulletin a readable, independent time block.
-    const h=total<=2?290:total===3?212:total===4?160:total===5?135:114;
-    for(let i=0;i<total;i++){
-      const d=items[i],c=d.color||'#199989';
-      rr(ctx,1180,y,366,h-12,18,'#f9fbfc','#e1eaee');
-      rr(ctx,1196,y+14,48,28,999,c,'transparent');txt(ctx,String(i+1).padStart(2,'0'),1209,y+34,14,'#ffffff',900);
-      ctx.font='900 18px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';
-      txt(ctx,ellipsis(ctx,d.title||'警報',270),1255,y+36,18,'#19384b',900);
-      ctx.strokeStyle='#e2ebef';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(1200,y+52);ctx.lineTo(1526,y+52);ctx.stroke();
-      const issued=fmtDisplayTime(d.issued,region),from=fmtDisplayTime(d.validFrom,region),to=fmtDisplayTime(d.validTo,region);
-      if(h>=190){
-        txt(ctx,'發布時間',1200,y+83,14,'#6c8390',750);
-        txt(ctx,issued,1200,y+109,20,'#173a50',900);
-        txt(ctx,'生效時間',1200,y+146,14,'#6c8390',750);
-        txt(ctx,from,1200,y+175,19,'#173a50',850);
-        txt(ctx,'至',1200,y+197,13,'#78909c',750);
-        txt(ctx,to,1229,y+202,19,'#173a50',850);
-        if(d.sub && h>=270){
-          ctx.font='600 12px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';
-          txt(ctx,ellipsis(ctx,d.sub,316),1200,y+243,12,'#7a919d',600);
-        }
-      }else{
-        txt(ctx,'發布',1200,y+76,13,'#6c8390',750);
-        txt(ctx,issued,1250,y+76,15,'#173a50',800,275);
-        txt(ctx,'生效',1200,y+100,13,'#6c8390',750);
-        if(h>=135){
-          txt(ctx,from,1250,y+100,14,'#173a50',780,275);
-          txt(ctx,to,1250,y+121,14,'#173a50',780,275);
-        }else{
-          const sameDay=from.slice(0,10)===to.slice(0,10);
-          const condensed=sameDay?`${from} → ${to.slice(11)}`:`${from} → ${to}`;
-          ctx.font='760 14px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';
-          txt(ctx,ellipsis(ctx,condensed,275),1250,y+100,14,'#173a50',780,275);
+  function warningTitle(ctx,region,items,filter,info){
+    const tai=region==='tw';
+    print.header(ctx,W,156,tai?'中央氣象署   /   天氣警特報':'氣象局   /   '+filter,
+      tai?'台灣天氣警報':'馬來西亞天氣警報',info,
+      [['所選警報',items.length+' 項','#ffd492'],['最新發布',latestIssue(items,region)]],.58,'#a2c8ff');
+  }
+  function legendRow(ctx,data,x,bottom,span){
+    const width=span/data.length;
+    data.forEach(([key,col],i)=>{
+      print.rect(ctx,x+i*width,bottom-15,17,17,5,col,'#18244925',1);
+      print.text(ctx,key,x+26+i*width,bottom,17,print.sub,700,width-30,'left',14)
+    })
+  }
+  function alertTile(c,item,x,y,width,height,region,i){
+    const {rect,text,wrap,sub,ink,blue,rule,line}=print;
+    rect(c,x,y,width,height,16,'#fff',line);
+    rect(c,x+19,y+19,7,24,3,item.color||blue,'#0000000f',.8);
+    text(c,item.title,x+37,y+40,22,ink,800,width-104,'left',17);
+    text(c,String(i+1).padStart(2,'0'),x+width-21,y+40,18,'#7181a2',700,45,'right');
+    const summary=wrap(c,item.sub||'詳見氣象公告',width-44,17,550,height>195?3:2);
+    summary.forEach((s,j)=>text(c,s,x+22,y+70+j*23,17,sub,550,width-44));
+    const base=y+height-70;
+    rule(c,x+21,base,width-42,line,1);
+    let start=fmtDisplayTime(item.validFrom,region),end=fmtDisplayTime(item.validTo,region);
+    if(start!=='—'&&end!=='—'&&start.slice(0,10)===end.slice(0,10))end=end.slice(11);
+    const period=start==='—'&&end==='—'?'—':start+'  →  '+end;
+    [['發布',fmtDisplayTime(item.issued,region)],['生效',period]].forEach(([k,v],j)=>{
+      text(c,k,x+21,base+27+j*26,16,sub,650);
+      text(c,v,x+width-21,base+27+j*26,17,j?ink:blue,700,width-93,'right',14);
+    });
+  }
+  function blank(c,x,y,w,h,msg){
+    print.rect(c,x,y,w,h,15,'#fff',print.line);
+    print.text(c,msg,x+w/2,y+h/2+7,20,print.sub,650,w-28,'center',16);
+  }
+  function myAreaLine(w,logic,dist,marineGeo){
+    try{
+      if(logic.kind(w)==='sea'&&marineGeo?.features&&window.__malaysiaMarineLogic){
+        const marine=window.__malaysiaMarineLogic.getMarineCoverage([w],marineGeo.features);
+        const names=marineGeo.features.filter(f=>marine.has(f.properties.zone_id)).map(f=>f.properties.display_name||f.properties.name_en);
+        if(names.length)return [...new Set(names)].join('、')
+      }
+      const loc=logic.areaClauses?.(w);
+      if(Array.isArray(loc)&&loc.length&&typeof loc[0]==='string')return loc.join('、');
+      if(logic.parseCoverage&&dist?.features){
+        const matched=logic.parseCoverage(w,dist.features);
+        const names=dist.features.filter(f=>matched.fullStates.has(logic.geoState(f))||matched.districts.has(logic.geoState(f)+'|'+logic.geoDistrict(f))).map(f=>f.properties.state_zh||f.properties.state_name);
+        if(names.length)return [...new Set(names)].join('、');
+      }
+    }catch{}
+    return w.heading_en||w.heading_bm||w.warning_issue?.title_en||'詳見氣象局公告';
+  }
+  function drawMyStart(ctx,items,filter,hasMarine){
+    const columns=Math.min(3,Math.max(1,items.length));
+    const needed=items.length?Math.ceil(items.length/columns)*218:105;
+    const H=867+needed+74;
+    print.base(ctx,W,H,layoutHeight(H));
+    warningTitle(ctx,'my',items,filter,hasMarine?'陸地與海域警報分布　·　時間採用 UTC+8':'警報區域分布　·　時間採用 UTC+8');
+    print.section(ctx,36,205,'警報分布');
+    const legend=[['豪雨／海上雷雨','#2bb6df'],['黃色／第一類','#f5e064'],['橙色／第二類','#ffab51'],['紅色／第三類','#e65a55']];
+    legendRow(ctx,legend,820,205,760);
+    print.section(ctx,36,842,'警報明細','發布及生效時間以氣象局公告為準',1563);
+    if(items.length){
+      items.forEach((item,i)=>{
+        const n=Math.min(columns,items.length-Math.floor(i/columns)*columns),width=(1528-(n-1)*16)/n;
+        alertTile(ctx,item,36+i%columns*(width+16),866+Math.floor(i/columns)*218,width,203,'my',i)
+      })
+    }else blank(ctx,36,866,1528,91,'目前沒有符合所選分類的警報');
+    print.foot(ctx,W,H,'資料來源  馬來西亞氣象局   ·   MET Malaysia', hasMarine?'海域分區僅供示意  /  ItzSeir':'筱風  /  ItzSeir')
+  }
+  function drawTwStart(ctx,items){
+    const extraRows=Math.ceil(Math.max(0,items.length-4)/3),H=1100+extraRows*216;
+    print.base(ctx,W,H,layoutHeight(H));
+    warningTitle(ctx,'tw',items,'','本島與離島分區顯示　·　時間採用 UTC+8');
+    print.section(ctx,36,206,'警報分布');
+    legendRow(ctx,[['紅色','#e60012'],['橙色','#ff7f00'],['黃色','#fff100'],['綠色','#00df34']],522,205,443);
+    print.section(ctx,1004,206,'警報明細','依目前篩選結果',1564);
+    if(!items.length)blank(ctx,1004,230,560,151,'目前沒有符合篩選條件的警報');
+    const count=Math.min(4,items.length);
+    const h=Math.min(234,(784-(count-1)*12)/Math.max(count,1));
+    items.forEach((item,i)=>{
+      if(i<4)alertTile(ctx,item,1004,230+i*(h+12),560,h,'tw',i);
+      else{
+        const row=Math.floor((i-4)/3),n=Math.min(3,items.length-4-row*3),w=(1528-(n-1)*16)/n;
+        alertTile(ctx,item,36+(i-4)%3*(w+16),1032+row*216,w,201,'tw',i)
+      }
+    });
+    if(count<4){
+      const y=230+count*(h+12)+(count?7:177);
+      print.rect(ctx,1004,y,560,112,16,'#e4eafb');
+      print.text(ctx,'閱讀說明',1028,y+35,19,print.ink,800);
+      print.text(ctx,'離島採不同縮放比例。區域名稱過長時會節錄顯示。',1028,y+66,17,print.sub,600,516);
+      print.text(ctx,'詳細範圍、時效與防災指引請查閱原始公告。',1028,y+91,17,print.sub,600,516);
+    }
+    print.foot(ctx,W,H,'資料來源  交通部中央氣象署   ·   CAP 警特報');
+  }
+  // Pick wide, central scanlines inside each polygon. Skip small or crowded labels.
+  function mapLabels(c,features,project,r){
+    const labels=[];
+    c.save();print.font(c,16,700);c.textAlign='center';c.textBaseline='middle';
+    c.lineWidth=4;c.lineJoin='round';c.strokeStyle='#ffffffec';c.fillStyle='#253e5b';
+    for(const f of features){
+      const name=f.properties?.COUNTYNAME||f.properties?.name_zh;
+      if(!name)continue;
+      const w=c.measureText(name).width+7;
+      const polys=f.geometry?.type==='Polygon'?[f.geometry.coordinates]:f.geometry?.type==='MultiPolygon'?f.geometry.coordinates:[];
+      let best=null;
+      for(const [ring] of polys){
+        if(!ring?.length)continue;
+        let lo=Infinity,hi=-Infinity;
+        const xy=ring.map(p=>{const q=project(...p);lo=Math.min(lo,q[1]);hi=Math.max(hi,q[1]);return q});
+        if(hi-lo<32||lo>r.y+r.h||hi<r.y)continue;
+        for(let k=2;k<=10;k++){
+          const y=lo+(hi-lo)*k/12;if(y<r.y+14||y>r.y+r.h-17)continue;
+          const hits=[];let prev=xy[xy.length-1];
+          for(const p of xy){
+            if((prev[1]>y)!==(p[1]>y))hits.push(prev[0]+(p[0]-prev[0])*(y-prev[1])/(p[1]-prev[1]));
+            prev=p;
+          }
+          hits.sort((a,b)=>a-b);
+          for(let i=1;i<hits.length;i+=2){
+            const span=hits[i]-hits[i-1],x=(hits[i]+hits[i-1])/2;
+            if(span<w*.95||x<r.x+w/2||x>r.x+r.w-w/2)continue;
+            const rank=span*(1-Math.abs(k-6)/12);
+            if(!best||best.rank<rank)best={rank,x,y,w,name};
+          }
         }
       }
-      y+=h;
+      if(best)labels.push(best);
     }
-    if(items.length>total)txt(ctx,`另有 ${items.length-total} 項警報未列出`,1188,953,15,'#5c7584',700);
+    const drawn=[];
+    for(const l of labels.sort((a,b)=>b.rank-a.rank)){
+      if(drawn.some(d=>Math.abs(d.y-l.y)<23&&Math.abs(d.x-l.x)<(d.w+l.w)/2+5))continue;
+      c.strokeText(l.name,l.x,l.y);c.fillText(l.name,l.x,l.y);drawn.push(l);
+    }
+    c.restore()
   }
-  function norm(v){return String(v??'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')}
-  function mColor(level){return ({none:'#f0f5e9',blue:'#38bdf8',yellow:'#fff35a',orange:'#ffa733',red:'#e53935'})[level||'none']||'#f0f5e9'}
-  /* v24: New single-map editorial PNG layout for ALL Malaysian warning categories.
-     The source warning timestamps are shown, never the image creation time. */
+  function hongKong(c,items){
+    const {base,header,foot,rule,text,dot,rect,section,ink,sub,line}=print;
+    const cols=items.length>1?2:1,rows=Math.ceil(items.length/cols);
+    const H=items.length?320+rows*218:500;
+    base(c,W,H,layoutHeight(H));
+    header(c,W,165,'香港天文台   /   HKO','香港天氣警告','警告信號與最新時效　·　香港時間 UTC+8',
+      [['現有警告',items.length+' 項','#ffd492'],['最近更新',latestIssue(items.map(w=>({issued:w.updateTime||w.issueTime})),'hk')]],.58,'#c5b0ff');
+    section(c,36,218,'警告信號','未提供的時間以「—」表示',1564);
+    if(!items.length)blank(c,36,248,1528,162,'目前沒有天氣警告');
+    items.forEach((item,i)=>{
+      const w=i%cols===0&&i===items.length-1?1528:(1528-18*(cols-1))/cols;
+      const x=36+i%cols*(w+18), y=245+Math.floor(i/cols)*218;
+      rect(c,x,y,w,198,17,'#fff',line);
+      dot(c,x+30,y+36,7,'#7663c9');
+      text(c,item.name,x+50,y+45,25,ink,800,w-200,'left',18);
+      text(c,item.code||String(i+1).padStart(2,'0'),x+w-24,y+44,18,sub,750,132,'right');
+      text(c,item.action||item.description||'詳見香港天文台公告',x+24,y+81,18,sub,550,w-48);
+      rule(c,x+24,y+100,w-48);
+      [['發布',item.issueTime],['更新',item.updateTime],['生效至',item.expireTime]].forEach(([k,v],j)=>{
+        const xx=x+24+j*(w-36)/3;
+        text(c,k,xx,y+133,16,sub,600);
+        text(c,fmtDisplayTime(v,'hk'),xx,y+169,20,j===1?print.blue:ink,700,(w-60)/3-6,'left',16)
+      });
+    });foot(c,W,H,'資料來源  香港天文台   ·   Hong Kong Observatory');
+  }
   function malaysiaDesignColor(level,isMarine=false){
     if(isMarine)return ({thunderstorm:'#2bb6df',first:'#f5e064',second:'#ffab51',third:'#e65a55'})[level]||'#2bb6df';
     return ({none:'#eaf1e9',blue:'#5ab9d7',yellow:'#f5e064',orange:'#ffab51',red:'#e65a55'})[level]||'#eaf1e9';
-  }
-  function malaysiaDesignBackdrop(ctx){
-    ctx.fillStyle='#f3f7f7';ctx.fillRect(0,0,W,H);
-    rr(ctx,38,27,1524,128,22,'#ffffff','#dce8e9');
-    rr(ctx,62,51,5,74,2,'#1e9c97');
-    rr(ctx,68,133,1470,1,0,'#f0f4f4');
   }
   function malaysiaDesignGrid(ctx,project){
     ctx.save();ctx.strokeStyle='rgba(40,105,123,.105)';ctx.lineWidth=1;
@@ -23913,33 +23983,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
     }
     ctx.restore();
-  }
-  function malaysiaDesignLegend(ctx,items,startX,y){
-    let x=startX;
-    items.forEach(([label,color])=>{
-      rr(ctx,x,y-13,15,15,4,color,'rgba(19,61,77,.2)');
-      txt(ctx,label,x+23,y,15,'#4b6672',780);
-      ctx.font='780 15px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';
-      x+=Math.max(122,ctx.measureText(label).width+46);
-    });
-  }
-  function malaysiaDesignCard(ctx,item,i,x,y,w,h){
-    ctx.save();ctx.shadowColor='rgba(19,61,78,.05)';ctx.shadowBlur=18;ctx.shadowOffsetY=4;
-    rr(ctx,x,y,w,h,18,'#ffffff');ctx.restore();
-    rr(ctx,x,y,w,h,18,null,'#dae5e7');
-    rr(ctx,x+17,y+20,5,43,2,item.color||'#4aa7c6');
-    ctx.font='900 22px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC", sans-serif';
-    txt(ctx,ellipsis(ctx,item.title||'氣象警報',w-155),x+37,y+48,22,'#183b50',900);
-    txt(ctx,String(i+1).padStart(2,'0'),x+w-60,y+46,21,'#92a8ae',900);
-    ctx.strokeStyle='#ebf0ef';ctx.lineWidth=1;
-    ctx.beginPath();ctx.moveTo(x+21,y+70);ctx.lineTo(x+w-21,y+70);ctx.stroke();
-    txt(ctx,'發佈',x+24,y+99,14,'#718994',740);
-    txt(ctx,fmtDisplayTime(item.issued,'my'),x+82,y+99,16,'#1e4557',820);
-    txt(ctx,'有效',x+24,y+128,14,'#718994',740);
-    const from=fmtDisplayTime(item.validFrom,'my'),to=fmtDisplayTime(item.validTo,'my');
-    const str=(from==='—'&&to==='—')?'—':(from===to?from:`${from} － ${to}`);
-    ctx.font='740 14px "Noto Sans","Noto Sans TC","Site Noto","Site Noto TC",sans-serif';
-    txt(ctx,ellipsis(ctx,str,w-104),x+82,y+128,14,'#1e4557',740);
   }
   function geoFeatureBox(f){
     let a=Infinity,b=Infinity,c=-Infinity,d=-Infinity;
@@ -23995,30 +24038,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           filteredWarnings.filter(w=>logic.kind(w)==='sea'),marineGeo.features);
       }
     }
-    malaysiaDesignBackdrop(ctx);
-    txt(ctx,'馬來西亞天氣警報',86,85,37,'#123b4e',900);
-    txt(ctx,`氣象局資料  /  ${typeLabel}`,88,115,15,'#6c8b94',700);
-    const n=String(filteredWarnings.length).padStart(2,'0');
-    rr(ctx,1336,54,190,70,16,'#edf7f7','#d7eaea');
-    txt(ctx,n,1361,100,41,'#146a72',900);
-    txt(ctx,'項有效警報',1438,94,15,'#426c73',800);
-
-    // A single unobstructed national map. Map aspect is calculated from geo coordinates,
-    // not from two artificially separated West/East panels.
-    const px=40,py=169,pw=1520,ph=656;
-    ctx.save();ctx.shadowColor='rgba(13,54,76,.09)';ctx.shadowBlur=22;ctx.shadowOffsetY=6;
-    rr(ctx,px,py,pw,ph,24,'#fff');ctx.restore();
-    rr(ctx,px,py,pw,ph,24,null,'#dce8e9');
-    txt(ctx,'警報分布',70,222,26,'#17394d',900);
-    txt(ctx,'全馬來西亞 · 陸地與海域',210,221,16,'#698491',650);
-    const legend=typeValue==='sea' ? [
-      ['海上雷雨','#2bb6df'],['第一類','#f5e064'],['第二類','#ffab51'],['第三類','#e65a55']
-    ] : [
-      ['豪雨／海上雷雨','#2bb6df'],['黃色／第一類','#f5e064'],['橙色／第二類','#ffab51'],['紅色／第三類','#e65a55']
-    ];
-    malaysiaDesignLegend(ctx,legend,824,222);
-    ctx.strokeStyle='#e6eeee';ctx.beginPath();ctx.moveTo(64,242);ctx.lineTo(1535,242);ctx.stroke();
-    const mapX=55,mapY=244,mapW=1490,mapH=565;
+    warningCards.forEach((card,i)=>{
+      const w=filteredWarnings[i],lev=logic.level?.(w),kind=logic.kind(w);
+      const grade=kind==='sea'?({yellow:'第一類',orange:'第二類',red:'第三類'})[lev]:
+        kind==='continuous'?({yellow:'黃色',orange:'橙色',red:'紅色'})[lev]:'';
+      if(grade)card.title+='  ·  '+grade;
+      card.color=malaysiaDesignColor(lev);card.sub=myAreaLine(w,logic,dist,marineGeo);
+    });
+    drawMyStart(ctx,warningCards,typeLabel,hasMarine);
+    const mapX=36,mapY=227,mapW=1528,mapH=567;
     ctx.save();ctx.beginPath();ctx.roundRect(mapX,mapY,mapW,mapH,15);ctx.clip();
     const seaGradient=ctx.createLinearGradient(0,mapY,0,mapY+mapH);
     seaGradient.addColorStop(0,'#e8f5f8');seaGradient.addColorStop(1,'#f0f7f6');
@@ -24080,6 +24108,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         ctx.restore();
       }
     }
+    mapLabels(ctx,state.features,project,mapRegion);
     // Quiet geographic labels for the surrounding context; never interpreted
     // as alert areas and positioned away from Malaysia's warning markers.
     if(regionalLand?.features?.length){
@@ -24105,20 +24134,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         txt(ctx,lon+'°E',x-17,mapY+mapH-10,12,'#72919b',650);
     }
 
-    // Replace vertical sidebar with aligned horizontal advisory modules.
-    const nCards=Math.min(4,warningCards.length);
-    const cardX=40,cardY=846,cardGap=14;
-    const cardW=Math.min(750,(1520-(Math.max(nCards,1)-1)*cardGap)/Math.max(nCards,1));
-    if(nCards===0){
-      rr(ctx,40,846,1520,152,17,'#ffffff','#dce8e9');
-      txt(ctx,'目前沒有符合所選分類的警報',70,930,24,'#68818e',720);
-    }else{
-      for(let i=0;i<nCards;i++)malaysiaDesignCard(ctx,warningCards[i],i,cardX+i*(cardW+cardGap),cardY,cardW,153);
-    }
-    ctx.strokeStyle='#dce6e8';ctx.beginPath();ctx.moveTo(40,1021);ctx.lineTo(1560,1021);ctx.stroke();
-    txt(ctx,'來源：氣象局',45,1042,15,'#67818b',690);
-    if(warningCards.length>nCards)
-      txt(ctx,`另有 ${warningCards.length-nCards} 項警報未列出`,1252,1042,14,'#67818b',700);
   }
   function twColor(alert){
     if(!alert)return null;
@@ -24134,19 +24149,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     const alerts=Array.isArray(window.__twCapAlerts)?window.__twCapAlerts:[];
     const items=alerts.map(a=>({
       title:a.headline||a.event||a.datasetName||a.kind||'氣象警報',
-      sub:(a.areaNames||[]).join('、')||a.area||a.description||'',color:twColor(a),
+      sub:(Array.isArray(a.areaNames)?a.areaNames.join('、'):a.areaNames)||a.area||a.description||'',color:twColor(a),
       ...bulletinTimes(a,'tw')
     }));
-    stage(ctx,'台灣','台灣天氣警報',`${items.length} 項警報`,[
-      ['紅色警報','#e60012'],['橙色警報','#ff7f00'],['黃色警報','#fff100'],['綠色警報','#00e833']
-    ],items);
+    drawTwStart(ctx,items);
     const views=[
-      {x:56,y:262,w:782,h:680,bounds:[119.72,21.72,122.30,25.35],name:'台灣本島 · 澎湖'},
-      {x:854,y:262,w:268,h:262,bounds:[117.98,24.15,118.68,24.63],name:'金門'},
-      {x:854,y:540,w:268,h:402,bounds:[119.70,25.84,120.60,26.60],name:'馬祖'}
+      {x:36,y:230,w:690,h:784,bounds:[119.4,21.72,122.30,25.40],name:'台灣本島 · 澎湖'},
+      {x:742,y:230,w:238,h:336,bounds:[117.98,24.15,118.68,24.63],name:'金門'},
+      {x:742,y:582,w:238,h:432,bounds:[119.70,25.84,120.60,26.60],name:'馬祖'}
     ];
     for(const v of views){
-      const finish=clipPanel(ctx,v.x,v.y,v.w,v.h,v.name),project=view(ctx,v,v.bounds);
+      const finish=clipPanel(ctx,v.x,v.y,v.w,v.h,v.name),project=view(ctx,{...v,y:v.y+40,h:v.h-43},v.bounds);
       county.features.forEach(f=>{
         const picked=twBest(f,'county');drawable(ctx,f,project,picked?twColor(picked):'#f0f5e9',picked?'#406476':'#506c78',picked?1.3:.85);
       });
@@ -24154,9 +24167,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         const picked=twBest(f,'town');if(picked)drawable(ctx,f,project,twColor(picked),'#4f6471',.45);
       });
       county.features.forEach(f=>drawable(ctx,f,project,null,'#2e4a59',1.4));
+      if(v.x===36)mapLabels(ctx,county.features,project,v);
       finish();
     }
-    cards(ctx,items,'目前沒有符合條件的 CAP 警報','tw');
+
   }
   async function saveCanvas(canvas,name){
     const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('瀏覽器無法產生 PNG')),'image/png'));
@@ -24167,25 +24181,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(button.disabled)return;
     const original=button.textContent;button.disabled=true;button.textContent='正在生成圖片…';
     try{
-      if(typeof window.L==='undefined')throw Error('地圖套件尚未載入，請重新整理後再試');
+      const status=$(region+'Status')?.textContent?.trim();
+      if(!status||status==='—'||/失敗|錯誤|讀取中|載入中|連線中/.test(status))throw Error('警報資料尚未就緒，請等候更新或重新整理');
       const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
       const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw Error('瀏覽器不支援 Canvas');
-      if(document.fonts?.ready)await Promise.race([document.fonts.ready,Promise.resolve()]);
-      if(region==='tw')await taiwan(ctx);else await malaysia(ctx);
+      await print.ready();
+      if(region==='tw')await taiwan(ctx);else if(region==='hk')hongKong(ctx,window.__seirHK||[]);else await malaysia(ctx);
       const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).replace(/\D/g,'-');
-      const suffix=region==='tw'?'台灣警報圖卡':'馬來西亞'+($('myTypeFilter')?.selectedOptions?.[0]?.textContent||'警報圖卡');
-      await saveCanvas(canvas,`${suffix}_${date}.png`);
+      const suffix=region==='hk'?'香港天氣警告':region==='tw'?'台灣警報圖卡':'馬來西亞'+($('myTypeFilter')?.selectedOptions?.[0]?.textContent||'警報圖卡');
+      await saveCanvas(canvas,`${suffix.replace(/[\\/:*?"<>|]/g,"_")}_${date}.png`);
     }catch(err){console.error('[Weather warning PNG export]',err);alert(`圖片生成失敗：${err?.message||err}\n請確認 GeoJSON、警報資料與網頁伺服器正常載入。`)}
     finally{button.disabled=false;button.textContent=original}
   }
   function install(){
-    for(const [id,region] of [['twWarningPngBtn','tw'],['myWarningPngBtn','my']]){
+    for(const [id,region] of [['twWarningPngBtn','tw'],['myWarningPngBtn','my'],['hkWarningPngBtn','hk']]){
       const btn=$(id);if(btn&&!btn.dataset.exportReady){btn.dataset.exportReady='1';btn.addEventListener('click',()=>doExport(region,btn))}
     }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
   // Non-destructive testing hook; does not run a download without a real button click.
-  window.__weatherWarningPngExport={renderMalaysia:malaysia,renderTaiwan:taiwan};
+  window.__weatherWarningPngExport={renderMalaysia:malaysia,renderTaiwan:taiwan,renderHongKong:hongKong};
 })();
 
 </script>
@@ -24885,5 +24900,197 @@ body.seir-weather .dataTitle nav{gap:9px}
  #tracker #trackerSource{margin-left:55px}
 }
 </style>
-</body>
+<style id="midnight">
+/* Midnight and daylight */
+:root{
+ color-scheme:light;--sp:#f6f7fe;--ss:#fff;--si:#1c2341;--sm:#525e7f;--sa:#4d50be;--sl:#d6ddf0;--st:#e5e9ff;
+ --o:#f57864;--accentLine:#98a2c3;--shadowInk:#24294c;--key:#191f40;
+ --paper2:#edf0fa;--contrast:#ffffff;--darkBlue:#252853;
+ --lift:0 12px 32px #363b7510;--shade:0 6px 24px #34386d0d;
+ --wide:min(1480px,91.4vw);--spark:#6a65d2;--section:#fff;
+}
+:root[data-mode=dark]{
+ color-scheme:dark;--sp:#0e1020;--ss:#191d33;--si:#f2f3ff;--sm:#bdc5de;--sa:#b4bbff;--sl:#333a58;--st:#2b3158;
+ --o:#ffa28f;--accentLine:#5f6c97;--shadowInk:#090c1c;--key:#13162d;
+ --paper2:#14182b;--contrast:#141931;--lift:0 15px 36px #05071342;--shade:0 6px 24px #090a161e;
+ --spark:#b4b5ff;--section:#1d223a
+}
+::selection{background:#dcd8ff;color:#151832}
+body{accent-color:var(--sa)}
+:focus-visible{outline:3px solid var(--sa);outline-offset:4px}
+body #sitebar,.mast{background:var(--sp);border-color:var(--sl);border-bottom-width:1px}
+body #sitebar .brand,.mast .brand{gap:12px!important;align-items:center;flex:none;letter-spacing:0}
+body #sitebar .brand .avatar,.mast .brand .avatar{display:block!important;flex:none;width:48px!important;height:48px!important;object-fit:cover;border-radius:15px!important;box-shadow:0 3px 9px #1c21551a;outline:1px solid #585fb51c;outline-offset:-1px}
+body #sitebar .brand .identity,.mast .brand .identity{display:flex;flex-direction:column;gap:5px;line-height:1.2;color:var(--si);font-size:18px;letter-spacing:0;font-weight:850}
+.identity strong{font-size:inherit;font-weight:850;white-space:nowrap}
+.identity i{opacity:.55;font-style:normal;font-weight:500;margin:0 .1em}
+.identity small{font-size:11px;letter-spacing:.1em;color:var(--sm);font-weight:650}
+body #sitebar nav a,.mast nav a{color:var(--sm);font-weight:600}
+body #sitebar nav a[aria-current],.mast nav a[aria-current],body #sitebar nav a:hover,.mast nav a:hover{color:var(--sa);font-weight:750}
+#sitebar nav a[aria-current]::after,.mast nav a[aria-current]::after{
+ content:"";display:block;position:absolute;inset:calc(50% + 1.1em) 0 auto;
+ height:4px;background:#f86a3d;border-radius:50% 14% 35% 29%;transform:rotate(-3deg);pointer-events:none
+}
+[data-mode=dark] #sitebar nav a[aria-current]::after,[data-mode=dark] .mast nav a[aria-current]::after{background:var(--o)}
+#sitebar button#siteTheme,.mast #theme{width:40px;height:40px;background:var(--ss);border:1px solid var(--sl);color:var(--sa);box-shadow:var(--shade)}
+body #sitebar .site-inner,.mast .bar{height:82px}
+#sitebar .actions,.mastBtns{margin-left:28px}
+body .sitefoot{border-color:var(--sl);font-size:14px}
+.simple .solid,.simple .siteBtn.primary{background:var(--si);color:var(--sp);border-color:var(--si)}
+.simple .borderBtn{border:1.5px solid var(--accentLine);color:var(--si);background:var(--ss)}
+.simple .siteBtn:enabled:hover,.simple a.siteBtn:hover{transform:translateY(-2px);box-shadow:0 4px var(--sa)}
+.simple dialog{box-shadow:0 20px 80px #090b2260;border:1px solid var(--sl)}
+.siteBtn,.simple .round{touch-action:manipulation}
+#siteAnnouncement .announcementBar,.announcementBar{color:var(--si);background:var(--st)}
+@media(min-width:1051px){
+ body[class]>main.page,body #sitebar .site-inner,body .sitefoot,.wrap{width:var(--wide)!important;max-width:none!important}
+}
+@media(min-width:1320px){
+ body #sitebar .site-inner,.mast .bar{height:88px}
+ body #sitebar nav,.mast nav{gap:clamp(34px,3.3vw,54px);font-size:16px}
+ body[class]>main.page:not(.home .page){padding-top:34px!important}
+}
+@media(max-width:800px){
+ body #sitebar .site-inner,.mast .bar{height:69px}
+ body #sitebar .brand .avatar,.mast .brand .avatar{width:41px!important;height:41px!important;border-radius:13px!important}
+ body #sitebar .brand .identity,.mast .brand .identity{font-size:16px;gap:3px}
+ #sitebar .actions,.mastBtns{margin-left:auto}
+ .identity small{font-size:10px}
+ #sitebar nav,.mast nav{border-color:var(--sl);box-shadow:var(--lift);padding:9px}
+ #sitebar nav a,.mast nav a{padding:13px 52px 13px 17px}
+ #sitebar nav a[aria-current]::after,.mast nav a[aria-current]::after{
+  inset:calc(50% + .9em) auto auto 17px;width:4em;height:3px
+ }
+ #sitebar nav a[aria-current]:is([href="index.html"],[href="cover.html"])::after,
+ .mast nav a[aria-current]:is([href="index.html"],[href="cover.html"])::after{width:2em}
+}
+@media(max-width:365px){
+ body #sitebar .brand,.mast .brand{gap:8px!important}
+ body #sitebar .brand .identity,.mast .brand .identity{font-size:15px}
+ #sitebar .actions,.mastBtns{gap:2px}
+}
+body main #siteAnnouncement[hidden],body main #siteAnnouncement:empty{display:none!important}
+body main #siteAnnouncement:not(:empty):not([hidden]){display:block!important;position:relative!important;width:100%!important;max-width:none!important;margin:0 0 24px!important;padding:0!important;border:none!important;background:none!important;box-shadow:none!important}
+body[class]>main.page:has(#siteAnnouncement:not([hidden])),body>main.wrap:has(#siteAnnouncement:not([hidden])){padding-top:24px!important}
+body.home>main.page #siteAnnouncement:not(:empty):not([hidden]){margin:0 0 4px!important}
+@media(max-width:800px){
+ body[class]>main.page:has(#siteAnnouncement:not([hidden])),body>main.wrap:has(#siteAnnouncement:not([hidden])){padding-top:15px!important}
+ body main #siteAnnouncement:not(:empty):not([hidden]){margin-bottom:16px!important}
+}
+/* Keep the same header dimensions on the player and information pages. */
+body #sitebar .brand .identity,.mast .brand .identity{margin:0}
+body #sitebar .site-inner,.mast .bar{column-gap:12px}
+body #sitebar nav,.mast nav{line-height:1.5;font-size:15px}
+@media(min-width:1320px){body #sitebar nav,.mast nav{font-size:16px}}
+@media(max-width:800px){
+ body #sitebar nav,.mast nav{right:16px;top:96%}
+ body #sitebar .actions,.mastBtns{gap:6px}
+}
+@media(max-width:365px){
+ .mast .wrap,main.wrap{width:calc(100% - 32px)}
+ body #sitebar .actions,.mastBtns{gap:2px}
+}
+body.seir-weather .weatherHero.dataTitle,#tracker .eqTitle{
+ background:linear-gradient(110deg,#d7e6ff,#e9e5ff 60%,#dfe6ff)!important;
+ border:1px solid #c5d2f2!important;box-shadow:var(--shade)!important;border-radius:21px!important;
+}
+#tracker .eqTitle{background:linear-gradient(110deg,#ffe0da,#ffede9 50%,#fae4ef)!important;border-color:#f3cfcf!important}
+[data-mode=dark] body.seir-weather .weatherHero.dataTitle{background:linear-gradient(110deg,#202954,#2b2b52 66%,#28294b)!important;border-color:#434d80!important}
+[data-mode=dark] #tracker .eqTitle{background:linear-gradient(110deg,#40283e,#33263c 57%,#2c2a43)!important;border-color:#64405a!important}
+body.seir-weather .weatherHero.dataTitle:after,#tracker .eqTitle:after{
+ inset:-100px 20% -100px 15%;background:repeating-radial-gradient(ellipse at center,#6364ac3b 0 1px,transparent 2px 12px);transform:rotate(-14deg);
+ mask-image:linear-gradient(100deg,transparent 12%,#000 60%,transparent 90%);
+}
+body.seir-weather .weatherHero.dataTitle>h1,#tracker .eqTitle>div>h1{color:var(--si)!important}
+#tracker #trackerSource{color:var(--sm)!important}
+#tracker .eqTitle .countrySwitch,body.seir-weather .dataTitle nav a{
+ color:var(--si);box-shadow:0 2px 5px #19193608;border:1px solid var(--sl);border-radius:12px;background:var(--ss)
+}
+#tracker .eqTitle .countryTab.active,#tracker #refreshBtn{color:var(--contrast);background:var(--sa)}
+#tracker .eqTools #exportPngBtn,.seir-weather #warnings .warningExportPngBtn,#tracker #openShareModalBtn,#shareExportConfirmBtn,body #cwa24Save{
+ background:var(--sa)!important;border:1px solid transparent!important;color:var(--contrast)!important;font-weight:750!important;box-shadow:none!important;
+}
+#tracker #exportPngBtn:hover,.seir-weather .warningExportPngBtn:hover,#shareExportConfirmBtn:hover,#tracker #openShareModalBtn:hover{filter:brightness(1.09)}
+[data-mode=dark] .dataTitle h1>svg path[stroke="#171b39"],[data-mode=dark] .eqTitle h1>svg path[stroke="#171b39"]{stroke:#dde2ff}
+body.seir-earthquake #tracker .mapShell,body.seir-earthquake #tracker .panelBox{border-color:var(--sl);box-shadow:var(--shade)}
+body.seir-earthquake #tracker .countyItem{background:var(--paper2);border-color:var(--sl)}
+#tracker .countyItem :is(.countyName,.countyInt),#tracker .mapHeader strong{color:var(--si)}
+#tracker .countyItem .countyInt{font-variant-numeric:tabular-nums}
+#tracker .item.active{box-shadow:inset 3px 0 var(--sa)}
+#tracker .infoCard .val,#tracker .lab{font-variant-numeric:tabular-nums}
+#tracker .infoCard{border-radius:14px}
+#tracker .mapHeader,#tracker .pbHead{gap:10px}
+#tracker #dataIssue:not(:empty){color:var(--si);border:1px solid var(--o);background:var(--paper2)}
+#tracker #eqSelect{background:var(--ss);color:var(--si)}
+#tracker .reportPanel select option{color:var(--si);background:var(--ss)}
+body.seir-weather #warnings .warningPanel,body.seir-weather main.page #tracker,body.seir-weather main.page #tracker .trackerHead,
+body.seir-weather #cwa24WarningPoster,body #tracker .trackGalleryShell,body.seir-weather #warnings .sharedMapFrame{
+ background:var(--ss)!important;color:var(--si)!important;border-color:var(--sl)!important;box-shadow:var(--shade)!important
+}
+.seir-weather #warnings .warningTop :is(h3,p),.seir-weather #warnings .warningInfoBelowHead h4,
+.seir-weather #tracker :is(#pageTitle,.sectionTitle,.sectionDesc,.trackFigureTitle strong,.trackGalleryTitle,.trackGalleryHead strong,.trackGalleryHead h3),#cwa24WarningPoster .cwa24Top h2{color:var(--si)!important}
+.seir-weather #warnings .warningTop p,#cwa24WarningPoster :is(.cwa24Foot,.cwa24Top p),
+.seir-weather #tracker :is(.trackFigureTitle span,.trackGalleryHead p){color:var(--sm)!important}
+body.seir-weather .page :is(.warningControls,.toolbar,.fcstTop) :is(.btn:not(.warningExportPngBtn):not(.shareBtn),.toggle,.warningSelect,.chip),
+.seir-weather #tracker :is(.trackerSourceTop,.statusCard,.typhoonMainGrid>.forecastPanel,.typhoonMainGrid>.mapShell,.mapHeader,.fcstTop,.fcstCard),
+.seir-weather #warnPanelHk .warningCard,.seir-weather #warnPanelMy .warningCard.myEnhancedNotice,
+#shareExportModal :is(.shareGroup,.shareCloseBtn,.shareGhostBtn,.shareStormItem,.shareOption,select){
+ color:var(--si)!important;background:var(--paper2)!important;border-color:var(--sl)!important;box-shadow:none!important
+}
+.seir-weather #tracker :is(.trackerSourceTop #sourceText,.trackerSourceTop #sourceText b,.mapHeader strong,.fcstTitle,.fcstTime,.fcstCard .v,.ival,.badge),
+.seir-weather #warnings .myEnhancedNotice .warningHeadline,
+.seir-weather #warnPanelHk :is(.warningHeadline,.hkTimeValue,.warningDesc),#shareExportModal :is(h3,.shareGroupTitle strong,.shareOption>div>div,.shareStormName){color:var(--si)!important}
+.seir-weather #tracker :is(.legendItem,.fcstCard .k,.miniMeta,.ilabel),#warnPanelHk .hkTimeLabel,#warnings .myEnhancedNotice .warningHeadline small,
+#shareExportModal :is(p,small,.shareHint,.shareGroupTitle span,.shareField label){color:var(--sm)!important}
+body.seir-weather #tracker :is(.ibox,.fcstMini,.noteBox,.fcstBadge,.badge),#warnings #warnPanelHk .hkTimeItem,
+#shareExportModal .shareModalPanel{background:var(--ss)!important;color:var(--si)!important;border-color:var(--sl)!important}
+#shareExportModal :is(.shareOption,.shareStormItem).is-active{background:var(--st)!important;border-color:var(--sa)!important;box-shadow:none!important}
+#shareExportModal .shareOption:focus-within,#shareExportModal .shareStormItem:focus-within{outline:2px solid var(--sa)}
+#shareExportModal .shareStormItem.is-active .shareStormMark{background:var(--sa);border-color:var(--sa)}
+#shareExportModal .shareOption{min-height:65px;flex:1 1 180px}
+#detailToggle:not([hidden]){display:flex;align-items:center;gap:9px;font-size:14px;font-weight:650;cursor:pointer;padding:11px 13px;border:1px solid var(--sl);margin-top:12px;border-radius:12px;background:var(--ss)}
+#detailToggle[hidden]{display:none!important}
+#stormDetail{width:18px;height:18px;accent-color:var(--sa)}
+#shareExportModal .shareHint{font-size:14px;line-height:1.65}
+#shareExportModal .shareModalTitle p{font-size:14px;font-weight:500}
+#shareExportModal [hidden]{display:none!important}
+.seir-weather .warningEmpty{background:var(--paper2)!important;color:var(--sm)!important;border:1px dashed var(--accentLine)!important}
+.seir-weather #warnPanelTw .twOfficialGrid,.seir-weather #warnPanelMy .myMapBox,.myEnhancedNotice .myWarningBody,.myEnhancedNotice .myBulletinTime{color-scheme:light;color:#223154}
+.seir-weather #warnPanelMy .myEnhancedNotice .myWarningBody{background:#f6f8ff;border-radius:14px;padding:14px}
+.seir-weather #warnPanelMy .myBulletinTime>div{background:#edf1fc!important;color:#1d2240!important}
+.seir-weather #warnPanelMy .myEnhancedNotice .myBulletinTime strong{color:#202842!important}
+.seir-weather #warnPanelTw :is(.twOfficialMapPanel,.twOfficialTablePanel,.twOfficialDetailPanel,.twOfficialBottomDetailPanel){background:#fafbff!important;border-color:#d9e0f1!important;box-shadow:none!important}
+.seir-weather #tracker .trackMapFrame{box-shadow:none;border-color:var(--sl)}
+#trackCardGrid,#trackOverviewHost{overflow:hidden;min-width:0}
+#trackCardGrid>.trackMapFrame:not(.trackImageOnly):has(.trackPlot){width:802px!important;max-width:none!important}
+#trackOverviewHost>.trackMapFrame:not(.trackImageOnly){width:1402px!important;max-width:none!important}
+#trackCardGrid>.trackMapFrame:not(.trackImageOnly) .trackPlot{height:562px!important}
+#trackCardGrid>.trackMapFrame.trackImageOnly,#trackOverviewHost>.trackMapFrame.trackImageOnly{width:100%!important;min-width:0!important}
+#trackCardGrid>.trackMapFrame.trackImageOnly:only-child{grid-column:1/-1;max-width:1020px;justify-self:center}
+@media(min-width:1200px){
+ body.seir-earthquake #tracker .quakeBody{--tracker-h:clamp(598px,68vh,830px);grid-template-columns:minmax(340px,29%) minmax(0,1fr);gap:23px}
+ body.seir-earthquake #tracker :is(.itemLoc,.itemTime,.lab,.chip,.toggle,.btn,.select,.countyName){font-size:14px}
+ body.seir-earthquake #tracker .item{padding:13px}
+ body.seir-earthquake #tracker .infoCard .val{font-size:21px}
+ body.seir-weather #warnings #sharedWarningsMap{height:clamp(480px,62vh,790px)!important}
+ body.seir-weather #warnings .warningPanel{padding:28px!important}
+ body.seir-weather #warnings .warningBody{gap:32px!important}
+ body.seir-weather .page :is(.warningTop,.trackerHead) :is(.btn,.toggle,.chip,.warningSelect){font-size:14px!important;min-height:42px}
+ body.seir-weather .page .sharedTotal{padding:8px 18px!important}
+ body.seir-weather .page .sharedTotal strong{font-size:20px!important}
+ body.seir-weather .dataTitle nav a{font-size:15px;padding:11px 18px}
+ body.seir-weather #warnings .sharedMapFrame{padding:20px}
+ body.seir-weather #tracker .typhoonMainGrid{grid-template-columns:minmax(340px,30%) minmax(0,1fr)}
+}
+@media(min-width:1360px){
+ body.seir-weather #warnings #warnPanelTw .twOfficialCountyTables{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ body.seir-weather #warnPanelHk #hkList{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ #hkList>*:only-child{grid-column:1/-1}
+}
+@media(max-width:780px){
+ body.seir-weather #warnings .warningExportPngBtn{width:100%;flex:1 0 100%}
+ #shareExportModal .shareOption{min-height:52px}
+}
+
+</style></body>
 </html>
