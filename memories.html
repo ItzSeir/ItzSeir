@@ -358,6 +358,9 @@ body #sitebar nav,.mast nav{line-height:1.5;font-size:15px}
  .mast .wrap,main.wrap{width:calc(100% - 32px)}
  body #sitebar .actions,.mastBtns{gap:2px}
 }
+#siteAnnouncement .noticeRetry{display:flex;gap:14px;align-items:center;justify-content:space-between;border:1px solid var(--sl);border-radius:15px;color:var(--sm);background:var(--ss);font:500 14px/1.6 var(--site-font);padding:10px 16px}
+#siteAnnouncement .noticeRetry button{flex:none;border:0;color:var(--sa);background:var(--st);font:700 14px/1.4 var(--site-font);padding:8px 13px;border-radius:10px;cursor:pointer}
+#siteAnnouncement .noticeRetry button:disabled{opacity:.58;cursor:wait}
 .memories .albumBanner{isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#ffe4d7,#f6e3f2 60%,#e6e3ff);border:1px solid #edccdb;box-shadow:var(--lift);color:#242644}
 [data-mode=dark] .memories .albumBanner{background:linear-gradient(110deg,#272443,#392940 55%,#2c305d);border-color:#564866;color:#fbf6ff}
 .albumBanner:before{content:'';position:absolute;inset:0 0 0 48%;mask-image:linear-gradient(90deg,transparent,black);background:radial-gradient(#8560c034 1.3px,transparent 1.8px) 0 0 / 11px 11px;z-index:-1}
@@ -424,7 +427,141 @@ body #sitebar nav,.mast nav{line-height:1.5;font-size:15px}
  matchMedia('(max-width:800px)').addEventListener('change',()=>menu(false));
  window.addEventListener('storage',e=>{if(e.key==='seir.cover.mode'){root.dataset.mode=e.newValue||'light';sync()}});
 })();
-</script><main class="page"><div id="siteAnnouncement" role="region" aria-label="網站公告" hidden></div><section id="top" class="albumBanner">
+</script><main class="page"><div id="siteAnnouncement" role="region" aria-label="網站公告" hidden></div>
+<script id="site-notice">
+/* 五頁的公告共用同一個元件。檔案由網站管理者維護，沒有自動回寫。 */
+(async()=>{
+  'use strict';
+  const slot=document.getElementById('siteAnnouncement');
+  if(!slot)return;
+  // An HTML file opened from disk cannot fetch its sibling JSON in most browsers.
+  const source=location.protocol==='file:'?'https://itzseir.github.io/ItzSeir/data/announcement.json':'data/announcement.json';
+  let data;
+  async function load(){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),9000);
+    try{
+      const response=await fetch(source,{cache:'no-store',signal:controller.signal});
+      if(!response.ok)throw Error('HTTP '+response.status);
+      const payload=await response.json();
+      if(!payload||typeof payload!=='object'||(payload.enabled!==false&&!Array.isArray(payload.announcements)))throw Error('公告格式不正確');
+      return payload;
+    }finally{clearTimeout(timer)}
+  }
+  try{data=await load()}
+  catch(e){
+    console.warn('公告目前無法載入',e);
+    const error=document.createElement('div'),message=document.createElement('span'),retry=document.createElement('button');
+    error.className='noticeRetry';
+    message.setAttribute('role','status');
+    message.textContent='公告暫時無法載入';
+    retry.type='button';retry.textContent='重新載入';
+    error.append(message,retry);slot.replaceChildren(error);slot.hidden=false;
+    data=await new Promise(resolve=>{
+      retry.onclick=async()=>{
+        retry.disabled=true;message.textContent='正在讀取公告…';
+        try{resolve(await load())}
+        catch(err){console.warn('公告重新載入失敗',err);message.textContent='公告暫時無法載入';retry.disabled=false}
+      };
+    });
+    slot.hidden=true;slot.replaceChildren();
+  }
+  const items=Array.isArray(data?.announcements)?data.announcements.filter(x=>x&&typeof x==='object'&&x.enabled!==false):[];
+  if(!data?.enabled||!items.length)return;
+  const host=document.createElement('div');
+  const root=host.attachShadow({mode:'open'});
+  const sheet=document.createElement('style');
+  sheet.textContent=`
+  :host{display:block;min-width:0;color:var(--si);font:500 15px/1.7 var(--site-font);text-align:left;letter-spacing:normal}
+  *,*::before,*::after{box-sizing:border-box}
+  .notice{position:relative;isolation:isolate;display:grid;grid-template-columns:43px minmax(0,1fr) auto;align-items:center;gap:17px;padding:17px 21px;border-radius:18px;overflow:hidden;border:1px solid var(--sl);background:var(--ss);box-shadow:var(--shade)}
+  .notice:before{content:'';position:absolute;inset:16px auto 16px 0;width:4px;border-radius:0 4px 4px 0;background:var(--sa)}
+  .pic{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:var(--st);color:var(--sa)}
+  svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+  .pic svg{width:24px;height:24px}
+  .stack{display:grid;min-width:0;align-items:center}
+  .slide{grid-area:1/1;min-width:0;visibility:hidden;pointer-events:none;overflow-wrap:anywhere}
+  .slide.on{visibility:visible;pointer-events:auto}
+  .line{display:flex;align-items:center;gap:5px 11px;flex-wrap:wrap}
+  strong{font-weight:800}.line strong{font-size:17px}
+  .tag{max-width:100%;border-radius:7px;background:var(--st);padding:2px 9px;color:var(--sa);font-size:13px;font-weight:700}
+  time{font-size:12px;color:var(--sm);font-weight:500;font-variant-numeric:tabular-nums}
+  p{color:var(--sm);margin:5px 0 0;font-size:15px;white-space:pre-line;line-height:1.72;text-wrap:pretty}
+  p strong{color:var(--si)}
+  .controls{display:flex;align-items:center;justify-content:flex-end;gap:4px;padding-left:8px}
+  .count{font-size:13px;min-width:41px;text-align:center;color:var(--sm);font-weight:650;font-variant-numeric:tabular-nums}
+  button{cursor:pointer;touch-action:manipulation;display:grid;place-items:center;background:var(--paper2);border:1px solid transparent;color:var(--si);width:34px;height:34px;padding:0;border-radius:50%}
+  button:hover{background:var(--st);color:var(--sa)}button:focus-visible{outline:2px solid var(--sa);outline-offset:1px}
+  .pause{background:none;color:var(--sm)}.pause svg{height:16px;width:16px}
+  [hidden]{display:none!important}
+  @media(min-width:1350px){p{font-size:16px}.notice{gap:20px;padding:18px 26px}}
+  @media(max-width:830px){
+   .notice{display:block;padding:15px 17px 13px}.pic{position:absolute;width:31px;height:31px;top:14px;left:17px;border-radius:10px}.pic svg{width:19px;height:19px}
+   .line{min-height:31px;padding-left:40px;gap:5px 8px}.line strong{font-size:16px}.tag{font-size:12px}
+   .controls{margin-top:10px;padding:7px 0 0;border-top:1px solid var(--sl);justify-content:center;gap:10px}.controls .pause{margin-right:auto}
+   button{width:36px;height:36px}p{font-size:14px;margin-top:9px}.count{min-width:36px}
+  }
+  @media(max-width:520px){time{flex-basis:100%;font-size:11px}.notice{padding-inline:15px}}
+  `;
+  function el(tag,cls='',value=''){
+    const a=document.createElement(tag);if(cls)a.className=cls;if(value)a.textContent=String(value);return a
+  }
+  function icon(path){
+    const ns='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');p.setAttribute('d',path);svg.append(p);return svg
+  }
+  const panel=el('div','notice'),pic=el('div','pic'),stack=el('div','stack');
+  pic.append(icon('M3 10v4a2 2 0 0 0 2 2h4l9 4V4L9 8H5a2 2 0 0 0-2 2ZM9 8v8m-4 0 1 5h4l-1-5m12-6v4'));
+  const slides=items.map(item=>{
+    const a=el('div','slide'),line=el('div','line');
+    line.append(el('strong','',item.title||'重要公告'));
+    if(item.pill)line.append(el('span','tag',item.pill));
+    if(item.updated)line.append(el('time','','更新於 '+item.updated));
+    a.append(line);
+    const value=String(item.text||item.content||item.message||'');
+    if(value){
+      const p=el('p');
+      value.split(/\*\*([^*]+)\*\*/g).forEach((part,j)=>p.append(j%2?el('strong','',part):document.createTextNode(part)));
+      a.append(p)
+    }
+    stack.append(a);return a
+  });
+  panel.append(pic,stack);
+  const controls=el('div','controls'),count=el('span','count');
+  let current=0,timer=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(i){
+    current=(i+items.length)%items.length;
+    slides.forEach((node,j)=>{node.className='slide'+(j===current?' on':'');node.setAttribute('aria-hidden',String(j!==current))});
+    count.textContent=(current+1)+' / '+items.length;
+  }
+  function start(resume){
+    clearInterval(timer);
+    if(items.length>1&&!paused&&!document.hidden&&(resume===true||(!panel.matches(':hover')&&!root.activeElement)))
+      timer=setInterval(()=>go(current+1),5000)
+  }
+  if(items.length>1){
+    function btn(label,path,fn){
+      const b=el('button');b.type='button';b.title=label;b.setAttribute('aria-label',label);b.append(icon(path));b.onclick=fn;return b
+    }
+    function mode(){
+      const word=paused?'繼續輪播':'暫停輪播';
+      pause.title=word;pause.setAttribute('aria-label',word);pause.replaceChildren(icon(paused?'M6 4v16l13-8Z':'M8 5v14m8-14v14'));
+      stack.setAttribute('aria-live',paused?'polite':'off');
+    }
+    function manual(d){paused=true;mode();go(current+d);start()}
+    const pause=btn('暫停輪播','',()=>{paused=!paused;mode();start(true)});pause.className='pause';
+    controls.append(pause,btn('上一則公告','m15 6-6 6 6 6',()=>manual(-1)),count,btn('下一則公告','m9 6 6 6-6 6',()=>manual(1)));
+    panel.append(controls);mode();
+    panel.addEventListener('mouseenter',()=>clearInterval(timer));
+    panel.addEventListener('mouseleave',start);
+    panel.addEventListener('focusin',()=>clearInterval(timer));
+    panel.addEventListener('focusout',()=>setTimeout(start));
+    document.addEventListener('visibilitychange',start);
+  }
+  root.append(sheet,panel);slot.replaceChildren(host);go(0);slot.hidden=false;start()
+})();
+</script><section id="top" class="albumBanner">
  <div>
   <h1>記憶專區</h1>
   <p>一起蓋的第一間小屋、終於通關的那一局，<br>還有和朋友在遊戲裡拍的合照。</p>
@@ -749,5 +886,5 @@ $('add').disabled=true;
 })();
 })();
 </script>
-<script src="assets/notice.js" defer></script>
+
 </body></html>
