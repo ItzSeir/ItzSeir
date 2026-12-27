@@ -1532,27 +1532,27 @@ window.SeirPrint=(()=>{
  }
  function banner(c,W,H,color=lav){
   c.save();c.beginPath();c.rect(0,0,W,H);c.clip();
-  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#151a36');g.addColorStop(.56,'#262e60');g.addColorStop(1,'#323a76');rule(c,0,0,W,g,H);
-  c.strokeStyle='rgba(170,191,255,.13)';c.lineWidth=H*.007;
+  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#edf3ff');g.addColorStop(.56,'#e4e9ff');g.addColorStop(1,'#d9e2fc');rule(c,0,0,W,g,H);
+  c.strokeStyle='rgba(93,111,176,.13)';c.lineWidth=H*.007;
   for(let i=0;i<13;i++){
    c.beginPath();c.ellipse(W*.57,H*1.42,H*(.84+i*.14),H*(.5+i*.072),-.48,0,Math.PI*2);c.stroke()
   }
-  for(let i=0;i<14;i++)for(let j=0;j<7;j++)dot(c,W-10-i*H*.085,j*H*.08+6,H*.007,'#a7b8ff35');
+  for(let i=0;i<14;i++)for(let j=0;j<7;j++)dot(c,W-10-i*H*.085,j*H*.08+6,H*.007,'#7587b42b');
   rule(c,0,H-5,W,color,5);rule(c,0,H-5,W*.14,coral,5);rule(c,W*.14,H-5,W*.06,'#ffd17d',5);
   c.restore()
  }
  function header(c,W,H,tag,title,desc,metrics=[],space=.53,theme=lav){
   const q=H/180,margin=36*q,left=metrics.length?W*space:W-margin;
   banner(c,W,H,theme);
-  dot(c,margin+6*q,34*q,6*q,theme);text(c,tag,margin+23*q,41*q,19*q,'#c9d5ff',750,left-margin-28*q);
-  text(c,title,margin,104*q,45*q,'#ffffff',900,left-margin-18*q,'left',28*q);
-  text(c,desc,margin,146*q,21*q,'#d5dffc',550,left-margin-18*q,'left',16*q);
+  dot(c,margin+6*q,34*q,6*q,blue);text(c,tag,margin+23*q,41*q,19*q,'#52648c',750,left-margin-28*q);
+  text(c,title,margin,104*q,45*q,ink,900,left-margin-18*q,'left',28*q);
+  text(c,desc,margin,146*q,21*q,sub,550,left-margin-18*q,'left',16*q);
   const slot=(W-left-margin)/metrics.length;
   metrics.forEach(([k,v,clr],i)=>{
    const x=left+i*slot;
-   rule(c,x,40*q,1.5*q,'#ffffff35',94*q);
-   text(c,k,x+23*q,67*q,19*q,'#d3dcff',650,slot-30*q);
-   text(c,v,x+23*q,119*q,34*q,clr||'#fff',850,slot-29*q,'left',19*q)
+   rule(c,x,40*q,1.5*q,'#798bb64a',94*q);
+   text(c,k,x+23*q,67*q,19*q,sub,650,slot-30*q);
+   text(c,v,x+23*q,119*q,34*q,clr?'#925a12':ink,850,slot-29*q,'left',19*q)
   });
  }
  function foot(c,W,H,source,note='',pad=36){
@@ -1748,7 +1748,7 @@ window.SeirPrint=(()=>{
           </label>
 <span class="chip" id="autoStatus">自動更新已暫停</span>
 <button class="btn btnGhost" id="refreshBtn" type="button">立即更新</button>
-<button class="btn btnGhost" id="exportPngBtn" type="button">匯出 PNG</button>
+<button class="btn btnGhost" id="exportPngBtn" type="button">生成 PNG</button>
 </div><p id="dataIssue" role="status"></p>
 <div class="quakeBody">
 <aside class="sideStack">
@@ -2310,7 +2310,7 @@ window.SeirPrint=(()=>{
         item.innerHTML = `
           <div class="itemTop">
             <div class="itemTime">${escapeHtml(tag + "｜" + time)}</div>
-            <div class="itemMag" style="color:${magColor};background:${magColor}14;border-color:${magColor}33;">M${mag != null ? mag.toFixed(1) : "—"}</div>
+            <div class="itemMag" style="--mag-tone:${magColor};color:${magColor};background:${magColor}14;border-color:${magColor}33;">M${mag != null ? mag.toFixed(1) : "—"}</div>
           </div>
           <div class="itemLoc">${escapeHtml(loc)}</div>
         `;
@@ -3057,7 +3057,7 @@ function earthquakeReport(ctx,mapCanvas,{my,rows,epi,mag,depth,time,maxLabel,rep
         const safeTime=String(time).replace(/[^0-9]/g,'').slice(0,12)||'report';
         a.download=(my?'馬來西亞':'台灣')+'_地震報告_'+safeTime+'.png';
         const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('無法輸出 PNG')),'image/png'));
-        const url=URL.createObjectURL(blob);a.href=url;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+        await window.SeirExport.show(blob,a.download);
       }catch(err){
         if(restoreMap){
           try{ restoreMap(); }catch(_){}
@@ -3067,7 +3067,7 @@ function earthquakeReport(ctx,mapCanvas,{my,rows,epi,mag,depth,time,maxLabel,rep
       }finally{
         if(btn){
           btn.disabled = false;
-          btn.textContent = oldText || "匯出 PNG";
+          btn.textContent = oldText || "生成 PNG";
         }
       }
     }
@@ -3550,5 +3550,91 @@ body.seir-weather #cwa24WarningPoster,body #tracker .trackGalleryShell,body.seir
  #shareExportModal .shareOption{min-height:52px}
 }
 
-</style></body>
+</style>
+<style id="seir-dark-mode-completion">
+[data-mode=dark] body.seir-earthquake #tracker :is(.countyInt,.legendTiny,.mapHeader,.pbHead,.infoCard,.countrySwitch,.select,.btnGhost,.mapExpandBtn){background:var(--paper2)!important;border-color:var(--sl)!important;color:var(--si)!important}
+[data-mode=dark] body.seir-earthquake #tracker :is(.mapHeader span,.hint,.countyTitle small,.countyGrid>div[style*="color:"]){color:var(--sm)!important}
+[data-mode=dark] body.seir-earthquake #tracker .legend{background:var(--ss)!important;color:var(--si)!important;border-color:var(--sl)!important}
+[data-mode=dark] body.seir-earthquake #tracker .legend div[style*="color:"]{color:var(--sm)!important}
+[data-mode=dark] body.seir-earthquake #tracker .itemMag{color:color-mix(in srgb,var(--mag-tone,#a7b5cf) 55%,white)!important;background:color-mix(in srgb,var(--mag-tone,#a7b5cf) 14%,var(--ss))!important;border-color:color-mix(in srgb,var(--mag-tone,#a7b5cf) 60%,var(--sl))!important}
+[data-mode=dark] body.seir-earthquake #tracker #refreshBtn,[data-mode=dark] body.seir-earthquake #tracker #exportPngBtn{background:var(--sa)!important;color:var(--contrast)!important}
+[data-mode=dark] body.seir-earthquake #tracker :is(#eqList,.countyGrid){scrollbar-color:var(--accentLine) transparent}
+</style>
+
+<style id="seir-export-result-style">
+#seirExportResult{box-sizing:border-box;width:min(680px,calc(100% - 28px));max-height:calc(100dvh - 26px);overflow:auto;padding:0;border-radius:20px;border:1px solid var(--sl);background:var(--ss);color:var(--si);box-shadow:0 24px 80px #060b284d;font-family:var(--site-font);z-index:100000}
+#seirExportResult::backdrop{background:#080d24a0;backdrop-filter:blur(3px)}
+#seirExportResult .serHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 12px}
+#seirExportResult h2{margin:0;font-size:20px;color:var(--si);line-height:1.4}
+#seirExportResult .serMeta{font-size:12px;color:var(--sm);margin:4px 0 0;overflow-wrap:anywhere}
+#seirExportResult .serClose{padding:0;width:34px;height:34px;font-size:23px;line-height:1;border-radius:10px}
+#seirExportResult .serPreview{margin:0 22px;background:var(--paper2);border:1px solid var(--sl);border-radius:13px;min-height:100px;max-height:55dvh;display:grid;place-items:center;overflow:hidden}
+#seirExportResult .serPreview :is(img,video){display:block;max-width:100%;max-height:53dvh;object-fit:contain;width:auto;height:auto}
+#seirExportResult .serActions{display:flex;flex-wrap:wrap;gap:9px;padding:14px 22px 8px}
+#seirExportResult button{font:700 14px/1.4 var(--site-font);border:1px solid var(--sl);border-radius:11px;background:var(--paper2);color:var(--si);padding:11px 17px;cursor:pointer}
+#seirExportResult .serActions button{flex:1;white-space:nowrap}
+#seirExportResult .serPrimary{background:var(--sa);color:var(--contrast);border-color:transparent}
+#seirExportResult button:disabled{opacity:.55;cursor:wait}
+#seirExportResult .serStatus{color:var(--sm);font-size:12px;line-height:1.6;margin:0;padding:0 22px 18px;min-height:20px}
+#seirExportResult .serStatus[data-state="success"]{color:var(--sa);font-weight:700}
+#seirExportResult .serStatus[data-state="error"]{color:var(--si);font-weight:650}
+#seirExportResult [hidden]{display:none!important}
+@media(max-width:480px){#seirExportResult .serHead{padding:16px 15px 10px}#seirExportResult .serPreview{margin:0 15px}#seirExportResult .serActions{padding:12px 15px 8px}#seirExportResult .serStatus{padding:0 15px 14px}}
+</style>
+
+<script id="seir-export-result">
+/* Keep the generated original in memory: clipboard and download operate on the same Blob.
+   Clipboard writes happen only from an explicit click, after asynchronous generation. */
+window.SeirExport=(()=>{
+ let dialog, current, previewURL, opener;
+ const status=(message,state='')=>{const el=dialog.querySelector('.serStatus');el.textContent=message;el.dataset.state=state};
+ function ensure(){
+  if(dialog)return;
+  dialog=document.createElement('dialog');dialog.id='seirExportResult';dialog.setAttribute('aria-labelledby','seirExportTitle');
+  dialog.innerHTML='<div class="serHead"><div><h2 id="seirExportTitle">生成完成</h2><p class="serMeta"></p></div><button type="button" class="serClose" aria-label="關閉">×</button></div><div class="serPreview"></div><div class="serActions"><button type="button" class="serPrimary serCopy">複製圖片</button><button type="button" class="serDownload">下載 PNG</button></div><p class="serStatus" role="status" aria-live="polite"></p>';
+  document.body.append(dialog);
+  dialog.querySelector('.serClose').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+  dialog.addEventListener('close',()=>{if(previewURL)URL.revokeObjectURL(previewURL);previewURL=null;current=null;dialog.querySelector('.serPreview').replaceChildren();if(opener?.isConnected)opener.focus()});
+  dialog.querySelector('.serDownload').addEventListener('click',()=>{
+   if(!current)return;
+   const url=URL.createObjectURL(current.blob),a=document.createElement('a');a.href=url;a.download=current.filename;
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+   status('已開始下載原始檔案。','success');
+  });
+  dialog.querySelector('.serCopy').addEventListener('click',async()=>{
+   const item=current;if(!item)return;
+   const button=dialog.querySelector('.serCopy');button.disabled=true;
+   try{
+    if(!window.isSecureContext||!navigator.clipboard?.write||!window.ClipboardItem)throw Error('unavailable');
+    if(ClipboardItem.supports&&!ClipboardItem.supports(item.blob.type))throw Error('unsupported');
+    await navigator.clipboard.write([new ClipboardItem({[item.blob.type]:item.blob})]);
+    if(current===item)status(item.blob.type==='image/gif'?'已複製 GIF 動畫，可貼到支援的應用程式。':'已複製圖片，可直接貼上。','success');
+   }catch(e){if(current===item)status(item.blob.type==='image/gif'?'此瀏覽器不支援直接複製動畫 GIF，請下載 GIF 後傳送，才能保留動畫。':'剪貼簿無法使用。請授予權限或使用 HTTPS 網站；也可直接下載 PNG。','error')}
+   finally{button.disabled=false}
+  });
+ }
+ async function show(source,filename){
+  try{
+   const blob=source instanceof Blob?source:await (await fetch(source)).blob();
+   if(!blob.size)throw Error('檔案為空');
+   ensure();if(previewURL)URL.revokeObjectURL(previewURL);
+   if(!dialog.open)opener=document.activeElement;
+   current={blob,filename};previewURL=URL.createObjectURL(blob);
+   const gif=blob.type==='image/gif',image=blob.type.startsWith('image/'),extension=filename.split('.').at(-1).toUpperCase();
+   const preview=document.createElement(image?'img':'video');preview.src=previewURL;
+   if(image)preview.alt=filename;else{preview.controls=true;preview.playsInline=true;preview.preload='metadata';}
+   dialog.querySelector('.serPreview').replaceChildren(preview);
+   dialog.querySelector('h2').textContent=gif?'GIF 動畫已生成':image?'圖片已生成':'影片已生成';
+   dialog.querySelector('.serMeta').textContent=filename+' · '+(blob.size/1048576).toFixed(2)+' MB';
+   const copy=dialog.querySelector('.serCopy');copy.hidden=!image;copy.disabled=false;copy.textContent=gif?'複製 GIF':'複製圖片';
+   dialog.querySelector('.serDownload').textContent='下載 '+extension;
+   status(gif?'若瀏覽器不支援 GIF 剪貼簿，請下載原始動畫。':image?'可直接複製或下載原始 PNG。':'下載保留原始影片畫質。');
+   if(!dialog.open)dialog.showModal();
+  }catch(e){console.error('[Export preview]',e);alert('匯出預覽失敗：'+(e?.message||e))}
+ }
+ return {show};
+})();
+</script>
+</body>
 </html>
