@@ -3266,7 +3266,7 @@ body[class] .page:has(.mapExpanded){position:relative}
   }
 
   try{
-    const res = await fetch("/WhereWindMeet/data/announcement.json?t=" + Date.now(), { cache:"no-store" });
+    const res = await fetch("data/announcement.json?t=" + Date.now(), { cache:"no-store" });
     if(!res.ok) throw new Error(`公告資料載入失敗：HTTP ${res.status}`);
 
     const data = await res.json();
