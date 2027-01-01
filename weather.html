@@ -7595,6 +7595,7 @@ Implement by adjusting polygon style functions:
       allTyphoons = [...mixedCwaTyphoons, ...manualTyphoons];
 
       if(!allTyphoons.length){
+        window.__typhoonRouteFreshness=null;
         points = [];
         weatherMeta.title = "颱風警報標示";
         weatherMeta.source = "沒有可用資料";
@@ -7643,10 +7644,9 @@ Implement by adjusting polygon style functions:
     }
 
     function getLatestObsIndex(){
-      for(let i = points.length - 1; i >= 0; i--){
-        if(points[i].kind === "obs") return i;
-      }
-      return 0;
+      let best=-1;
+      points.forEach((p,i)=>{if(p.kind==='obs'&&(best<0||compareTime(p.time,points[best].time)>0))best=i});
+      return Math.max(best,0);
     }
 
     function setObsTopInfo(p){
@@ -8357,9 +8357,11 @@ Implement by adjusting polygon style functions:
 
       if(currentPulse) currentPulse.remove();
 
+      const nowByStorm=new Map();
+      points.forEach((p,i)=>{if(p.kind==='obs')nowByStorm.set(p.typhoonId,i)});
       points.forEach((p, i) => {
         const st = getStyle(p.level);
-        const isHighlight = i === highlightObsIdx;
+        const isHighlight = i === nowByStorm.get(p.typhoonId);
         const isFcst = p.kind === "fcst";
         const radius = isHighlight ? 8 : (isFcst ? 5.5 : 4.5);
 
@@ -8372,22 +8374,15 @@ Implement by adjusting polygon style functions:
           fillOpacity:1
         }).addTo(map);
 
-        marker.bindPopup(popupHtml(p), { maxWidth:360 });
-        marker.on("click", () => marker.openPopup());
+        marker.bindPopup(popupHtml(p), {maxWidth:Math.min(340,Math.max(180,map.getSize().x-82)),autoPanPadding:[18,18]});
+        marker.on("click",()=>window.tyTools?.pick(i));
         pointMarkers.push(marker);
       });
 
-      const cur = points[highlightObsIdx];
-      const stCur = getStyle(cur.level);
-
-      currentPulse = L.circleMarker([cur.lat, cur.lon], {
-        pane:"markerPane2",
-        radius:12,
-        weight:2,
-        color:stCur.color,
-        fillOpacity:0,
-        interactive:false
-      }).addTo(map);
+      currentPulse=L.layerGroup([...nowByStorm.values()].map(i=>{
+        const p=points[i];
+        return L.circleMarker([p.lat,p.lon],{pane:"markerPane2",radius:12,weight:2,color:getStyle(p.level).color,fillOpacity:0,interactive:false})
+      })).addTo(map);
     }
 
     function drawStormRings(){
@@ -8473,6 +8468,7 @@ Implement by adjusting polygon style functions:
     }
 
     function updateSingleLabelGeometry(item){
+      if(!points[item.idx])return;
       const topLeft = getLabelTopLeftPx(item);
       const ll = map.containerPointToLatLng(L.point(topLeft.x, topLeft.y));
       item.marker.setLatLng(ll);
@@ -8480,6 +8476,7 @@ Implement by adjusting polygon style functions:
       const anchorPx = getLabelAnchorPx(item);
       const anchorLL = map.containerPointToLatLng(L.point(anchorPx.x, anchorPx.y));
       const p = points[item.idx];
+      if(!p)return;
 
       item.line.setLatLngs([[p.lat, p.lon], [anchorLL.lat, anchorLL.lng]]);
     }
@@ -8559,6 +8556,7 @@ Implement by adjusting polygon style functions:
       function onPointerMove(ev){
         if(!dragging) return;
 
+        item.moved=true;
         item.dx = startOffset.x + (ev.clientX - startMouse.x);
         item.dyTop = startOffset.y + (ev.clientY - startMouse.y);
 
@@ -8648,111 +8646,51 @@ Implement by adjusting polygon style functions:
       labelItems.length = 0;
 
       const show = $("toggleLabels")?.checked !== false;
-      if(!show) return;
+      if(!show||!points.length) return;
 
-      const preferredOffsets = [
-        { dx:115, dy:-18 },
-        { dx:115, dy:28 },
-        { dx:145, dy:-52 },
-        { dx:145, dy:58 },
-        { dx:-150, dy:-28 },
-        { dx:-150, dy:38 },
-        { dx:85, dy:-68 },
-        { dx:85, dy:72 },
-        { dx:180, dy:-8 },
-        { dx:-185, dy:0 },
-        { dx:210, dy:36 },
-        { dx:-210, dy:52 }
-      ];
-
-      function rectOverlap(a, b, pad = 10){
-        return !(a.x + a.w + pad < b.x || b.x + b.w + pad < a.x || a.y + a.h + pad < b.y || b.y + b.h + pad < a.y);
-      }
-
-      function rectInsideMap(rect, margin = 8){
-        const s = map.getSize();
-        return rect.x >= margin && rect.y >= margin && rect.x + rect.w <= s.x - margin && rect.y + rect.h <= s.y - margin;
-      }
-
-      function getRectForOffset(idx, dx, dyTop, w, h){
-        const stormPt = map.latLngToContainerPoint([points[idx].lat, points[idx].lon]);
-        return { x:stormPt.x + dx, y:stormPt.y + dyTop, w, h };
-      }
-
-      function pickNonOverlapOffset(idx, w, h, usedRects, baseOffsets, allowFallback = true){
-        for(const raw of baseOffsets){
-          const dx = raw.dx;
-          const dyTop = raw.dy - h;
-          const rect = getRectForOffset(idx, dx, dyTop, w, h);
-          if(!rectInsideMap(rect)) continue;
-
-          let bad = false;
-          for(const r of usedRects){
-            if(rectOverlap(rect, r, 12)){ bad = true; break; }
-          }
-          if(!bad){
-            usedRects.push(rect);
-            return { dx, dyTop };
-          }
-        }
-
-        const expandSteps = [36, 72, 108, 144, 180];
-        for(const step of expandSteps){
-          for(const raw of baseOffsets){
-            const variants = [
-              { dx:raw.dx + step, dy:raw.dy },
-              { dx:raw.dx - step, dy:raw.dy },
-              { dx:raw.dx, dy:raw.dy + step },
-              { dx:raw.dx, dy:raw.dy - step }
-            ];
-            for(const v of variants){
-              const dx = v.dx;
-              const dyTop = v.dy - h;
-              const rect = getRectForOffset(idx, dx, dyTop, w, h);
-              if(!rectInsideMap(rect)) continue;
-
-              let bad = false;
-              for(const r of usedRects){
-                if(rectOverlap(rect, r, 12)){ bad = true; break; }
-              }
-              if(!bad){
-                usedRects.push(rect);
-                return { dx, dyTop };
-              }
+      const usedRects=[],leaders=[];
+      const bounds=map.getSize(),short=bounds.x<540;
+      const centers=points.map(p=>map.latLngToContainerPoint([p.lat,p.lon]));
+      const blocked=[{x:0,y:0,w:57,h:92},{x:bounds.x-58,y:0,w:58,h:58},{x:bounds.x-210,y:bounds.y-24,w:210,h:24}];
+      for(const pt of centers)blocked.push({x:pt.x-9,y:pt.y-9,w:18,h:18});
+      const overlaps=(a,b,pad)=>a.x<b.x+b.w+pad&&a.x+a.w+pad>b.x&&a.y<b.y+b.h+pad&&a.y+a.h+pad>b.y;
+      const cross=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+      const cuts=(a,b,c,d)=>cross(a,b,c)*cross(a,b,d)<0&&cross(c,d,a)*cross(c,d,b)<0;
+      const routes=[];
+      centers.forEach((p,i)=>{if(i&&points[i].typhoonId===points[i-1].typhoonId)routes.push([centers[i-1],p])});
+      function addAutoLabel(idx,current){
+        const p=points[idx],src=centers[idx];
+        if(!p||!src||src.x<0||src.y<0||src.x>bounds.x||src.y>bounds.y)return false;
+        const {w,h}=measureLabel(makeLabelHtml(p.time,getStyle(p.level).color,current,p));
+        let best,score=Infinity;
+        for(const space of (short?[20,40,66]:[26,54,86])){
+          for(const [a,b] of [[1,0],[-1,0],[0,-1],[0,1],[1,-1],[-1,1],[-1,-1],[1,1]]){
+            const x=src.x-w/2+a*(space+w/2),y=src.y-h/2+b*(space*.75+h/2);
+            const box={x,y,w,h};
+            if(x<6||y<6||x+w>bounds.x-6||y+h>bounds.y-6||usedRects.some(r=>overlaps(r,box,6)))continue;
+            if(blocked.some(r=>overlaps(r,box,2)))continue;
+            const ends=[{x,y:y+h/2},{x:x+w,y:y+h/2},{x:x+w/2,y},{x:x+w/2,y:y+h}];
+            const end=ends.sort((a,b)=>src.distanceTo(a)-src.distanceTo(b))[0];
+            const edge=[{x,y},{x:x+w,y},{x:x+w,y:y+h},{x,y:y+h}];
+            let penalty=src.distanceTo(end)+Math.abs(b)*4;
+            for(const [u,v] of routes){
+              if(cuts(src,end,u,v))penalty+=160;
+              if(edge.some((t,k)=>cuts(t,edge[(k+1)%4],u,v)))penalty+=280;
             }
+            for(const [u,v] of leaders)if(cuts(src,end,u,v)||edge.some((t,k)=>cuts(t,edge[(k+1)%4],u,v)))penalty+=180;
+            for(const r of usedRects){
+              const corner=[r,{x:r.x+r.w,y:r.y},{x:r.x+r.w,y:r.y+r.h},{x:r.x,y:r.y+r.h}];
+              if(corner.some((t,k)=>cuts(t,corner[(k+1)%4],src,end)))penalty+=180;
+            }
+            if(penalty<score){best={box,end};score=penalty}
           }
+          if(score<65)break;
         }
-
-        if(!allowFallback) return null;
-
-        const fallback = baseOffsets[0];
-        const rect = getRectForOffset(idx, fallback.dx, fallback.dy - h, w, h);
-        usedRects.push(rect);
-        return { dx:fallback.dx, dyTop:fallback.dy - h };
+        if(!best||(!current&&score>135))return false;
+        usedRects.push(best.box);leaders.push([src,best.end]);
+        createLabelItem(idx,current,best.box.x-src.x,best.box.y-src.y);return true;
       }
-
-      function addAutoLabel(idx, isCurrent, usedRects, preferSet, allowFallback = true){
-        const p = points[idx];
-        const st = getStyle(p.level);
-        const html = makeLabelHtml(p.time, st.color, isCurrent, p);
-        const size = measureLabel(html);
-        const picked = pickNonOverlapOffset(idx, size.w, size.h, usedRects, preferSet, allowFallback);
-        if(!picked) return false;
-        createLabelItem(idx, isCurrent, picked.dx, picked.dyTop);
-        return true;
-      }
-
-      const usedRects = [];
-      const currentLabelOffsets = [
-        { dx:95, dy:10 },
-        { dx:120, dy:-22 },
-        { dx:-165, dy:16 },
-        { dx:145, dy:46 },
-        { dx:95, dy:58 },
-        { dx:-190, dy:-32 }
-      ];
-
-      let currentIndexes = [latestObsIdx];
+      let currentIndexes = points[latestObsIdx]?.kind==='obs'?[latestObsIdx]:[];
       if(selectedTyphoonId === "all"){
         const byId = new Map();
         points.forEach((p, idx) => {
@@ -8765,8 +8703,7 @@ Implement by adjusting polygon style functions:
       }
 
       currentIndexes.forEach((idx, i) => {
-        const shifted = currentLabelOffsets.map(o => ({ dx:o.dx + (i % 3) * 18, dy:o.dy + Math.floor(i / 3) * 18 }));
-        addAutoLabel(idx, true, usedRects, shifted, true);
+        addAutoLabel(idx,true);
       });
 
       /* v71：互動式地圖日期標籤依 zoom 智慧調整。
@@ -8776,6 +8713,7 @@ Implement by adjusting polygon style functions:
       const allMode = selectedTyphoonId === "all";
 
       function smartMinHours(){
+        if(map.getSize().x<500&&zoom<5)return allMode?null:24;
         if(allMode){
           if(zoom <= 4) return null; // 只有全部颱風模式：初始視野只顯示名字，不顯示日期
           if(zoom <= 5) return 24;
@@ -8809,7 +8747,7 @@ Implement by adjusting polygon style functions:
 
         indexes.forEach((idx, order) => {
           const p = points[idx];
-          const ts = new Date(p.time).getTime();
+          const ts = parseLocalDateTime(p.time)?.getTime();
           if(!Number.isFinite(ts)) return;
 
           let eligible = false;
@@ -8825,7 +8763,7 @@ Implement by adjusting polygon style functions:
 
           // Forecast labels are optional: if there is no clean position, skip it.
           // This lets zoom level + available screen space jointly decide label density.
-          if(addAutoLabel(idx, false, usedRects, preferredOffsets, false)){
+          if(addAutoLabel(idx, false)){
             lastShownTime = ts;
           }
         });
@@ -8921,10 +8859,14 @@ Implement by adjusting polygon style functions:
       const top = compact ? 24 : 30;
       const bottom = compact ? 30 : 40;
       map.invalidateSize({pan:false});
-      map.fitBounds(fullBounds, {
-        paddingTopLeft:[side, top],
-        paddingBottomRight:[compact ? side : 220, bottom],
-        maxZoom: compact ? 6 : undefined,
+      const extent=L.latLngBounds(fullBounds.getSouthWest(),fullBounds.getNorthEast());
+      for(const layer of [...forecastErrorCircles,...stormRings]){
+        const bounds=layer.getBounds?.();if(bounds?.isValid())extent.extend(bounds);
+      }
+      map.fitBounds(extent, {
+        paddingTopLeft:[side+8, top+16],
+        paddingBottomRight:[side+8,bottom+6],
+        maxZoom: compact ? 7 : 8,
         animate:false
       });
       // A second pass after Leaflet updates tile/container dimensions prevents stale mobile views.
@@ -8932,7 +8874,16 @@ Implement by adjusting polygon style functions:
     }
 
     function renderTyphoonLayers(options = {}){
-      if(!map || !points || !points.length) return;
+      if(!map)return;
+      window.tyClock?.stop();
+      map.closePopup();
+      if(!points?.length){
+        for(const arr of [timeLabels,stormRings,pointMarkers,forecastErrorCircles,segmentLines])clearLayerArr(arr);
+        currentPulse?.remove();currentPulse=null;labelItems.length=0;fullBounds=null;
+        for(const id of ['levelTextObs','infoTimeObs','obsWind','obsCoord','obsPres','infoNoteObs'])if($(id))$(id).textContent='—';
+        $('levelDotObs').style.background='#95a3b8';
+        renderForecastList();drawCoordinateGrid();window.tyTools?.sync();return;
+      }
 
       drawCoordinateGrid();
       drawForecastCone();
@@ -8947,6 +8898,7 @@ Implement by adjusting polygon style functions:
       drawTimeLabels(latestObsIdxCurrent);
       renderForecastList();
       refreshTyphoonWarningOverlay();
+      window.tyTools?.sync();
 
       if(options.fit){
         setTimeout(() => {
@@ -8975,18 +8927,18 @@ Implement by adjusting polygon style functions:
       const oldTexts=btns.map(btn=>btn.textContent);
       try{
         if(!silent)btns.forEach(btn=>{btn.disabled=true;btn.textContent='刷新中…';});
+        const hadPoints=!!points?.length;
         const beforeSignature=window.__typhoonRouteFreshness?.signature||'';
         await loadWeatherData();
         const afterSignature=window.__typhoonRouteFreshness?.signature||'';
         // Automatic checks should not repeatedly rebuild expensive PNGs or
         // interrupt map interaction when the underlying fixes did not change.
-        if(silent && afterSignature===beforeSignature)return;
+        if(silent && hadPoints===!!points?.length && afterSignature===beforeSignature)return;
         if(!points?.length){
-          console.warn('[CWA] no route points; map unchanged');
-          renderForecastList();
+          renderTyphoonLayers({fit:false});
           return;
         }
-        renderTyphoonLayers({fit:false});
+        renderTyphoonLayers({fit:!hadPoints});
         // Gallery/PDF-style PNG snapshots are generated separately. Signal
         // only AFTER the async API refresh and map render have completed.
         window.dispatchEvent(new CustomEvent('typhoon:routes-updated',{
@@ -10820,9 +10772,7 @@ Implement by adjusting polygon style functions:
       try{
         await loadWeatherData();
       }catch(err){
-        console.error(err);
-        alert("颱風資料載入失敗，請確認 CWA API URL 或 weather.json 路徑是否正確。");
-        return;
+        console.warn("颱風資料暫時無法載入",err);
       }
 
       if(typeof L === "undefined"){
@@ -10830,17 +10780,12 @@ Implement by adjusting polygon style functions:
         return;
       }
 
-      if(!points || !points.length){
-        console.warn("目前沒有可繪製的颱風資料，地圖暫不初始化。");
-        return;
-      }
-
-      map = L.map("map", {
-        zoomControl:true,
+        map = L.map("map", {
+        zoomControl:true,zoomSnap:.25,zoomDelta:.5,minZoom:2,maxZoom:16,
         scrollWheelZoom:true
       });
 
-      map.setView([points[0].lat, points[0].lon], 5);
+      map.setView(points?.length?[points[0].lat,points[0].lon]:[21.5,126], 5);
       ensurePanes();
       addTyphoonFullscreenControl();
 
@@ -10899,6 +10844,7 @@ Implement by adjusting polygon style functions:
       map.on("moveend", () => {
         scheduleUpdateLabelLines();
         drawCoordinateGrid();
+        if(!window.tyClock?.active()&&!labelItems.some(x=>x.moved))drawTimeLabels(latestObsIdxCurrent);
       });
       map.on("zoomend", () => {
         drawCoordinateGrid();
@@ -10956,19 +10902,19 @@ Implement by adjusting polygon style functions:
       });
       // Changes in the CSS grid/legend can occur without a window resize event.
       // Refit only when the real map width changes; avoid disrupting user zoom while scrolling.
-      let lastTyMapWidth = 0;
+      let lastTyMapWidth = 0,tyWidthTimer;
       const tyMapEl = $("map");
       if(tyMapEl && typeof ResizeObserver !== 'undefined'){
         const tyMapResizeObserver = new ResizeObserver(entries => {
           const w = Math.round(entries[0]?.contentRect?.width || 0);
           if(!w || Math.abs(w-lastTyMapWidth)<2) return;
-          const hadWidth = lastTyMapWidth > 0;
           lastTyMapWidth=w;
-          if(window.innerWidth<=780){
-            requestAnimationFrame(() => {
-              try { map.invalidateSize({pan:false}); if(!hadWidth || Math.abs(w - mobileViewportWidth) > 20) fitAll(); }catch(e){}
-            });
-          }
+          clearTimeout(tyWidthTimer);
+          tyWidthTimer=setTimeout(()=>{
+            map.invalidateSize({pan:false});
+            if(!window.tyClock?.active())fitAll();
+            window.tyTools?.ticks();
+          },130);
         });
         tyMapResizeObserver.observe(tyMapEl);
       }
@@ -15086,7 +15032,7 @@ ${a.instruction}` : ''
     coast_phg:['pahang'],coast_trg:['terengganu'],coast_ktn:['kelantan'],coast_lbn:['labuan'],
     sarawak_coast:['sarawak'],western_sabah:['western sabah','sabah barat','west sabah'],
     eastern_sabah:['eastern sabah','sabah timur','east sabah'],
-    west_johor:['west johor','western johor'],east_johor:['east johor','eastern johor']
+    west_johor:['west johor','western johor','johor barat'],east_johor:['east johor','eastern johor','johor timur']
   };
   const AREA_WORDS={
     phuket:['phuket'],samui:['samui'],north_sm:['north s m','northern straits of melaka','northern straits of malacca'],
@@ -15180,7 +15126,7 @@ ${a.instruction}` : ''
             const names=section==='shipping'?AREA_WORDS[zone]:COAST[zone];
             if(!names)continue;
             let match=false;
-            const list=block.areas.split(/[•·;]+/).map(x=>x.trim()).filter(Boolean);
+            const list=block.areas.split(section==='coastal'?/[,•·;]+|\s+(?:and|dan|&)\s+/i:/[•·;]+/).map(x=>x.trim()).filter(Boolean);
             for(const token of list){
               for(const term of names){
                 if(!hasTerm(token,term))continue;
@@ -15190,7 +15136,7 @@ ${a.instruction}` : ''
               if(match)break;
               // Generic Straits of Melaka and unqualified Sabah apply to the appropriate coastal/sea subregions.
               if(section==='shipping' && (zone==='north_sm'||zone==='south_sm') && hasTerm(token,'straits of melaka'))match=true;
-              if(section==='coastal' && (zone==='western_sabah'||zone==='eastern_sabah') && hasTerm(token,'sabah')&&!/western|eastern|barat|timur/i.test(token))match=true;
+              if(section==='coastal' && (zone==='western_sabah'||zone==='eastern_sabah') && hasTerm(token,'sabah')&&!/\b(?:west|east|western|eastern|barat|timur)\b/i.test(token))match=true;
               if(section==='coastal' && (zone==='west_johor'||zone==='east_johor') && hasTerm(token,'johor')&&!/western|eastern|west|east/i.test(token))match=true;
               if(match)break;
             }
@@ -15201,7 +15147,126 @@ ${a.instruction}` : ''
     }
     return records;
   }
-  window.__malaysiaMarineLogic={COLORS,STROKES,RANK,norm,shortZone,partMatch,normalizePart,sections,parseTextBlocks,getMarineCoverage};
+  // Snap each coastal arc to the live state ring. The middle anchor selects the
+  // seaward route even when vertex order is reversed. Never close a mainland arc.
+  const shoreArcs={"PLS":[[["coast_pls",[100.19923,6.25713],[100.15796,6.31697],[100.12029,6.42166]]]],"KDH":[[["coast_kdh",[100.36212,5.57538],[100.3589,5.84499],[100.19923,6.25713]]]],"PNG":[[["coast_png",[100.40026,5.12702],[100.40411,5.31705],[100.36212,5.57538]]]],"PRK":[[["coast_prk",[100.81785,3.85113],[100.59111,4.43141],[100.40026,5.12702]]]],"SGR":[[["coast_sgr",[101.70974,2.60216],[101.36365,3.05032],[100.81809,3.85124]]]],"NSN":[[["coast_nsn",[101.97413,2.39138],[101.83934,2.49152],[101.70974,2.60216]]]],"MLK":[[["coast_mlk",[102.48895,2.09882],[102.19592,2.21831],[101.97413,2.39138]]]],"JHR":[[["west_johor",[103.70202,1.45052],[103.20579,1.61423],[102.48895,2.09882]],["east_johor",[103.61755,2.6522],[104.10518,1.90399],[103.70202,1.45052]]]],"PHG":[[["coast_phg",[103.44507,4.18128],[103.37724,3.63697],[103.61755,2.6522]]]],"TRG":[[["coast_trg",[102.53662,5.8473],[103.40888,4.78446],[103.44507,4.18128]]]],"KTN":[[["coast_ktn",[102.08677,6.24397],[102.17652,6.20933],[102.53662,5.8473]]]],"SWK":[[["sarawak_coast",[109.6448,2.08127],[110.93076,1.52393],[113.97139,4.5985]],["sarawak_coast",[115.0209,4.89681],[115.04621,4.8767],[115.06848,4.87287]],["sarawak_coast",[115.15543,4.91258],[115.29857,4.90917],[115.43875,4.97422]]]],"SBH":[[["western_sabah",[115.43875,4.97422],[116.32302,6.34948],[117.25689,6.7419]],["eastern_sabah",[117.25689,6.7419],[118.27544,5.813],[117.5953,4.20309]]],[["eastern_sabah",[117.68157,4.16955],[117.66898,4.26485],[117.89666,4.16888]]],[["western_sabah",[117.24267,7.18949],[117.06881,7.17315],[117.26477,7.34809]],["eastern_sabah",[117.26477,7.34809],[117.25977,7.25456],[117.24267,7.18949]]]]};
+  const shoreCodes={kedah:'KDH',kelantan:'KTN',perak:'PRK','pulau pinang':'PNG',penang:'PNG',
+    'negeri sembilan':'NSN',melaka:'MLK',malacca:'MLK',perlis:'PLS',pahang:'PHG',
+    terengganu:'TRG',labuan:'LBN',selangor:'SGR',sabah:'SBH',johor:'JHR',sarawak:'SWK'};
+  const shoreCache=new WeakMap();
+  const shoreColors={thunderstorm:'#23b9e7',first:'#ffe543',second:'#ff922e',third:'#ed4044'};
+  function stateShores(state){
+    if(shoreCache.has(state))return shoreCache.get(state);
+    const lines=new Map();
+    function append(zone,coords){
+      if(coords.length<2)return;
+      if(!lines.has(zone))lines.set(zone,[]);
+      lines.get(zone).push(coords);
+    }
+    const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;
+    for(const f of state?.features||[]){
+      const p=f.properties||{},g=f.geometry;
+      const rawCode=String(p.state_code||p.state||'').trim().toUpperCase();
+      const stateName=norm(p.state_name||p.name_full||p.name||p.state).replace(/^(?:wilayah persekutuan|w p|wp) /,'');
+      const code=shoreCodes[stateName]||rawCode;
+      if(!shoreArcs[code]&&code!=='LBN')continue;
+      const polys=g?.type==='MultiPolygon'?g.coordinates:g?.type==='Polygon'?[g.coordinates]:[];
+      const rings=polys.map(poly=>poly[0]).filter(r=>r?.length>3);
+      const used=new Set();
+      function nearest(point,ring){
+        let idx=0,dist=Infinity;
+        for(let j=0;j<ring.length-1;j++){
+          const d=d2(point,ring[j]);
+          if(d<dist){dist=d;idx=j;}
+        }
+        return {idx,dist};
+      }
+      for(const arcs of shoreArcs[code]||[]){
+        const anchor=arcs[0][1];
+        let ring=null,best=Infinity;
+        for(const r of rings){
+          const score=nearest(anchor,r).dist;
+          if(score<best){ring=r;best=score;}
+        }
+        if(!ring||best>.04**2)continue;
+        used.add(ring);
+        for(const [zone,start,via,end] of arcs){
+          const hits=[start,via,end].map(pt=>nearest(pt,ring));
+          if(hits.some(h=>h.dist>.04**2))continue;
+          const [a,b,c]=hits.map(h=>h.idx),n=ring.length-1;
+          if(new Set([a,b,c]).size<3)continue;
+          const step=(b-a+n)%n<(c-a+n)%n?1:-1;
+          const path=[ring[a]];
+          for(let i=a;i!==c;){i=(i+step+n)%n;path.push(ring[i]);}
+          append(zone,path);
+        }
+      }
+      for(const r of rings){
+        if(used.has(r))continue;
+        // Only offshore islands may use an entire ring. Skip large unmatched
+        // mainland shapes and the straight international cut on Sebatik.
+        let west=180,east=-180,south=90,north=-90;
+        for(const [x,y] of r){west=Math.min(west,x);east=Math.max(east,x);south=Math.min(south,y);north=Math.max(north,y);}
+        if(east-west>.55||north-south>.48||code==='PLS'||code==='KTN'||code==='NSN')continue;
+        if(code==='SBH'&&west<117.75&&east>117.84&&south<4.18)continue;
+        const x=(west+east)/2;
+        const zone=code==='SBH'?(x<117.25?'western_sabah':'eastern_sabah'):
+          code==='JHR'?(x<103.71?'west_johor':'east_johor'):
+          code==='SWK'?'sarawak_coast':'coast_'+code.toLowerCase();
+        append(zone,r);
+      }
+    }
+    if(state&&lines.size)shoreCache.set(state,lines);
+    return lines;
+  }
+  function activeShores(state,marine,records){
+    if(!records?.size)return [];
+    const shores=stateShores(state),out=[];
+    for(const f of marine?.features||[]){
+      const p=f.properties,rec=records.get(p.zone_id);
+      if(p.section!=='coastal'||!shoreColors[rec?.level])continue;
+      const coords=shores.get(p.zone);
+      if(coords?.length)out.push({type:'Feature',properties:{...p,level:rec.level},geometry:{type:'MultiLineString',coordinates:coords}});
+    }
+    return out.sort((a,b)=>RANK[a.properties.level]-RANK[b.properties.level]);
+  }
+  function addShores(target,state,marine,records,renderer,onClick){
+    const lines=activeShores(state,marine,records);
+    if(!lines.length)return;
+    const common={fill:false,fillOpacity:0,lineCap:'round',lineJoin:'round',smoothFactor:.45,...(renderer?{renderer}:{})};
+    L.geoJSON(lines,{...common,interactive:false,color:'#173d50',weight:5.4,opacity:.76}).addTo(target);
+    L.geoJSON(lines,{...common,interactive:true,weight:3.3,opacity:1,
+      style:f=>({color:shoreColors[f.properties.level]}),
+      onEachFeature:(f,layer)=>{
+        const p=f.properties,box=document.createElement('span');
+        const grade={thunderstorm:'海上雷雨',first:'第一類',second:'第二類',third:'第三類'}[p.level];
+        box.textContent=(p.display_name||p.name_en||p.zone)+' · '+grade;
+        layer.bindTooltip(box,{sticky:true,direction:'top',className:'twCountyLabel'});
+        layer.on({mouseover:()=>layer.setStyle({weight:4.5}),mouseout:()=>layer.setStyle({weight:3.3})});
+        if(onClick)layer.on('click',onClick);
+      }
+    }).addTo(target);
+  }
+  function strokeShores(ctx,project,lines){
+    if(!lines.length)return;
+    ctx.save();ctx.lineJoin='round';ctx.lineCap='round';ctx.globalAlpha=1;
+    for(const border of [true,false]){
+      ctx.lineWidth=border?4.5:2.85;
+      for(const f of lines){
+        ctx.beginPath();
+        for(const path of f.geometry.coordinates){
+          for(let i=0;i<path.length;i++){
+            const [x,y]=project(path[i][0],path[i][1]);
+            if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+          }
+        }
+        ctx.strokeStyle=border?'rgba(23,61,80,.85)':shoreColors[f.properties.level];
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  window.__malaysiaMarineLogic={stateShores,activeShores,addShores,strokeShores,COLORS,STROKES,RANK,norm,shortZone,partMatch,normalizePart,sections,parseTextBlocks,getMarineCoverage};
 })();
 
   // Final Malaysia warning handler: active marine and land alerts share the all-warnings view.
@@ -15258,6 +15323,8 @@ ${a.instruction}` : ''
       'beluran labuk sugut paitan combined legacy boundary':['beluran','labuk sugut','labuk and sugut','labuk dan sugut'],
       'keningau':['keningau'],
       'nabawan':['nabawan','pensiangan'],
+      'maradong':['meradong'], 'meradong':['maradong'],
+      'beluran':['labuk sugut','labuk and sugut','labuk dan sugut'],
       'lubok antu':['lubok antu','lubuk antu'],
       'larut dan matang':['larut dan matang','larut matang','larut and matang']
     };
@@ -15281,9 +15348,9 @@ ${a.instruction}` : ''
     };
     const SARAWAK_DIVISION_DISTRICTS = {
       'kuching':['Kuching','Bau','Lundu'],
-      'samarahan':['Samarahan','Asajaya','Simunjan'],
-      'serian':['Serian','Tebedu'],
-      'sri aman':['Sri Aman','Lubok Antu'],
+      'samarahan':['Samarahan','Asajaya','Simunjan','Gedong','Sebuyau'],
+      'serian':['Serian','Tebedu','Siburan'],
+      'sri aman':['Sri Aman','Lubok Antu','Lingga','Pantu'],
       'betong':['Betong','Saratok','Pusa','Kabong'],
       'sarikei':['Sarikei','Maradong','Julau','Pakan'],
       'sibu':['Sibu','Kanowit','Selangau'],
@@ -15376,8 +15443,8 @@ ${a.instruction}` : ''
         if(part.trim())chunks.push(part);
       }
       // Some bulletins use Malay 'di negeri' when text_en isn't available.
-      if(!chunks.length && !w?.text_en){
-        const bm=txt.match(/\b(?:di negeri|di negeri negeri|di kawasan negeri)\s+(.+?)(?:\bsehingga\b|$)/i);
+      if(!chunks.length){
+        const bm=txt.match(/\bdi\s+(?:kawasan\s+)?negeri(?:[- ]negeri)?\s+([\s\S]+?)(?:\bsehingga\b|$)/i);
         if(bm)chunks.push(bm[1]);
       }
       return chunks;
@@ -15410,10 +15477,29 @@ ${a.instruction}` : ''
     // Inside a bracket commas, bullets and "and"/"dan" separate districts;
     // "Labuk & Sugut" remains one official area name.
     function splitDistrictNames(txt){
-      return String(txt||'').replace(/\s+(?:and|dan)\s+/gi,', ')
+      return String(txt||'').replace(/\bLabuk\s*(?:&|and|dan)\s*Sugut\b/gi,'Labuk & Sugut')
+        .replace(/\s+(?:and|dan)\s+/gi,', ')
         .split(/[,;•●]/).map(s=>s.trim()).filter(Boolean);
     }
+    // An old polygon is never an alias for a separate, newly gazetted district.
+    function districtNotice(missing, legacy, short=false){
+      const names=[...new Set(missing.map(s=>s.match(/\(([^()]*)\)$/)?.[1]||s.replace(/^[^:]+:\s*/,'')))];
+      const lines=[];
+      if(names.length)lines.push('無法單獨標示 '+(short && names.join('、').length>50 ? names.length+' 個地區' : names.join('、')));
+      if(legacy.size)lines.push(short?'部分區域沿用舊縣界':'沿用舊縣界 '+[...legacy].join('、')+'，上色範圍可能較大');
+      return lines.length ? lines.join('。')+'。請以氣象局公告為準。' : '';
+    }
     function parseCoverage(w, districtFeatures){
+      const legacy=new Set();
+      const checkLegacy=(sk,f)=>{
+        const check={
+          'sabah|keningau':['Sook'], 'sabah|beluran':['Paitan'],
+          'sabah|papar':['Membakut'], 'sabah|beaufort':['Membakut'],
+          'sarawak|sri aman':['Pantu','Lingga'], 'sarawak|simunjan':['Gedong','Sebuyau'],
+          'sarawak|serian':['Siburan']
+        }[sk+'|'+geoDistrict(f)];
+        if(check?.some(n=>!(inState.get(sk)||[]).some(other=>geoDistrict(other)===norm(n))))legacy.add(displayDistrict(f));
+      };
       const fullStates=new Set(), districts=new Set(), unresolved=[];
       const inState=new Map();
       districtFeatures.forEach(f=>{
@@ -15426,6 +15512,7 @@ ${a.instruction}` : ''
         let hits=0;
         (inState.get(sk)||[]).forEach(f=>{
           if(districtAliases(f).includes(wanted)){
+            checkLegacy(sk,f);
             districts.add(`${sk}|${geoDistrict(f)}`);hits++;
           }
         });
@@ -15449,6 +15536,7 @@ ${a.instruction}` : ''
           const p=f.properties||{};
           if(norm(p.met_division||p.administrative_division)===div ||
              groups[div]?.some(n=>norm(n)===norm(p.name_original||p.name_full||p.name))){
+            if(sk==='sabah' && (div==='interior'||div==='west coast') && ['papar','beaufort'].includes(geoDistrict(f)))checkLegacy(sk,f);
             districts.add(`${sk}|${geoDistrict(f)}`);hits++;
           }
         });
@@ -15506,7 +15594,7 @@ ${a.instruction}` : ''
           unresolved.push(`${STATE_NAMES[sk]||sk}: ${rest}`);
         });
       });
-      return {fullStates,districts,unresolved};
+      return {fullStates,districts,unresolved,legacy};
     }
     // MET continuous-rain notices can contain two DIFFERENT warnings inside one API record.
     // Do not let a SEVERE (Section A) headline color ALERT (Section B) areas.
@@ -15546,7 +15634,7 @@ ${a.instruction}` : ''
       return ({all:'全部警報',rain_all:'所有降雨警報',thunderstorm:'豪雨警報',continuous:'長命雨警報',sea:'海象警報',typhoon:'颱風警報'})[v] || '馬來西亞警報';
     }
     function collectAreas(){
-      const stateWarnings=new Map(),districtWarnings=new Map(),unresolved=[];
+      const stateWarnings=new Map(),districtWarnings=new Map(),unresolved=[],legacy=new Set();
       const fs=myDistrictGeoJSON?.features || [];
       const allStateKeys=new Set((myStateGeoJSON?.features || []).map(geoState));
       const selectedType=q('myTypeFilter')?.value || 'all';
@@ -15559,8 +15647,9 @@ ${a.instruction}` : ''
         });
         cov.districts.forEach(key=>record(districtWarnings,key,w,info.level));
         unresolved.push(...cov.unresolved);
+        cov.legacy.forEach(name=>legacy.add(name));
       });
-      return {stateWarnings,districtWarnings,unresolved};
+      return {stateWarnings,districtWarnings,unresolved,notice:districtNotice(unresolved,legacy),imageNote:districtNotice(unresolved,legacy,true)};
     }
     function setupControls(){
       const sel=q('myTypeFilter');
@@ -15619,17 +15708,12 @@ ${a.instruction}` : ''
         window.__malaysiaMarineStatus=affected;
         myMarineLayer=L.geoJSON(myMarineGeoJSON,{
           renderer:myRenderer,smoothFactor:.45,interactive:true,
-          // Draw shipping grid at rest, but show coastal strips only with a real warning.
-          // Coastal warning polygons are already non-overlapping in the GeoJSON.
-          filter:f=>f.properties.section==='shipping' || f.properties.zone_id==='coast_lbn_whole' || (f.properties.section==='coastal' && affected.has(f.properties.zone_id)),
+          filter:f=>f.properties.section==='shipping',
           style:f=>{
             const l=affected.get(f.properties.zone_id)?.level||'none';
-            const isCoast=f.properties.section==='coastal';
-            return {color:marine.STROKES[l]||marine.STROKES.none,
-              weight:l==='none'?(f.properties.zone_id==='coast_lbn_whole'?1.1:.5):(isCoast?1.25:1.6),
-              fillColor:marine.COLORS[l]||marine.COLORS.none,
-              fillOpacity:l==='none'?0:(isCoast?.93:.58),
-              opacity:l==='none'?(f.properties.zone_id==='coast_lbn_whole'?.75:.30):.95,interactive:true};
+            return {color:marine.STROKES[l]||marine.STROKES.none,weight:l==='none'?.5:1.6,
+              fillColor:marine.COLORS[l]||marine.COLORS.none,fillOpacity:l==='none'?0:.58,
+              opacity:l==='none'?.30:.95,interactive:true};
           },
           onEachFeature:(f,layer)=>{
             const r=affected.get(f.properties.zone_id),part=f.properties.part;
@@ -15639,6 +15723,7 @@ ${a.instruction}` : ''
             layer.on({mouseover:()=>layer.setStyle({weight:2.6,fillOpacity:r?.68:.14}),mouseout:()=>myMarineLayer?.resetStyle(layer)});
           }
         }).addTo(myMap);
+        marine.addShores(myMarineLayer,myStateGeoJSON,myMarineGeoJSON,affected,myRenderer);
         const marineLabels=[
           ['PHUKET',[9.55,96.0]],['SAMUI',[9.5,102.6]],['NORTH S.M.',[6.72,97.9]],['SOUTH S.M.',[3.55,101.0]],
           ['TIOMAN',[5.0,104.15]],['CONDORE',[7.5,107.5]],['BUNGURAN',[1.8,107.5]],
@@ -15657,7 +15742,7 @@ ${a.instruction}` : ''
           try{myMap.fitBounds([[.1,93.4],[11.5,119.9]],{padding:[12,12]});}catch(e){}
         });
         const marineCount=new Set([...affected.keys()].map(k=>k.replace(/_(northwest|northeast|southwest|southeast|north|south|west|east|whole)$/,''))).size;
-        if(q('myMapHint'))q('myMapHint').textContent=`海上警報示意：${marineCount} 個受影響海域 · 按警報級別上色。海域邊界根據參考圖估算，非官方航海座標。`;
+        if(q('myMapHint'))q('myMapHint').textContent=`海上警報示意：${marineCount} 個受影響海域。彩線標示沿海警報，色塊標示外海警報，僅供示意。`;
         return;
       }
       if(legend)legend.innerHTML=`<span><i style="background:#38bdf8;border-color:#0369a1"></i> 豪雨警報</span><span><i style="background:#fff35a;border-color:#c9a500"></i> 黃色警報</span><span><i style="background:#ffa733;border-color:#cf6400"></i> 橙色警報</span><span><i style="background:#e53935;border-color:#960000"></i> 紅色警報</span>`;
@@ -15665,7 +15750,7 @@ ${a.instruction}` : ''
         if(q('myMapHint'))q('myMapHint').textContent='GeoJSON 載入失敗；請確認 data/malaysia.state.geojson 和 data/malaysia.district.geojson 路徑。';
         setTimeout(()=>myMap.invalidateSize(),80);return;
       }
-      const {stateWarnings,districtWarnings,unresolved}=collectAreas();
+      const {stateWarnings,districtWarnings,unresolved,notice}=collectAreas();
       const bounds=L.featureGroup();
       if(myStateGeoJSON){
         myStateLayer=L.geoJSON(myStateGeoJSON,{
@@ -15702,14 +15787,11 @@ ${a.instruction}` : ''
         const affectedZones=new Set();
         myMarineLayer=L.geoJSON(myMarineGeoJSON,{
           renderer:myRenderer,smoothFactor:.45,interactive:true,
-          filter:f=>['shipping','coastal'].includes(f.properties?.section) && marineAffected.has(f.properties.zone_id),
+          filter:f=>f.properties?.section==='shipping' && marineAffected.has(f.properties.zone_id),
           style:f=>{
             const lvl=marineAffected.get(f.properties.zone_id)?.level||'none';
-            const isCoast=f.properties.section==='coastal';
-            return {color:marine.STROKES[lvl]||marine.STROKES.none,
-              weight:isCoast?1.5:1.9,opacity:.98,
-              fillColor:marine.COLORS[lvl]||marine.COLORS.none,
-              fillOpacity:isCoast?.78:.53,lineJoin:'round'};
+            return {color:marine.STROKES[lvl]||marine.STROKES.none,weight:1.9,opacity:.98,
+              fillColor:marine.COLORS[lvl]||marine.COLORS.none,fillOpacity:.53,lineJoin:'round'};
           },
           onEachFeature:(f,layer)=>{
             const rec=marineAffected.get(f.properties.zone_id);
@@ -15720,10 +15802,11 @@ ${a.instruction}` : ''
               {sticky:true,direction:'top',className:'twCountyLabel'});
             layer.on({mouseover:()=>layer.setStyle({weight:2.6,fillOpacity:.72}),
               mouseout:()=>myMarineLayer?.resetStyle(layer)});
-            if(f.properties.section==='shipping')affectedZones.add(f.properties.zone);
-            else affectedZones.add(f.properties.zone_id);
+            affectedZones.add(f.properties.zone);
           }
         });
+        marine.addShores(myMarineLayer,myStateGeoJSON,myMarineGeoJSON,marineAffected,myRenderer);
+        for(const f of myMarineGeoJSON.features)if(f.properties.section==='coastal'&&marineAffected.has(f.properties.zone_id))affectedZones.add(f.properties.zone_id);
         if(myMarineLayer.getLayers().length){
           myMarineLayer.addTo(myMap);
           bounds.addLayer(myMarineLayer);
@@ -15735,9 +15818,9 @@ ${a.instruction}` : ''
       }
       requestAnimationFrame(()=>{myMap.invalidateSize();try{myMap.fitBounds(bounds.getBounds(),{padding:[18,18]});}catch(e){}});
       const matched=stateWarnings.size+districtWarnings.size;
-      if(q('myMapHint'))q('myMapHint').textContent=selection==='all'
+      if(q('myMapHint'))q('myMapHint').textContent=notice || (selection==='all'
         ? `陸地：${stateWarnings.size} 個完整州屬、${districtWarnings.size} 個受影響縣區；海域：${marineAffectedCount} 個受影響區域。`
-        : (matched ? `已標示 ${stateWarnings.size} 個完整州屬、${districtWarnings.size} 個受影響縣區。` : '目前沒有可標示的陸地警報。');
+        : (matched ? `已標示 ${stateWarnings.size} 個完整州屬、${districtWarnings.size} 個受影響縣區。` : '目前沒有可標示的陸地警報。'));
     }
     // Preserve numeric decimals such as 3.5 metres; never break on a decimal point.
     function fmtDateCard(v){
@@ -15910,7 +15993,7 @@ ${a.instruction}` : ''
         return `<section class="myLocationGroup"><div class="myAreaCaption">${html(g.title)} <span>${html(stats)}</span></div>${whole}${plain}${divisions}</section>`;
       }).join('')}</div>`:'';
       const onlySection=text.replace(/^SECTION\s+[A-Z]\s*:\s*CONTINUOUS\s+RAIN\s+WARNING\s*\([^)]*\)\s*/i,'');
-      const summary=groups.length?onlySection.replace(/\b(?:over|across|in)\s+the\s+states? of\s+[\s\S]+?\s+until/i,'in the areas listed above until'):onlySection;
+      const summary=groups.length?onlySection.replace(/\b(?:over|across|in)\s+the\s+states? of\s+[\s\S]+?\s+until/i,'in the areas listed above until').replace(/\bdi\s+(?:kawasan\s+)?negeri(?:[- ]negeri)?\s+[\s\S]+?\s+sehingga\b/i,'di kawasan yang disenaraikan di atas sehingga'):onlySection;
       return `${zones}<p class="myLandSummary">${html(summary)}</p>`;
     }
     function buildWarningBody(w,info){
@@ -15923,6 +16006,11 @@ ${a.instruction}` : ''
         markup=found.map(m=>renderMarineSection(sectionFromEnglish(m[1].toUpperCase(),m[2]))).join('');
       }else if(k==='thunderstorm'||k==='continuous')markup=renderLandContent(text);
       else markup=`<p class="myLandSummary">${html(text)}</p>`;
+      if(info.map && myDistrictGeoJSON?.features?.length){
+        const cov=parseCoverage(w,myDistrictGeoJSON.features);
+        const note=districtNotice(cov.unresolved,cov.legacy);
+        if(note)markup+='<p role="note" style="border-inline-start:3px solid #d89a39;padding:4px 10px;margin:10px 0;line-height:1.65;font-weight:600;overflow-wrap:anywhere">地圖提示　'+html(note)+'</p>';
+      }
       const rawSource=w?._metOriginalText||text;
       return `${markup}<details class="myOriginalNotice"><summary>查看完整官方原文</summary><div>${html(rawSource)}</div></details>`;
     }
@@ -20038,8 +20126,7 @@ ${a.instruction}` : ''
       if(document.querySelector('#trackGalleryShell .trackMapFrame.trackImageOnly')) return;
       scheduleRender(300);
     });
-    // refresh the interactive map once with the cleaned cone function
-    setTimeout(()=>{ try{ if(typeof renderTyphoonLayers==='function') renderTyphoonLayers({ fit:false }); }catch(e){} }, 500);
+    // The map now draws the cone at data load and on zoom only.
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', hook, {once:true}); else hook();
 })();
@@ -20442,8 +20529,8 @@ ${a.instruction}` : ''
 
   function redrawInteractiveMap(){
     try{
-      if(typeof window.renderTyphoonLayers==='function'){
-        window.renderTyphoonLayers({fit:false});
+      if(typeof window.renderTyphoonLayers==='function'&&!window.tyClock?.active()&&map&&points.length){
+        drawForecastCone();
       }
     }catch(e){}
   }
@@ -21174,6 +21261,7 @@ ${a.instruction}` : ''
   let animFrameId=null;
   let animLayers=[];
   let animRunning=false;
+  let session=null,rate=1;
   let animHoldTimer=null;
   let dimmedDuringAnim=false;
 
@@ -21484,12 +21572,13 @@ function animStrengthAt(firstLevel,lastLevel,fraction){
     setStaticDateLabelsHidden(false);
     setAnimButtonState(false);
     window.__tyForecastAnimFrame=null;
+    session=null;window.tyTools?.rest();
   }
 
   function ensureAnimationPane(){
     if(!map?.getPane('forecastAnimPane')){
       map.createPane('forecastAnimPane');
-      map.getPane('forecastAnimPane').style.zIndex='386';
+      map.getPane('forecastAnimPane').style.zIndex='425';
       map.getPane('forecastAnimPane').style.pointerEvents='none';
     }
   }
@@ -21528,6 +21617,7 @@ function animStrengthAt(firstLevel,lastLevel,fraction){
     setTimeout(()=>setStaticDateLabelsHidden(true), 80);
 
     // Re-enter the same animation loop from its current elapsed progress.
+    if(session?.paused){session.paint();return;}
     if(typeof window.__tyForecastAnimFrame === 'function' && !animFrameId){
       animFrameId=requestAnimationFrame(window.__tyForecastAnimFrame);
     }
@@ -21560,7 +21650,7 @@ function animStrengthAt(firstLevel,lastLevel,fraction){
     });
   }
 
-  function startForecastAnimation(){
+  function startForecastAnimation(startPaused=false){
     if(animRunning){ stopForecastAnimation(true); return; }
     if(typeof map==='undefined' || !map) return;
 
@@ -21568,7 +21658,7 @@ function animStrengthAt(firstLevel,lastLevel,fraction){
     if(!groups.length){ refreshAnimButtonAvailability(); return; }
 
     removeAnimLayers();
-    ensureAnimationPane();
+    map.closePopup();ensureAnimationPane();
     setPathDimmed(true);
     setStaticDateLabelsHidden(true);
     setAnimButtonState(true);
@@ -21710,44 +21800,32 @@ function animStrengthAt(firstLevel,lastLevel,fraction){
     */
     const totalForecastHours=Math.max(1,Math.ceil((globalEnd-globalStart)/HOUR_MS));
     const MS_PER_FORECAST_HOUR=260;
-    const duration=Math.max(1800,totalForecastHours*MS_PER_FORECAST_HOUR);
+    const duration=(globalEnd-globalStart)/HOUR_MS*MS_PER_FORECAST_HOUR;
+    let cursor=globalStart,lastTick=0;
     animStartedAt=performance.now();
     animPausedAt=0;
     animPausedTotal=0;
     animMapInteracting=false;
 
-    function ease(t){ return t<.5 ? 2*t*t : 1 - Math.pow(-2*t+2,2)/2; }
-
     function frame(now){
-      if(!animRunning) return;
-
-      // Leaflet is zooming/panning: do not mutate vector layers during its
-      // transform. The zoom remains fully responsive and the animation clock
-      // is frozen until interaction ends.
-      if(animMapInteracting || map?._animatingZoom){
-        if(!animMapInteracting) pauseAnimationForMapInteraction();
-        return;
+      animFrameId=null;
+      if(!animRunning||!session||session.paused||animMapInteracting)return;
+      if(map._animatingZoom){pauseAnimationForMapInteraction();return;}
+      const delta=lastTick?Math.min(100,Math.max(0,now-lastTick)):0;
+      lastTick=now;
+      cursor=Math.min(globalEnd,cursor+delta*rate*HOUR_MS/MS_PER_FORECAST_HOUR);
+      paint();
+      if(cursor>=globalEnd){
+        session.paused=true;window.tyTools?.tick(cursor,true);return;
       }
-
-      const elapsed=Math.max(0, now-animStartedAt-animPausedTotal);
-      const raw=Math.max(0,Math.min(1,elapsed/duration));
-
-      // Continuous position/radius movement, but a discrete 1-hour clock.
-      const hourPosition=Math.min(totalForecastHours, elapsed/MS_PER_FORECAST_HOUR);
-      const wholeHour=Math.floor(hourPosition);
-      const withinHour=Math.max(0,Math.min(1,hourPosition-wholeHour));
-      const smoothWithin=ease(withinHour);
-
-      const baseHourTime=globalStart + wholeHour*HOUR_MS;
-      const continuousGlobalTime=Math.min(
-        globalEnd,
-        baseHourTime + smoothWithin*HOUR_MS
-      );
-      const displayedGlobalTime=Math.min(
-        globalEnd,
-        globalStart + wholeHour*HOUR_MS
-      );
-
+      animFrameId=requestAnimationFrame(frame);
+    }
+    function paint(){
+      if(!session||animMapInteracting)return;
+      const continuousGlobalTime=cursor,displayedGlobalTime=cursor;
+      const raw=(cursor-globalStart)/(globalEnd-globalStart);
+      const showWind=document.getElementById('toggleRings')?.checked;
+      window.tyTools?.tick(cursor,session.paused);
       const pulseGrow=1 + .38*Math.sin(raw*Math.PI*10);
 
       animated.forEach(g=>{
@@ -21775,10 +21853,12 @@ function animStrengthAt(firstLevel,lastLevel,fraction){
           const portion=Math.max(0,Math.min(1,(continuousGlobalTime-ta)/Math.max(1,tb-ta)));
           for(const piece of seg.pieces){
             if(continuousGlobalTime<=ta || portion<=piece.f0){
-              piece.path.setLatLngs([]);
+              if(piece.drawn){piece.path.setLatLngs([]);piece.drawn=0}
               continue;
             }
             const f1=Math.min(piece.f1,portion);
+            if(piece.drawn===f1&&piece.path.options.opacity>0)continue;
+            piece.drawn=f1;
             piece.path.setLatLngs([
               [lerp(Number(seg.a.lat),Number(seg.b.lat),piece.f0),lerp(Number(seg.a.lon),Number(seg.b.lon),piece.f0)],
               [lerp(Number(seg.a.lat),Number(seg.b.lat),f1),lerp(Number(seg.a.lon),Number(seg.b.lon),f1)]
@@ -21806,39 +21886,61 @@ function animStrengthAt(firstLevel,lastLevel,fraction){
         g.ring.setLatLng(state.current);
         g.ring.setStyle({
           color:state.color,
-          opacity:.82,
+          opacity:showWind&&state.radiusKm>0?.82:0,
           fillColor:state.color,
-          fillOpacity:.09
+          fillOpacity:showWind&&state.radiusKm>0?.09:0
         });
         g.ring.setRadius(Math.max(0,kmToMeters(state.radiusKm || 0)));
-        const valid10=Number.isFinite(state.radius10Km) && state.radius10Km>0
+        const valid10=showWind&&Number.isFinite(state.radius10Km) && state.radius10Km>0
           && state.radius10Km<=state.radiusKm;
         g.ring10.setLatLng(state.current);
         g.ring10.setStyle({color:state.color,opacity:valid10 ? .92 : 0,
           fillColor:state.color,fillOpacity:valid10 ? .26 : 0});
         g.ring10.setRadius(valid10?kmToMeters(state.radius10Km):0);
 
+        // The shared clock is in the footer, so identify moving storms by name.
+        const text=String(g.route[0].typhoonName||'').replace(/^CWA[｜|]/,'');
+        const showName=animated.length>1&&document.getElementById('toggleLabels')?.checked;
         g.label.setLatLng(state.current);
-        try{ g.label.setOpacity(1); }catch(e){}
-        const icon=g.label.getIcon && g.label.getIcon();
-        if(icon && typeof icon.options==='object'){
-          // Every visible storm uses the SAME whole-hour valid time label.
-          icon.options.html=badgeIconHtml(state.color,fmtAnimTimestamp(displayedGlobalTime));
-          try{ g.label.setIcon(icon); }catch(e){}
+        g.label.setOpacity(showName?1:0);
+        if(showName&&g.lastName!==text){
+          g.lastName=text;
+          const icon=g.label.getIcon();
+          icon.options.html=badgeIconHtml(state.color,escapeHtml(text));
+          g.label.setIcon(icon);
         }
       });
-
-      if(raw<1){
-        animFrameId=requestAnimationFrame(frame);
-      }else{
-        animFrameId=null;
-        animHoldTimer=setTimeout(()=>{ stopForecastAnimation(true); }, 1000);
-      }
     }
-
+    session={paused:startPaused,paint,
+      seek(t){
+        this.pause();cursor=Math.min(globalEnd,Math.max(globalStart,t));paint();
+      },
+      pause(){
+        this.paused=true;
+        if(animFrameId)cancelAnimationFrame(animFrameId);
+        animFrameId=null;lastTick=0;window.tyTools?.tick(cursor,true);
+      },
+      play(){
+        if(cursor>=globalEnd)cursor=globalStart;
+        this.paused=false;lastTick=0;
+        if(!animFrameId&&!animMapInteracting)animFrameId=requestAnimationFrame(frame);
+      }
+    };
     window.__tyForecastAnimFrame=frame;
-    animFrameId=requestAnimationFrame(frame);
+    paint();
+    if(!startPaused)session.play();
   }
+  window.tyClock={
+    active:()=>!!session,
+    toggle(){if(!session)startForecastAnimation();else if(session.paused)session.play();else session.pause()},
+    pause(){session?.pause()},
+    stop(){if(session)stopForecastAnimation(true)},
+    seek(t){if(!session)startForecastAnimation(true);session?.seek(t)},
+    rate(x){rate=x},
+    paint(){if(session){setStaticDateLabelsHidden(true);session.paint()}},
+    routes(){return currentForecastGroups().map(g=>routeTimeInfo(g.route).route).filter(a=>a.length>1)}
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)session?.pause()});
 
   function refreshAnimButtonAvailability(){
     if(!animControlButton) return;
@@ -21884,7 +21986,7 @@ function animStrengthAt(firstLevel,lastLevel,fraction){
       try{
         if(typeof L!=='undefined' && typeof map!=='undefined' && map){
           clearInterval(timer);
-          addAnimationControl();
+          if(!document.getElementById("tyDeck"))addAnimationControl();
           installAnimationMapInteractionHooks();
           refreshAnimButtonAvailability();
         }
@@ -21975,8 +22077,7 @@ function animStrengthAt(firstLevel,lastLevel,fraction){
     const toggleRings=document.getElementById('toggleRings');
     toggleRings?.addEventListener('change',()=>{
       if(animRunning){
-        // Keep the animation clean when the user toggles rings mid-play.
-        stopForecastAnimation(true);
+        session?.paint();
       }
       setTimeout(()=>{ try{ drawStormRingsCurrentAndForecast(); }catch(e){} }, 50);
     });
@@ -24003,7 +24104,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }catch{}
     return w.heading_en||w.heading_bm||w.warning_issue?.title_en||'詳見氣象局公告';
   }
-  function drawMyStart(ctx,items,filter,hasMarine){
+  function drawMyStart(ctx,items,filter,hasMarine,imageNote=''){
     const columns=Math.min(3,Math.max(1,items.length));
     const needed=items.length?Math.ceil(items.length/columns)*218:105;
     const H=867+needed+74;
@@ -24012,14 +24113,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     print.section(ctx,36,205,'警報分布');
     const legend=[['豪雨／海上雷雨','#2bb6df'],['黃色／第一類','#f5e064'],['橙色／第二類','#ffab51'],['紅色／第三類','#e65a55']];
     legendRow(ctx,legend,820,205,760);
-    print.section(ctx,36,842,'警報明細','發布及生效時間以氣象局公告為準',1563);
+    print.section(ctx,36,842,'警報明細',imageNote||'發布及生效時間以氣象局公告為準',1563);
     if(items.length){
       items.forEach((item,i)=>{
         const n=Math.min(columns,items.length-Math.floor(i/columns)*columns),width=(1528-(n-1)*16)/n;
         alertTile(ctx,item,36+i%columns*(width+16),866+Math.floor(i/columns)*218,width,203,'my',i)
       })
     }else blank(ctx,36,866,1528,91,'目前沒有符合所選分類的警報');
-    print.foot(ctx,W,H,'資料來源  馬來西亞氣象局   ·   MET Malaysia', hasMarine?'海域分區僅供示意  /  ItzSeir':'筱風  /  ItzSeir')
+    print.foot(ctx,W,H,'資料來源  馬來西亞氣象局   ·   MET Malaysia', hasMarine?'彩線為沿海警報，海域分區僅供示意  /  ItzSeir':'筱風  /  ItzSeir')
   }
   function drawTwStart(ctx,items){
     const extraRows=Math.ceil(Math.max(0,items.length-4)/3),H=1100+extraRows*216+(items.length===3?80:0);
@@ -24131,7 +24232,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   function geoFeatureBox(f){
     let a=Infinity,b=Infinity,c=-Infinity,d=-Infinity;
-    for(const poly of geometryParts(f))for(const ring of poly)for(const co of ring){
+    const parts=f.geometry?.type==='MultiLineString'?[f.geometry.coordinates]:geometryParts(f);
+    for(const poly of parts)for(const ring of poly)for(const co of ring){
       const lon=Number(co?.[0]),lat=Number(co?.[1]);
       if(!Number.isFinite(lon)||!Number.isFinite(lat))continue;
       a=Math.min(a,lon);b=Math.min(b,lat);c=Math.max(c,lon);d=Math.max(d,lat);
@@ -24190,7 +24292,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       if(grade)card.title+='  ·  '+grade;
       card.color=malaysiaDesignColor(lev);card.sub=myAreaLine(w,logic,dist,marineGeo);
     });
-    drawMyStart(ctx,warningCards,typeLabel,hasMarine);
+    drawMyStart(ctx,warningCards,typeLabel,hasMarine,areas.imageNote);
     const mapX=36,mapY=227,mapW=1528,mapH=567;
     ctx.save();ctx.beginPath();ctx.roundRect(mapX,mapY,mapW,mapH,15);ctx.clip();
     const seaGradient=ctx.createLinearGradient(0,mapY,0,mapY+mapH);
@@ -24199,8 +24301,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     const mapRegion={x:mapX+12,y:mapY+10,w:mapW-24,h:mapH-18};
     // Include neighboring countries without changing the warning area polygons.
     const highlighted=[];
+    const coastLines=window.__malaysiaMarineLogic?.activeShores(state,marineGeo,marineRec)||[];
+    highlighted.push(...coastLines);
     if(marineRec&&marineGeo?.features)highlighted.push(...marineGeo.features.filter(f=>
-      ['shipping','coastal'].includes(f.properties?.section)&&marineRec.has(f.properties.zone_id)));
+      f.properties?.section==='shipping'&&marineRec.has(f.properties.zone_id)));
     highlighted.push(...dist.features.filter(f=>{
       const key=`${logic.geoState(f)}|${logic.geoDistrict(f)}`;
       return dw.has(key)||sw.has(logic.geoState(f));
@@ -24242,17 +24346,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         active?'rgba(35,87,99,.68)':'rgba(91,135,133,.26)',active?.95:.48);
     }
     for(const f of state.features)drawable(ctx,f,project,null,'#486977',1.4);
-    // Draw only active coastal warnings; avoid the stacked translucent blue arcs.
-    if(marineGeo?.features?.length && marineRec){
-      for(const f of marineGeo.features){
-        if(f.properties?.section!=='coastal')continue;
-        const rec=marineRec.get(f.properties.zone_id);
-        if(!rec)continue;
-        ctx.save();ctx.globalAlpha=.75;
-        drawable(ctx,f,project,malaysiaDesignColor(rec.level,true),'#247e98',.8);
-        ctx.restore();
-      }
-    }
+    window.__malaysiaMarineLogic?.strokeShores(ctx,project,coastLines);
     mapLabels(ctx,state.features,project,mapRegion);
     // Quiet geographic labels for the surrounding context; never interpreted
     // as alert areas and positioned away from Malaysia's warning markers.
@@ -24711,9 +24805,9 @@ body.seir-weather #warnings .warningPanel[hidden]{display:none!important;}
     if(g.marine?.features?.length){
       L.geoJSON(g.marine,{
         interactive:true,
-        filter:f=>['shipping','coastal'].includes(f.properties?.section) && activeMarine.has(f.properties?.zone_id),
+        filter:f=>f.properties?.section==='shipping' && activeMarine.has(f.properties?.zone_id),
         style:f=>{const r=activeMarine.get(f.properties.zone_id), c=({thunderstorm:colors.blue,first:colors.yellow,second:colors.orange,third:colors.red})[r?.level]||'#39bce9';
-          return {color:c,weight:f.properties.section==='coastal'?1.1:1.0,opacity:.95,fillColor:c,fillOpacity:f.properties.section==='coastal'?.65:.4};},
+          return {color:c,weight:1,opacity:.95,fillColor:c,fillOpacity:.4};},
         onEachFeature:(f,ly)=>{
           const n=f.properties?.display_name||f.properties?.zone||'海象警報';
           ly.bindTooltip(`<b>${esc(n)}</b><div>海象警報</div>`,{sticky:true});ly.on('click',()=>showRegion('My'));
@@ -24739,6 +24833,7 @@ body.seir-weather #warnings .warningPanel[hidden]{display:none!important;}
         }
       }).addTo(group);
     }
+    ml?.addShores(group,g.state,g.marine,activeMarine,null,()=>showRegion('My'));
   }
   function drawHongKong(){
     // Hong Kong warning details live in the lower advisory section.
@@ -25462,5 +25557,304 @@ window.SeirExport=(()=>{
  return {show};
 })();
 </script>
+<style id="ty-interactive-style">
+#typhoonMapPanel{--tc:#4359c2;--ti:#1c2e49;--tm:#596b83;--tb:#d9e2ee;--tp:#fff;--ts:#f2f5fc;--tt:#e8edff;position:relative;isolation:isolate}
+[data-mode=dark] #typhoonMapPanel{--tc:#afbdff;--ti:#f0f4ff;--tm:#b6c4dc;--tb:#3a4963;--tp:#192438;--ts:#222f47;--tt:#303e67}
+body.seir-weather #tracker #typhoonMapPanel{display:flex!important;flex-direction:column!important;min-width:0;background:var(--tp)!important;color:var(--ti)!important}
+body.seir-weather #tracker #typhoonMapPanel #map{min-height:0!important;flex:1 1 0!important;height:auto!important;width:100%!important;z-index:1}
+body.seir-weather #tracker #typhoonMapPanel .ty-mobile-map-actions,body.seir-weather #tracker #typhoonMapPanel .mapHeader>strong,#typhoonMapPanel [hidden]{display:none!important}
+body.seir-weather #tracker #typhoonMapPanel .mapHeader{display:flex!important;align-items:center!important;justify-content:space-between!important;position:relative;z-index:5;padding:13px 15px!important;gap:8px!important;flex:0 0 auto!important;min-height:0!important;background:var(--tp)!important;border-bottom:1px solid var(--tb)!important;overflow:visible!important}
+#typhoonMapPanel :is(.tyActions,.tyChoice,.tyTransport,.tyMoment,.tyRuler,.tyToggles label){display:flex;align-items:center;gap:7px}
+#typhoonMapPanel .tyChoice{min-width:0;flex:1;gap:10px}
+#typhoonMapPanel .tyChoice:before{content:'';width:4px;height:21px;border-radius:3px;background:var(--tc)}
+#typhoonMapPanel :is(.tyBtn,.tySelect){all:unset;box-sizing:border-box;display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 11px;background:var(--tp);color:var(--ti);font:700 13px/1.2 'Noto Sans TC',sans-serif;border:1px solid var(--tb);border-radius:10px;cursor:pointer;transition:background .15s}
+#typhoonMapPanel select.tySelect{appearance:auto;min-width:0;max-width:100%;flex-shrink:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#typhoonMapPanel #tyChoice{font-size:16px;border:none;padding:0 3px;background:var(--tp);color:var(--ti);font-weight:800;max-width:min(100%,300px)}
+#typhoonMapPanel .tyBtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+#typhoonMapPanel .tyBtn:is(:hover,[aria-expanded=true]):not(:disabled){background:var(--tt);border-color:var(--tc);color:var(--tc)}
+#typhoonMapPanel :is(.tyBtn,.tySelect,input):disabled{opacity:.45;cursor:default}
+#typhoonMapPanel :is(.tyBtn,.tySelect,input):focus-visible,#fcstList .fcstCard:focus-visible{outline:3px solid #7598f4;outline-offset:1px}
+#typhoonMapPanel #tySettings{position:absolute;top:calc(100% - 3px);right:12px;width:min(358px,calc(100% - 24px));max-height:min(60dvh,440px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:16px;border-radius:15px;border:1px solid var(--tb);background:var(--tp);box-shadow:0 14px 42px #0f27442b;color:var(--ti);font-size:14px}
+#tySettings .tyToggles{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;margin:6px 0 12px}
+#tySettings .tyToggles label{padding:7px;cursor:pointer;font-weight:650;border-radius:7px;background:var(--ts)}
+#tySettings input{width:16px;height:16px;accent-color:#455bc8}
+body.seir-weather #tracker #typhoonMapPanel #tySettings .mapLegend{display:flex!important;flex-wrap:wrap!important;gap:9px 12px!important;justify-content:flex-start!important;overflow:visible!important;border-top:1px solid var(--tb);padding:13px 0 0!important}
+body.seir-weather #tracker #typhoonMapPanel #tySettings .legendItem{font-size:12px!important;color:var(--tm)!important;white-space:normal!important}
+#tyDeck{flex:0 0 auto;z-index:2;background:var(--tp);padding:11px 17px 13px;border-top:1px solid var(--tb);color:var(--ti);font:650 13px/1.45 'Noto Sans TC',sans-serif;font-variant-numeric:tabular-nums}
+#tyDeck .tyMoment{gap:10px;min-height:25px;justify-content:space-between}
+#tyDeck #tyStamp{font-size:15px;white-space:nowrap;font-weight:800}
+#tyDeck #tyState{font-size:12px;color:var(--tc);background:var(--tt);border-radius:6px;padding:3px 8px;white-space:nowrap}
+#tyDeck #tyInfo{min-width:0;flex:1;text-align:right;color:var(--tm);font-size:13px}
+#tyDeck .tyRuler{gap:16px;margin-top:8px}
+#tyDeck .tyTransport{gap:5px}
+#tyDeck button.tyBtn{width:35px;padding:0;border-radius:50%;min-height:35px;background:var(--ts);border:none}
+#tyDeck #tyPlay{background:#4559bb;color:#fff;width:40px;height:40px}
+#tyDeck #tyPlay:hover{background:#354aa7;color:#fff}
+#tyDeck #tySpeed{font-size:13px;padding:0 4px 0 9px;flex-shrink:0;min-width:65px;background:var(--ts)}
+#tyDeck .tyRail{position:relative;flex:1;min-width:0;display:flex;flex-direction:column}
+#tyRail{width:100%;height:27px;padding:0;margin:0;appearance:none;cursor:pointer;accent-color:var(--tc);background:linear-gradient(to right,var(--tc) var(--pct,0%),var(--tb) var(--pct,0%)) center/100% 5px no-repeat;border:none;display:block}
+#tyRail::-webkit-slider-thumb{appearance:none;width:16px;height:16px;background:#485cc4;border:2px solid white;box-shadow:0 1px 5px #1d365c55;border-radius:50%}
+#tyRail::-moz-range-thumb{width:13px;height:13px;background:#485cc4;border:2px solid white;border-radius:50%}
+#tyTicks{display:flex;justify-content:space-between;gap:6px;color:var(--tm);font-size:11px}
+#tyTicks span{white-space:nowrap}
+#typhoonMapPanel.tyPlaying .leaflet-ring-pane,#typhoonMapPanel.tyPlaying .leaflet-label-pane,#typhoonMapPanel.tyPlaying .leaflet-labelLine-pane{display:none!important}
+#typhoonMapPanel.tyNoGrid .leaflet-coordGrid-pane{display:none!important}
+#typhoonMapPanel .ty-label-icon{width:max-content}
+#typhoonMapPanel .tyForecastAnimBadge{max-width:175px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#typhoonMapPanel .leaflet-popup-content{margin:14px 20px 15px 16px;max-width:calc(100vw - 108px)}
+#typhoonMapPanel .popup-card{min-width:0!important;max-width:100%;overflow-wrap:anywhere}
+body.seir-weather #tracker #fcstList .fcstCardComfort{padding:13px 14px!important;cursor:pointer}
+body.seir-weather #tracker #fcstList .fcstCardComfort :is(.fcstRow1,.fcstLine){margin-bottom:8px}
+body.seir-weather #tracker #fcstList .fcstCardComfort .fcstSplitRow{margin-bottom:0}
+body.seir-weather #tracker #fcstList .fcstCard[aria-current=true]{border-color:#667de4!important;box-shadow:inset 3px 0 #6078d9!important;background:var(--wx-soft,#eef2ff)!important}
+[data-mode=dark] body.seir-weather #tracker #fcstList .fcstCard[aria-current=true]{background:#263553!important}
+@media(max-width:1050px){body.seir-weather #tracker #typhoonMapPanel{height:clamp(580px,80svh,740px)!important;min-height:0!important;max-height:none!important}}
+@media(max-width:680px){
+body.seir-weather #tracker #typhoonMapPanel .mapHeader{padding:9px 10px!important;flex-wrap:nowrap!important;flex-direction:row!important}
+#typhoonMapPanel .tyActions{gap:4px}
+#typhoonMapPanel .tyActions button{width:36px;height:37px;padding:0}
+#typhoonMapPanel .tyActions button span,#typhoonMapPanel .tyChoice:before{display:none}
+#typhoonMapPanel #tyChoice{font-size:14px}
+#tyDeck{padding:10px 12px 11px}
+#typhoonMapPanel #tyDeck .tyMoment{flex-wrap:wrap;gap:6px;justify-content:start}
+#tyDeck #tyInfo{flex-basis:100%;text-align:left;font-size:12px}
+#typhoonMapPanel #tyDeck .tyRuler{display:grid;grid-template-columns:1fr auto;gap:5px}
+#tyDeck .tyRail{grid-column:1/-1;grid-row:1}
+#tyDeck .tyTransport{gap:12px}#typhoonMapPanel #tyDeck .tyTransport{grid-column:1;grid-row:2} #tyDeck #tySpeed{grid-column:2;grid-row:2}
+#tyDeck #tyStamp{font-size:14px}
+#typhoonMapPanel select.tySelect{font-size:16px}
+}
+body.seir-weather #tracker #typhoonMapPanel:is(:fullscreen,.tyMax){height:100dvh!important;min-height:0!important;max-height:none!important;width:100vw!important;border-radius:0!important;inset:0!important;margin:0!important;position:fixed!important;z-index:2147483640!important;padding:0 0 env(safe-area-inset-bottom)!important;box-sizing:border-box}
+@media(max-height:500px){body.seir-weather #tracker #typhoonMapPanel:is(:fullscreen,.tyMax) .mapHeader{padding-block:3px!important}#typhoonMapPanel:is(:fullscreen,.tyMax) #tyDeck .tyRuler{display:flex;gap:6px;margin:0}#typhoonMapPanel:is(:fullscreen,.tyMax) #tyDeck #tyInfo{display:none}#typhoonMapPanel:is(:fullscreen,.tyMax) #tyDeck{padding:3px 9px}#typhoonMapPanel:is(:fullscreen,.tyMax) #tySettings{max-height:68vh}}
+#typhoonMapPanel .tyMoment #tyInfo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#typhoonMapPanel.tyPlaying .leaflet-markerPane2-pane{opacity:.52}
+#typhoonMapPanel .tyFullscreenControl{cursor:pointer}
+body.tyMapInView .upBtn{visibility:hidden!important;pointer-events:none!important}
+#typhoonMapPanel .tyTransport #tyPlay svg path{stroke-width:2.5}
+#typhoonMapPanel .tyBtn:not(:disabled):active{transform:scale(.96)}
+#typhoonMapPanel #tyDeck .tyTransport button:focus-visible{outline:2px solid #7d96ff}
+@media(max-width:680px){
+ #typhoonMapPanel #tyDeck #tyInfo{max-width:100%;flex:0 0 100%;text-align:left}
+ #typhoonMapPanel #tyDeck .tyMoment{justify-content:flex-start}
+ #typhoonMapPanel #tyDeck .tyRuler{grid-template-columns:minmax(0,1fr) auto}
+ #typhoonMapPanel #tyDeck .tyTransport{gap:10px}
+ #typhoonMapPanel #tySpeed{min-height:39px}
+ #typhoonMapPanel #tySettings .mapLegend{row-gap:6px!important}
+}
+#typhoonMapPanel .leaflet-popup-content .popup-kv{grid-template-columns:54px minmax(0,1fr);overflow-wrap:anywhere}
+#typhoonMapPanel .leaflet-popup-content .popup-title{white-space:normal}
+@media print{#tyDeck,#tySettings,.tyActions,.tyChoice{display:none!important}}
+@media (min-width:681px) and (max-width:780px){body.seir-weather #tracker #typhoonMapPanel .mapHeader{flex-direction:row!important}}
+#typhoonMapPanel #tySettings .mapLegend .legendItem{line-height:1.4}
+@media (max-width:680px){#typhoonMapPanel #tySettings{max-height:min(54svh,390px)}}
+</style>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),panel=el('typhoonMapPanel'),head=panel.querySelector('.mapHeader'),menu=el('typhoonSelect');
+const glyphs={
+ layers:'M12 3 2 8l10 5 10-5z M2 12l10 5 10-5 M2 16l10 5 10-5',
+ center:'M12 2v4m0 12v4M2 12h4m12 0h4 M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ fit:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5M8 15l3-5 3 3 3-5',
+ play:'M7 4v16l13-8z',pause:'M8 5v14m8-14v14',prev:'M6 5v14M18 5l-9 7 9 7z',next:'M18 5v14M6 5l9 7-9 7z'
+};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+glyphs[k]+'"/></svg>';
+const button=(id,k,text,show=false)=>'<button type="button" class="tyBtn" id="'+id+'" title="'+text+'" aria-label="'+text+'">'+icon(k)+(show?'<span>'+text+'</span>':'')+'</button>';
+head.insertAdjacentHTML('beforeend','<div class="tyChoice"><select class="tySelect" id="tyChoice" aria-label="地圖顯示的颱風"></select></div><div class="tyActions">'+button('tyNow','center','最新觀測',true)+button('tyFit','fit','完整路徑',true)+button('tyLayers','layers','圖層',true)+'</div><div id="tySettings" hidden><b>地圖圖層</b><div class="tyToggles"></div></div>');
+const drawer=el('tySettings'),layerBtn=el('tyLayers'),choice=el('tyChoice');
+drawer.append(head.querySelector('.mapLegend'));
+panel.insertAdjacentHTML('beforeend','<div id="tyDeck"><div class="tyMoment"><span id="tyState">載入中</span><strong id="tyStamp"></strong><span id="tyInfo">正在讀取路徑資料</span></div><div class="tyRuler"><div class="tyTransport">'+button('tyPrev','prev','上一個預報時間')+button('tyPlay','play','播放預報')+button('tyNext','next','下一個預報時間')+'</div><div class="tyRail"><input id="tyRail" type="range" min="0" max="1" value="0" step="1" aria-label="預報時間"><div id="tyTicks"></div></div><select id="tySpeed" class="tySelect" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div></div>');
+const clock=window.tyClock,rail=el('tyRail'),play=el('tyPlay'),list=el('fcstList');
+let start=0,end=0,time=0,times=[],routes=[],latest=[],activeKey='',lastStatus='',lastMark='',lastExact=null;
+const stamp=t=>fmtTime(new Date(t).toISOString(),'short'),epoch=p=>parseLocalDateTime(p.time)?.getTime(),name=p=>String(p.typhoonName||'').replace(/^CWA[｜|]/,'');
+if(typeof IntersectionObserver!=='undefined'){
+ new IntersectionObserver(([entry])=>document.body.classList.toggle('tyMapInView',entry.isIntersecting),{rootMargin:'0px 0px -20px 0px'}).observe(panel);
+}
+const toggles=[['toggleLabels','時間標籤'],['toggleCone','預測誤差'],['toggleRings','暴風圈'],['toggleWarningAreas','警報區域'],['grid','經緯線']];
+for(const [id,text] of toggles){
+ const target=el(id),label=document.createElement('label'),check=document.createElement('input');
+ check.type='checkbox';check.checked=target?target.checked:true;check.id='tyLocal_'+id;
+ label.append(check,document.createTextNode(text));drawer.querySelector('.tyToggles').append(label);
+ check.onchange=()=>{
+  if(target){target.checked=check.checked;target.dispatchEvent(new Event('change',{bubbles:true}));}
+  else panel.classList.toggle('tyNoGrid',!check.checked);
+ };
+ target?.addEventListener('change',()=>{check.checked=target.checked;requestAnimationFrame(()=>clock.paint())});
+}
+function open(show){drawer.hidden=!show;layerBtn.setAttribute('aria-expanded',String(show));if(show)for(const [id] of toggles)if(el(id))el('tyLocal_'+id).checked=el(id).checked;}
+open(false);layerBtn.setAttribute('aria-controls','tySettings');layerBtn.onclick=()=>open(drawer.hidden);
+document.addEventListener('pointerdown',e=>{if(!drawer.hidden&&!drawer.contains(e.target)&&!layerBtn.contains(e.target))open(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden){open(false);layerBtn.focus()}});
+function mark(rows,scroll=false){
+ const ids=new Set(rows.filter(p=>p.kind==='fcst').map(p=>p.typhoonId+'|'+epoch(p)));
+ const key=[...ids].join(',');
+ if(key===lastMark&&!scroll)return;
+ lastMark=key;let first=null;
+ const forecasts=points.filter(p=>p.kind==='fcst');
+ [...list.children].forEach((card,i)=>{
+  const p=forecasts[i];if(!p)return;
+  const hit=ids.has(p.typhoonId+'|'+epoch(p));
+  if(hit&&!first)first=card;
+  card.setAttribute('aria-current',String(hit));
+ });
+ if(first&&scroll){
+  const a=first.getBoundingClientRect(),b=list.getBoundingClientRect();
+  if(a.top<b.top||a.bottom>b.bottom)list.scrollTop+=a.top-b.top-9;
+  if(a.left<b.left||a.right>b.right)list.scrollLeft+=a.left-b.left-9;
+ }
+}
+function decorate(){
+ lastMark='?';
+ if(!points?.length)return;
+ for(const card of list.querySelectorAll('.fcstCard')){
+  if(!card.querySelector('.fcstTime'))continue;
+  card.tabIndex=0;card.setAttribute('role','button');
+  card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}};
+ }
+ mark(lastExact||[]);
+}
+new MutationObserver(decorate).observe(list,{childList:true});
+function details(rows){
+ if(rows.length>1)return rows.map(p=>name(p)+(p.wind>0?' '+p.wind+' m/s':'')).join('　·　');
+ const p=rows[0];if(!p)return '';
+ return [name(p),getLevelZh(p.level),p.wind>0?p.wind+' m/s':'',p.pressure>0?p.pressure+' hPa':''].filter(Boolean).join('　');
+}
+function readout(tag,when,info){
+ el('tyState').textContent=tag;el('tyStamp').textContent=when;el('tyInfo').textContent=info;el('tyInfo').title=info;
+}
+function buttons(paused){
+ const status=paused?'播放預報':'暫停預報';
+ if(lastStatus!==status){
+  play.title=status;play.setAttribute('aria-label',status);play.innerHTML=icon(paused?'play':'pause');lastStatus=status;
+ }
+ el('tyPrev').disabled=!times.length||time<=start;
+ el('tyNext').disabled=!times.length||time>=end;
+}
+function move(t){
+ time=t;rail.value=Math.round((time-start)/60000);rail.style.setProperty('--pct',(end>start?100*(time-start)/(end-start):0)+'%');
+ if(end>start&&rail.dataset.minute!==rail.value){rail.dataset.minute=rail.value;rail.setAttribute('aria-valuetext',stamp(time))}
+}
+function tick(t,paused){
+ panel.classList.add('tyPlaying');move(t);buttons(paused);
+ const exact=routes.flatMap(r=>r.filter(p=>Math.abs(p.__animTime-t)<1));
+ const key=Math.floor(t/60000)+'|'+exact.length+'|'+paused;
+ if(key===activeKey)return;activeKey=key;
+ const names=routes.filter(r=>r[0].__animTime<=t&&t<=r.at(-1).__animTime).map(r=>name(r[0]));
+ lastExact=exact;
+ const allExact=exact.length&&exact.length===names.length;
+ readout(!names.length?'無預報':allExact?(exact.every(p=>p.kind==='obs')?'觀測':'預報'):'路徑推估',stamp(t),allExact?details(exact):names.length?names.join('、')+' · 預報點之間的推估位置':'此時段沒有可用的預報點');
+ mark(exact,paused&&exact.length>0);
+}
+function rest(){
+ panel.classList.remove('tyPlaying');activeKey='';lastExact=null;
+ move(start);buttons(true);mark([]);
+ if(!points?.length){readout('暫無路徑','','目前沒有可用的颱風路徑資料，可稍後重新整理。');return}
+ if(!latest.length){readout('僅有預報','', '缺少觀測起點，請點選地圖預報點。');return}
+ const unique=new Set(latest.map(epoch));
+ readout('最新觀測',unique.size===1?stamp(epoch(latest[0])):'各颱風觀測時間不同',details(latest));
+}
+function drawTicks(){
+ const ticks=el('tyTicks');ticks.replaceChildren();
+ if(times.length>1){
+  const n=panel.clientWidth<590?2:panel.clientWidth<800?3:4;
+  for(let i=0;i<n;i++){
+   const span=document.createElement('span');
+   span.textContent=stamp(start+Math.round((end-start)*i/(n-1)/60000)*60000);
+   ticks.append(span);
+  }
+ }
+}
+function sync(){
+ routes=clock.routes();
+ times=[...new Set(routes.flatMap(r=>r.map(p=>p.__animTime)))].sort((a,b)=>a-b);
+ start=times[0]||0;end=times.at(-1)||0;
+ const groups=new Map();
+ for(const p of points)if(p.kind==='obs'&&Number.isFinite(epoch(p)))groups.set(p.typhoonId,p);
+ latest=[...groups.values()];
+ choice.replaceChildren(...[...menu.children].map(n=>n.cloneNode(true)));
+ for(const opt of choice.options)opt.textContent=opt.textContent.replace(/（\d+點）$/,'');
+ choice.value=menu.value;choice.disabled=!points.length;
+ rail.max=Math.max(1,Math.ceil((end-start)/60000));rail.step='1';
+ for(const id of ['tyRail','tyPlay','tySpeed'])el(id).disabled=times.length<2;
+ el('tyDeck').querySelector('.tyRuler').hidden=times.length<2;
+ el('tyFit').disabled=!points.length;el('tyNow').disabled=!latest.length;
+ drawTicks();
+ rest();decorate();
+ if(map&&!map.__tyClockHook){map.__tyClockHook=true;map.on('zoomend',()=>requestAnimationFrame(()=>clock.paint()))}
+}
+function pick(i,scroll=true){
+ const p=points[i];if(!p)return;
+ clock.stop();const t=epoch(p);
+ move(Number.isFinite(t)?Math.max(start,Math.min(end,t)):start);buttons(true);
+ lastExact=[p];mark([p],scroll);
+ readout(p.kind==='fcst'?'預報':latest.includes(p)?'最新觀測':'歷史觀測',Number.isFinite(t)?stamp(t):p.time,details([p]));
+}
+list.addEventListener('click',e=>{
+ const card=e.target.closest('.fcstCard');if(!card)return;
+ const p=points.filter(pt=>pt.kind==='fcst')[[...list.children].indexOf(card)];if(!p)return;
+ pick(points.indexOf(p),false);
+ if(panel.getBoundingClientRect().top<-80&&innerWidth<=780)panel.scrollIntoView({block:'center',behavior:'smooth'});
+},true);
+choice.onchange=()=>{menu.value=choice.value;menu.dispatchEvent(new Event('change',{bubbles:true}))};
+el('tyFit').onclick=()=>{map?.closePopup();fitAll()};
+el('tyNow').onclick=()=>{
+ clock.stop();rest();map.closePopup();
+ if(latest.length===1){const p=latest[0];map.setView([p.lat,p.lon],Math.max(6,map.getZoom()),{animate:false});}
+ else if(latest.length)map.fitBounds(latest.map(p=>[p.lat,p.lon]),{padding:[54,54],maxZoom:7,animate:false});
+};
+function fitPlayback(){
+ if(!map||!routes.length)return;
+ const area=map.getBounds().pad(-.04);
+ if(routes.some(r=>r.some(p=>!area.contains([p.lat,p.lon]))))fitAll();
+}
+play.onclick=()=>{
+ if(play.title==='播放預報')fitPlayback();
+ if(!clock.active()&&time>start&&time<end)clock.seek(time);clock.toggle()
+};
+el('tySpeed').onchange=e=>clock.rate(Number(e.target.value));
+function seek(t){
+ if(!times.length)return;
+ if(!clock.active())fitPlayback();
+ const nearest=times.reduce((a,b)=>Math.abs(b-t)<Math.abs(a-t)?b:a);
+ clock.seek(Math.abs(nearest-t)<=Math.min(900000,(end-start)*.009)?nearest:t);
+}
+rail.oninput=()=>seek(Math.min(end,start+Number(rail.value)*60000));
+rail.onchange=()=>{if(clock.active())clock.paint()};
+rail.onkeydown=e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();el(e.key==='ArrowRight'?'tyNext':'tyPrev').click()
+ }
+};
+el('tyPrev').onclick=()=>seek(times.filter(t=>t<time-1).at(-1)??start);
+el('tyNext').onclick=()=>seek(times.find(t=>t>time+1)??end);
+let previousOverflow='';
+function fallbackMax(){
+ const expanded=panel.classList.toggle('tyMax');
+ if(expanded){previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden'}
+ else document.body.style.overflow=previousOverflow;
+ updateMax();
+}
+function updateMax(){
+ const full=panel.classList.contains('tyMax')||document.fullscreenElement===panel||document.webkitFullscreenElement===panel;
+ const btn=panel.querySelector('.tyFullscreenControl');
+ if(btn){btn.title=full?'退出全螢幕':'全螢幕地圖';btn.setAttribute('aria-label',btn.title);btn.setAttribute('aria-pressed',String(full))}
+ requestAnimationFrame(()=>{if(map){map.invalidateSize({pan:false});fitAll()}});
+}
+document.addEventListener('fullscreenchange',updateMax);
+document.addEventListener('webkitfullscreenchange',updateMax);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('tyMax'))fallbackMax()});
+panel.addEventListener('click',e=>{
+ if(!e.target.closest('.tyFullscreenControl'))return;
+ e.stopImmediatePropagation();e.preventDefault();open(false);
+ if(panel.classList.contains('tyMax')){fallbackMax();return}
+ if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen)?.call(document);return}
+ const fn=panel.requestFullscreen||panel.webkitRequestFullscreen;
+ if(!fn){fallbackMax();return}
+ try{fn.call(panel)?.catch(()=>fallbackMax())}catch{fallbackMax()}
+},true);
+window.tyTools={sync,rest,tick,pick,ticks:drawTicks};
+if(typeof map!=='undefined'&&map?.getContainer)sync();
+})();
+</script>
+
 </body>
 </html>
