@@ -8767,7 +8767,9 @@ Implement by adjusting polygon style functions:
         let best,score=Infinity;
         for(const space of (short?[20,40,66]:[26,54,86])){
           for(const [a,b] of [[1,0],[-1,0],[0,-1],[0,1],[1,-1],[-1,1],[-1,-1],[1,1]]){
-            const x=src.x-w/2+a*(space+w/2),y=src.y-h/2+b*(space*.75+h/2);
+            const rawX=src.x-w/2+a*(space+w/2);
+            const x=a===0?Math.max(8,Math.min(bounds.x-w-8,rawX)):rawX;
+            const y=src.y-h/2+b*(space*.75+h/2);
             const box={x,y,w,h};
             if(x<6||y<6||x+w>bounds.x-6||y+h>bounds.y-6||usedRects.some(r=>overlaps(r,box,6)))continue;
             if(blocked.some(r=>overlaps(r,box,2)))continue;
@@ -8830,7 +8832,7 @@ Implement by adjusting polygon style functions:
         return 0;
       }
 
-      const minHours = smartMinHours();
+      const minHours = points.filter(p=>p.kind==='fcst').length<=3 ? 0 : smartMinHours();
       if(minHours === null){
         updateLabelLines();
         return;
@@ -8949,31 +8951,62 @@ Implement by adjusting polygon style functions:
       }
     }
 
-    function fitAll(){
-      if(!map || !fullBounds || !fullBounds.isValid()) return;
-      const container = map.getContainer();
-      const width = container.clientWidth || window.innerWidth;
-      const height = container.clientHeight || 460;
-      const compact = width < 680;
-      // Desktop retains the original label clearance. Mobile uses symmetric, small padding:
-      // 220px right padding consumed most of a phone viewport and pushed the route off-screen.
-      const side = compact ? Math.max(12, Math.min(24, Math.round(width * .045))) : 30;
-      const top = compact ? 24 : 30;
-      const bottom = compact ? 30 : 40;
-      map.invalidateSize({pan:false});
-      const extent=L.latLngBounds(fullBounds.getSouthWest(),fullBounds.getNorthEast());
-      for(const layer of [...forecastErrorCircles,...stormRings]){
-        const bounds=layer.getBounds?.();if(bounds?.isValid())extent.extend(bounds);
+    // One viewport per map, independent of the static gallery and export framing.
+    let tyView='forecast';
+    function setTyView(mode){
+      tyView=mode;
+      for(const [id,key] of [['tyForecast','forecast'],['tyFit','all'],['tyNow','now']]){
+        $(id)?.setAttribute('aria-pressed',String(mode===key));
       }
-      map.fitBounds(extent, {
-        paddingTopLeft:[side+8, top+16],
-        paddingBottomRight:[side+8,bottom+6],
-        maxZoom: compact ? 7 : 8,
+    }
+    function fitTyView(mode=tyView){
+      if(!map||!fullBounds?.isValid()||!points.length)return;
+      map.invalidateSize({pan:false});
+      if(mode==='manual')return;
+      const {x:w,y:h}=map.getSize();
+      if(w<1||h<1)return;
+      const obs=new Map(),fc=[];
+      for(const p of points){
+        if(p.kind==='fcst'){fc.push(p);continue}
+        if(p.kind!=='obs')continue;
+        const id=p.typhoonId||p.typhoonName;
+        if(!obs.has(id))obs.set(id,[]);
+        obs.get(id).push(p);
+      }
+      if(mode==='forecast'&&!fc.length)mode='all';
+      const full=mode==='all';
+      const anchors=[...obs.values()].flatMap(group=>group.slice(-1));
+      const current=mode==='now'&&anchors.length;
+      const fixes=current?anchors:full?points:anchors.concat(fc);
+      const extent=L.latLngBounds(fixes.map(p=>[p.lat,p.lon]));
+      if(!current){
+        for(const layer of [...forecastErrorCircles,...stormRings]){
+          const bounds=layer.getBounds?.();
+          if(bounds?.isValid())extent.extend(bounds);
+        }
+      }
+      if(!extent.isValid())return;
+      // Include a short lead-in when it doesn't overwhelm a short forecast.
+      if(mode==='forecast'&&obs.size===1&&w>=540){
+        const previous=[...obs.values()][0].at(-2);
+        if(previous){
+          const edge=L.latLng(previous.lat,previous.lon);
+          const trial=L.latLngBounds(extent.getSouthWest(),extent.getNorthEast()).extend(edge);
+          if(map.getBoundsZoom(trial)>=map.getBoundsZoom(extent)-.65)extent.extend(edge);
+        }
+      }
+      const side=Math.min(full?46:78,Math.max(22,Math.round(w*.079)));
+      const vertical=Math.min(65,Math.max(26,Math.round(h*.095)));
+      setTyView(mode);
+      map.stop();
+      map.fitBounds(extent,{
+        paddingTopLeft:[side,vertical],
+        paddingBottomRight:[side,vertical+8],
+        maxZoom:current?Math.max(6,map.getZoom()):full?8:9,
         animate:false
       });
-      // A second pass after Leaflet updates tile/container dimensions prevents stale mobile views.
-      if(compact) requestAnimationFrame(() => { try { map.invalidateSize({pan:false}); } catch(e){} });
     }
+    function fitAll(){fitTyView('all')}
 
     function renderTyphoonLayers(options = {}){
       if(!map)return;
@@ -9003,10 +9036,11 @@ Implement by adjusting polygon style functions:
       window.tyTools?.sync();
 
       if(options.fit){
+        setTyView('forecast');
         setTimeout(() => {
           try{
             map.invalidateSize(true);
-            fitAll();
+            fitTyView();
             updateLabelLines();
           }catch(e){}
         }, 80);
@@ -10883,7 +10917,7 @@ Implement by adjusting polygon style functions:
       }
 
         map = L.map("map", {
-        zoomControl:true,zoomSnap:.25,zoomDelta:.5,minZoom:2,maxZoom:16,
+        zoomControl:true,zoomSnap:.1,zoomDelta:.5,minZoom:2,maxZoom:16,
         scrollWheelZoom:true
       });
 
@@ -10956,10 +10990,14 @@ Implement by adjusting polygon style functions:
         drawTimeLabels(latestObsIdxCurrent);
       });
 
+      map.on('dragstart boxzoomstart',()=>setTyView('manual'));
+      map.getContainer().addEventListener('wheel',()=>setTyView('manual'),{passive:true});
+      map.getContainer().addEventListener('touchstart',e=>{if(e.touches.length>1)setTyView('manual')},{passive:true});
+      map.getContainer().addEventListener('click',e=>{if(e.target.closest('.leaflet-control-zoom'))setTyView('manual')},true);
       function safeFit(){
         try{
           map.invalidateSize(true);
-          fitAll();
+          fitTyView();
         }catch(e){}
       }
 
@@ -10998,23 +11036,26 @@ Implement by adjusting polygon style functions:
       }
       window.addEventListener("resize", resizeTyphoonMapForViewport);
       window.addEventListener("orientationchange", () => setTimeout(() => {restoreMobileTyphoonMapSize(); safeFit();}, 400));
-      $("fitAllBtn").addEventListener("click", safeFit);
+      $("fitAllBtn").addEventListener("click", fitAll);
       $("tyMobileFitBtn")?.addEventListener("click", () => {
-        requestAnimationFrame(() => { map.invalidateSize({pan:false}); safeFit(); });
+        requestAnimationFrame(() => { map.invalidateSize({pan:false}); fitAll(); });
       });
       // Changes in the CSS grid/legend can occur without a window resize event.
       // Refit only when the real map width changes; avoid disrupting user zoom while scrolling.
-      let lastTyMapWidth = 0,tyWidthTimer;
+      let lastTyMapWidth=0,lastTyMapHeight=0,tyWidthTimer;
       const tyMapEl = $("map");
       if(tyMapEl && typeof ResizeObserver !== 'undefined'){
         const tyMapResizeObserver = new ResizeObserver(entries => {
           const w = Math.round(entries[0]?.contentRect?.width || 0);
-          if(!w || Math.abs(w-lastTyMapWidth)<2) return;
-          lastTyMapWidth=w;
+          const h=Math.round(entries[0]?.contentRect?.height||0);
+          if(!w||!h)return;
+          const changed=Math.abs(w-lastTyMapWidth)>1||Math.abs(h-lastTyMapHeight)>40;
+          lastTyMapWidth=w;lastTyMapHeight=h;
+          if(!changed){map.invalidateSize({pan:false});return}
           clearTimeout(tyWidthTimer);
           tyWidthTimer=setTimeout(()=>{
             map.invalidateSize({pan:false});
-            if(!window.tyClock?.active())fitAll();
+            if(!window.tyClock?.active())fitTyView();
             window.tyTools?.ticks();
           },130);
         });
@@ -25588,11 +25629,72 @@ body.tyMapInView .upBtn{visibility:hidden!important;pointer-events:none!importan
 @media (min-width:681px) and (max-width:780px){body.seir-weather #tracker #typhoonMapPanel .mapHeader{flex-direction:row!important}}
 #typhoonMapPanel #tySettings .mapLegend .legendItem{line-height:1.4}
 @media (max-width:680px){#typhoonMapPanel #tySettings{max-height:min(54svh,390px)}}
+/* More room for the interactive track, scoped away from the export gallery. */
+@media screen {
+ body.seir-weather #tracker .typhoonMainGrid{
+   --route-height:clamp(760px,calc(100svh - 86px),1120px);
+   --route-side:clamp(296px,20vw,340px);
+   gap:14px;
+ }
+ body.seir-weather #tracker #typhoonMapPanel:not(:fullscreen):not(.tyMax){
+   height:var(--route-height)!important;min-height:0!important;max-height:none!important;
+ }
+ body.seir-weather #tracker #typhoonMapPanel .mapHeader{padding:10px 13px!important}
+ #tyDeck{padding:9px 16px 10px}
+ #tyDeck .tyRuler{margin-top:5px}
+ #typhoonMapPanel .tyChoice:before{display:none}
+ #typhoonMapPanel .tyChoice{gap:6px}
+ #typhoonMapPanel .tyChoice #tySideBtn{padding:0;width:36px;flex:none}
+ #typhoonMapPanel #tySideBtn svg{width:19px;height:19px}
+ #typhoonMapPanel:is(:fullscreen,.tyMax) #tySideBtn{display:none!important}
+ #typhoonMapPanel .tyActions .tyBtn[aria-pressed="true"]{color:var(--tc);background:var(--tt);border-color:var(--tc)}
+ #typhoonMapPanel .tyActions .tyBtn{white-space:nowrap}
+}
+@media screen and (min-width:1101px){
+ body.seir-weather #tracker .typhoonMainGrid{display:grid!important;grid-template-columns:var(--route-side) minmax(0,1fr)!important}
+ body.seir-weather #tracker .typhoonMainGrid.tyMapWide{grid-template-columns:minmax(0,1fr)!important}
+ body.seir-weather #tracker .typhoonMainGrid.tyMapWide .typhoonForecastSide{display:none!important}
+ body.seir-weather #tracker .typhoonForecastSide{height:var(--route-height)!important;min-height:0!important;min-width:0}
+ body.seir-weather #tracker .typhoonForecastSide .fcstTop{padding:10px 12px;min-height:57px;gap:6px}
+ body.seir-weather #tracker .typhoonForecastSide .fcstTitle{min-width:0;gap:6px}
+ body.seir-weather #tracker .typhoonForecastSide .fcstTitle span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.seir-weather #tracker .typhoonForecastSide .fcstTop>div:last-child{flex-shrink:0;flex-wrap:nowrap!important;gap:5px!important}
+ body.seir-weather #tracker .typhoonForecastSide #fcstList{padding:12px 9px 16px 12px;gap:12px;scrollbar-width:thin}
+ body.seir-weather #tracker #fcstList .fcstCardComfort{padding:13px 12px!important;min-width:0}
+ body.seir-weather #tracker #fcstList .fcstCardComfort .fcstRow1{gap:5px}
+ body.seir-weather #tracker #fcstList .fcstTimeComfort{font-size:14px}
+}
+@media screen and (max-width:1100px){
+ body.seir-weather #tracker .typhoonMainGrid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-width:0!important;width:100%;--route-height:clamp(700px,calc(100svh - 68px),1020px)}
+ body.seir-weather #tracker .typhoonMainGrid>.mapShell{order:0;width:100%;flex-shrink:0}
+ body.seir-weather #tracker .typhoonForecastSide{order:1;min-width:0;width:100%;contain:inline-size}
+ body.seir-weather #tracker #tySideBtn{display:none!important}
+}
+@media screen and (max-width:820px){
+ #typhoonMapPanel .tyActions button span{display:none}
+ #typhoonMapPanel .tyActions button{padding:0;width:36px}
+}
+@media screen and (max-width:680px){
+ body.seir-weather #tracker .typhoonMainGrid{--route-height:clamp(640px,calc(100svh - 60px),920px);margin-inline:-8px;width:calc(100% + 16px)!important;max-width:none!important}
+ body.seir-weather #tracker #typhoonMapPanel .mapHeader{padding:8px!important;gap:4px!important}
+ #typhoonMapPanel .tyChoice{gap:0}
+ #typhoonMapPanel #tyChoice{padding:0;flex:1;width:100%}
+ #tyDeck{padding:8px 11px 9px}
+ #tyDeck .tyRuler{margin-top:3px}
+}
+@media screen and (max-width:355px){
+ #typhoonMapPanel .tyActions{gap:3px}
+ #typhoonMapPanel .tyActions button{width:32px}
+ #typhoonMapPanel #tyChoice{font-size:13px}
+}
 </style>
 <script>
 (()=>{
 const el=id=>document.getElementById(id),panel=el('typhoonMapPanel'),head=panel.querySelector('.mapHeader'),menu=el('typhoonSelect');
 const glyphs={
+ side:'M3 3h18v18H3z M9 3v18 M16 9l-3 3 3 3',
+ expand:'M3 3h18v18H3z M9 3v18 M13 9l3 3-3 3',
+ cone:'M3 18 14 5a5.7 5.7 0 1 1 5.5 9.5L3 18Z M3 18l3-2 M10 13l2-1.5 M16 9l1-.7',
  layers:'M12 3 2 8l10 5 10-5z M2 12l10 5 10-5 M2 16l10 5 10-5',
  center:'M12 2v4m0 12v4M2 12h4m12 0h4 M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
  fit:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5M8 15l3-5 3 3 3-5',
@@ -25600,9 +25702,21 @@ const glyphs={
 };
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+glyphs[k]+'"/></svg>';
 const button=(id,k,text,show=false)=>'<button type="button" class="tyBtn" id="'+id+'" title="'+text+'" aria-label="'+text+'">'+icon(k)+(show?'<span>'+text+'</span>':'')+'</button>';
-head.insertAdjacentHTML('beforeend','<div class="tyChoice"><select class="tySelect" id="tyChoice" aria-label="地圖顯示的颱風"></select></div><div class="tyActions">'+button('tyNow','center','最新觀測',true)+button('tyFit','fit','完整路徑',true)+button('tyLayers','layers','圖層',true)+'</div><div id="tySettings" hidden><b>地圖圖層</b><div class="tyToggles"></div></div>');
+head.insertAdjacentHTML('beforeend','<div class="tyChoice">'+button('tySideBtn','side','收起預報欄')+'<select class="tySelect"  id="tyChoice" aria-label="地圖顯示的颱風"></select></div><div class="tyActions">'+button('tyNow','center','最新觀測',true)+button('tyForecast','cone','預報範圍',true)+button('tyFit','fit','完整路徑',true)+button('tyLayers','layers','圖層',true)+'</div><div id="tySettings" hidden><b>地圖圖層</b><div class="tyToggles"></div></div>');
 const drawer=el('tySettings'),layerBtn=el('tyLayers'),choice=el('tyChoice');
 drawer.append(head.querySelector('.mapLegend'));
+const tyGrid=panel.closest('.typhoonMainGrid'), sideButton=el('tySideBtn');
+tyGrid.querySelector('.typhoonForecastSide').id='tyForecastSidebar';
+sideButton.setAttribute('aria-controls','tyForecastSidebar');
+sideButton.setAttribute('aria-expanded','true');
+sideButton.onclick=()=>{
+ const collapsed=tyGrid.classList.toggle('tyMapWide');
+ sideButton.title=collapsed?'展開預報欄':'收起預報欄';
+ sideButton.setAttribute('aria-label',sideButton.title);
+ sideButton.setAttribute('aria-expanded',String(!collapsed));
+ sideButton.innerHTML=icon(collapsed?'expand':'side');
+ requestAnimationFrame(()=>{if(map){map.invalidateSize({pan:false});if(!clock.active())fitTyView()}});
+};
 panel.insertAdjacentHTML('beforeend','<div id="tyDeck"><div id="coneEstimateHint" hidden></div><div class="tyMoment"><span id="tyState">載入中</span><strong id="tyStamp"></strong><span id="tyInfo">正在讀取路徑資料</span></div><div class="tyRuler"><div class="tyTransport">'+button('tyPrev','prev','上一個預報時間')+button('tyPlay','play','播放預報')+button('tyNext','next','下一個預報時間')+'</div><div class="tyRail"><input id="tyRail" type="range" min="0" max="1" value="0" step="1" aria-label="預報時間"><div id="tyTicks"></div></div><select id="tySpeed" class="tySelect" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div></div>');
 const clock=window.tyClock,rail=el('tyRail'),play=el('tyPlay'),list=el('fcstList');
 let start=0,end=0,time=0,times=[],routes=[],latest=[],activeKey='',lastStatus='',lastMark='',lastExact=null;
@@ -25633,6 +25747,7 @@ zoomError.onclick=()=>{
  if(!bounds.isValid())return;
  map.closePopup();
  map.stop();
+ setTyView('manual');
  map.fitBounds(bounds,{padding:[42,42],maxZoom:12,animate:false});
 };
 let focusLayers=[],focusKey='',focusRows=[];
@@ -25764,6 +25879,7 @@ function sync(){
  rail.max=Math.max(1,Math.ceil((end-start)/60000));rail.step='1';
  for(const id of ['tyRail','tyPlay','tySpeed'])el(id).disabled=times.length<2;
  el('tyDeck').querySelector('.tyRuler').hidden=times.length<2;
+ el('tyForecast').disabled=!points.some(p=>p.kind==='fcst');
  el('tyFit').disabled=!points.length;el('tyNow').disabled=!latest.length;
  drawTicks();
  rest();decorate();
@@ -25771,7 +25887,7 @@ function sync(){
 }
 function pick(i,scroll=true){
  const p=points[i];if(!p)return;
- clock.stop();const t=epoch(p);
+ clock.stop();setTyView('manual');const t=epoch(p);
  move(Number.isFinite(t)?Math.max(start,Math.min(end,t)):start);buttons(true);
  lastExact=[p];showFocus([p]);mark([p],scroll);
  readout(p.kind==='fcst'?'預報':latest.includes(p)?'最新觀測':'歷史觀測',Number.isFinite(t)?stamp(t):p.time,details([p]));
@@ -25780,19 +25896,22 @@ list.addEventListener('click',e=>{
  const card=e.target.closest('.fcstCard');if(!card)return;
  const p=points.filter(pt=>pt.kind==='fcst')[[...list.children].indexOf(card)];if(!p)return;
  pick(points.indexOf(p),false);
- if(panel.getBoundingClientRect().top<-80&&innerWidth<=780)panel.scrollIntoView({block:'center',behavior:'smooth'});
+ if(panel.getBoundingClientRect().top<-80&&innerWidth<=1100){
+  const r=panel.getBoundingClientRect();
+  window.scrollBy({top:r.top-Math.max(8,(innerHeight-r.height)/2),behavior:'smooth'});
+ }
 },true);
 choice.onchange=()=>{menu.value=choice.value;menu.dispatchEvent(new Event('change',{bubbles:true}))};
+el('tyForecast').onclick=()=>{map?.closePopup();fitTyView('forecast')};
 el('tyFit').onclick=()=>{map?.closePopup();fitAll()};
 el('tyNow').onclick=()=>{
  clock.stop();rest();map.closePopup();
- if(latest.length===1){const p=latest[0];map.setView([p.lat,p.lon],Math.max(6,map.getZoom()),{animate:false});}
- else if(latest.length)map.fitBounds(latest.map(p=>[p.lat,p.lon]),{padding:[54,54],maxZoom:7,animate:false});
+ fitTyView('now');
 };
 function fitPlayback(){
  if(!map||!routes.length)return;
  const area=map.getBounds().pad(-.04);
- if(routes.some(r=>r.some(p=>!area.contains([p.lat,p.lon]))))fitAll();
+ if(routes.some(r=>r.some(p=>!area.contains([p.lat,p.lon]))))fitTyView('forecast');
 }
 play.onclick=()=>{
  if(play.title==='播放預報')fitPlayback();
@@ -25825,7 +25944,7 @@ function updateMax(){
  const full=panel.classList.contains('tyMax')||document.fullscreenElement===panel||document.webkitFullscreenElement===panel;
  const btn=panel.querySelector('.tyFullscreenControl');
  if(btn){btn.title=full?'退出全螢幕':'全螢幕地圖';btn.setAttribute('aria-label',btn.title);btn.setAttribute('aria-pressed',String(full))}
- requestAnimationFrame(()=>{if(map){map.invalidateSize({pan:false});fitAll()}});
+ requestAnimationFrame(()=>{if(map){map.invalidateSize({pan:false});fitTyView()}});
 }
 document.addEventListener('fullscreenchange',updateMax);
 document.addEventListener('webkitfullscreenchange',updateMax);
